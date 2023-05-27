@@ -38,13 +38,41 @@ The context and extra fields contain additional variables passed by the code to 
 
 The following log categories exist in Panopticon:
 
-* `extensionsupdate` Updating Joomla! extensions. This is the main log file for all updates. Each site generates its own log file, e.g. `extensionsupdate.2` for site with an ID of 2.
-* `extensionupdatesdirector`
-* `joomlaupdate`
-* `joomlaupdatedirector`
-* `maxexec`
-* `refreshinstalledextensions`
-* `refreshsiteinfo`
-* `sendmail`
+* `extensionsupdate` Updating Joomla! extensions. This is the main log file for all updates. Each site generates its own log file, e.g. `extensionsupdate.2` for the site with an ID of 2.
+* `extensionupdatesdirector`. The task which schedules automatic Joomla! extension updates.
+* `joomlaupdate`. Updating Joomla! itself. This is the main log file for all updates. Each site generates its own log file, e.g. `joomlaupdate.2` for the site with an ID of 2.
+* `joomlaupdatedirector`. The task which schedules automatic Joomla! updates.
+* `maxexec`. The benchmarking task which determines the maximum execution time for tasks. It normally only runs when setting up Panopticon.
+* `refreshinstalledextensions`. The task which refreshes the information about installed updates on Joomla! sites.
+* `refreshsiteinfo`. The task which refreshes the information about the Joomla! update status and the PHP version of a site.
+* `sendmail`. The task which sends enqueued email messages.
 
-(TODO)
+## Using Ideolog
+
+If you are using a JetBrains integrated development environment (IDE) such as PhpStorm, or Fleet, you can use the Ideolog plugin to more easily work with the log files.
+
+You will need to go to your editor's Settings, Editor, Log Highlighting (Ideolog) and make the following changes.
+
+Add the first log format:
+* Name: Panopticon with Category
+* Message pattern: `^(\d+-\d+-\d+\s+\d+:\d+:\d+(.\d+)\s\w+)\s*\|\s*(\w+)\s*\|\s*([^|]*)\s*\|\s*([^|]*)\s*\|\s*([^|]*)\s*\|(.*)$`
+* Message start pattern: `^\d`
+* Time format: `yyyy-MM-dd HH:mm:ss,SSS`
+* Time capture group: 1
+* Severity capture group: 2
+* Category capture group: 3
+* Apply message pattern to all message lines: not checked
+
+Add the second log format:
+* Name: Panopticon without Category
+* Message pattern: `^(\d+-\d+-\d+\s+\d+:\d+:\d+(.\d+)\s\w+)\s*\|\s*(\w+)\s*\|\s*([^|]*)\s*\|\s*([^|]*)\s*\|(.*)$`
+* Message start pattern: `^\d`
+* Time format: `yyyy-MM-dd HH:mm:ss,SSS`
+* Time capture group: 1
+* Severity capture group: 2
+* Category capture group: 0
+* Apply message pattern to all message lines: not checked
+
+Add `(?i)` in front of all patterns.
+
+Now Ideolog can analyse Panopticon's log files.
