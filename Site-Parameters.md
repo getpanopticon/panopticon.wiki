@@ -36,7 +36,11 @@ This is an insecure connection method and should be avoided. In fact, the “API
 
 ❗️**IMPORTANT**: Either this key pair, or the `config.apiKey` key, must be defined to be able to connect to the site.
 
-### Joomla Update configuration keys
+### `groups`
+
+An array of user group IDs
+
+### Joomla Update configuration (`config.core_update` sub-key)
 
 ```json5
 {
