@@ -1,6 +1,6 @@
 ## Akeeba Panopticon
 
-Site monitoring. Self-hosted and easy.
+Self-hosted site monitoring.
 
 **[Get Started](https://github.com/akeeba/panopticon/wiki/Installation-and-Update)** • [Downloads](https://github.com/akeeba/panopticon/releases) • [Documentation](https://github.com/akeeba/panopticon/wiki) • [Issues](https://github.com/akeeba/panopticon/issues)
 
