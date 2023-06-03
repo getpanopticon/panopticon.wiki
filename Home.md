@@ -2,6 +2,8 @@
 
 Site monitoring. Self-hosted and easy.
 
+**[Get Started](https://github.com/akeeba/panopticon/wiki/Installation-and-Update)** • [Downloads](https://github.com/akeeba/panopticon/releases) • [Documentation](https://github.com/akeeba/panopticon/wiki) • [Issues](https://github.com/akeeba/panopticon/issues)
+
 ### What's that?
 
 Akeeba Panopticon is a standalone PHP application. You install on a domain or subdomain separate from your sites. You can then use it to monitor and manage your sites remotely.
