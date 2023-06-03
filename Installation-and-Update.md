@@ -25,7 +25,7 @@ If your host supports CLI CRON jobs and the execution time limit is at least 60 
 
 Finally, make sure you install Panopticon **on its own domain, or subdomain**, separate from your other sites. This means that if you are using a subdomain, the subdomain's web root must be _outside_ the web root of any other site, NOT a subdirectory of another site. Do NOT install it in a subdirectory of an existing site; you will make your life miserable and things won't work correctly.
 
-> **HTTPS is strongly recommended**. While not strictly necessary, we strongly recommend that you use HTTPS to access your Panopticon installation. Ask your host how to enable it on your site. Most hosts support integration with the “[Let's Encrypt](https://letsencrypt.org/)” service which issues free-of-charge SSL/TLS certificates, necessary to enable HTTPS on your (sub)domain.
+> ℹ️ **HTTPS is strongly recommended**. While not strictly necessary, we strongly recommend that you use HTTPS to access your Panopticon installation. Ask your host how to enable it on your site. Most hosts support integration with the “[Let's Encrypt](https://letsencrypt.org/)” service which issues free-of-charge SSL/TLS certificates, necessary to enable HTTPS on your (sub)domain.
 
 ## Web installer
 
@@ -95,7 +95,7 @@ That's it. Really.
 
 If for any reason Panopticon is unable to find, download, or install the update you can install it manually.
 
-> **WARNING!** Do NOT downgrade (install an earlier version of) Akeeba Panopticon unless we explicitly ask you to. As a general rule, we neither test, nor support downgrades Things may break spectacularly if you do that. 
+> ⚠️ **WARNING!** Do NOT downgrade (install an earlier version of) Akeeba Panopticon unless we explicitly ask you to. As a general rule, we neither test, nor support downgrades Things may break spectacularly if you do that. 
 
 The Panopticon installation package is _also_ its update package. Download the latest installation package [from the Releases page](https://github.com/akeeba/panopticon/releases). The latest version is listed towards the top of the page. Please note that items marked as “pre-release” are testing versions; you may not want to use them on a production environment.
 
@@ -107,7 +107,7 @@ That's it!
 
 ## Update via CLI
 
-> **IMPORTANT!** Composer does not have a way of updating an installation created with `create-project`.
+> ❗ **IMPORTANT!** Composer does not have a way of updating an installation created with `create-project`. You need to use the self-update described here.
 
 Run the Panopticon CLI command `selfupdate:run`. For example:
 ```bash
