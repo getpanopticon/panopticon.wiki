@@ -27,6 +27,18 @@ Finally, make sure you install Panopticon **on its own domain, or subdomain**, s
 
 > ℹ️ **HTTPS is strongly recommended**. While not strictly necessary, we strongly recommend that you use HTTPS to access your Panopticon installation. Ask your host how to enable it on your site. Most hosts support integration with the “[Let's Encrypt](https://letsencrypt.org/)” service which issues free-of-charge SSL/TLS certificates, necessary to enable HTTPS on your (sub)domain.
 
+### Make sure you have a database and a database user
+
+Panopticon needs a MySQL or MariaDB database to install its database tables. You will need to collect the following information (ask your host, or consult your hosting control panel):
+* Database host name. Usually `localhost` or `127.0.0.1` (these two are _not_ the same; they have different meanings), but it may be an external hostname such as `database1.example.com`
+* Database user name
+* Password for the database user
+* Name of the database itself
+
+While you can reuse a database shared with another site, using a different table naming prefix for your Panopticon installation, it's not idea. If at all possible, create a new database. If you're not sure how, ask your host. They should have a tutorial.
+
+> ❗️**IMPORTANT** On most hosting control panels you need to create a database, then create a database user, _and then_ connect that user to the database. In this last step make sure to give _all available permissions_ to the database user. Otherwise, you might end up unable to connect to your database, or create tables in it.
+
 ## Web installer
 
 Download the installation package [from the Releases page](https://github.com/akeeba/panopticon/releases). The latest version is listed towards the top of the page. Please note that items marked as “pre-release” are testing versions; you may not want to use them on a production environment.
@@ -99,6 +111,8 @@ If for any reason Panopticon is unable to find, download, or install the update 
 
 The Panopticon installation package is _also_ its update package. Download the latest installation package [from the Releases page](https://github.com/akeeba/panopticon/releases). The latest version is listed towards the top of the page. Please note that items marked as “pre-release” are testing versions; you may not want to use them on a production environment.
 
+Delete the folders `media`, and `vendor` from your Panopticon installation. 
+
 Extract the installation package on top of your existing Panopticon installation.
 
 Finally, log into your Panopticon installation as a superuser.
@@ -113,9 +127,9 @@ Run the Panopticon CLI command `selfupdate:run`. For example:
 ```bash
 /path/to/php /var/www/panopticon/cli/panopticon.php selfupdate:run
 ```
-This checks if there is any newer version of Panopticon available and installs it. Then, it runs all the post-installation code, including `database:update`.
+This checks if there is any newer version of Panopticon available and installs it. Then, it runs all the post-installation code necessary.
 
-If that fails, download the latest installation package of Panopticon [from the Releases page](https://github.com/akeeba/panopticon/releases) and extract it over your existing installation. Then run the Panopticon CLI command `selfupdate:cleanup`. For example:
+If that fails, download the latest installation package of Panopticon [from the Releases page](https://github.com/akeeba/panopticon/releases). Delete the folders `media`, and `vendor`. Extract the update package on top of your existing installation. Then run the Panopticon CLI command `selfupdate:cleanup`. For example:
 ```bash
 /path/to/php /var/www/panopticon/cli/panopticon.php selfupdate:cleanup
 ```
@@ -124,4 +138,6 @@ If that fails, download the latest installation package of Panopticon [from the 
 
 You can either `git pull` (if you're on the main branch), or switch to a different tag with Git (e.g. `git checkout -b tags/1.0.1` to check out version 1.0.1).
 
-Afterward, run `composer install` to update the Composer and NPM dependencies, rebuild the static resources, and upgrade the database schema.
+> ❗️**IMPORTANT** Unlike the manual CLI update described above, you _MUST NOT_ delete the `media`, and `vendor` folders. The former is automatically cleaned up by Git itself. The latter is automatically cleaned up in the next step.
+
+Afterward, run `composer install` to complete the update. We use Composer event hooks to automate all the necessary post-upgrade actions.
