@@ -168,3 +168,46 @@ Each extension in the `list` is keyed by its extension ID and contains an object
 	"updatesites": [1, 2, 3, 4]
 }
 ```
+
+## The `akeebabackup` key
+
+Stores information about connecting to Akeeba Backup on the site. Should only be populated when the site has a component named `com_akeeba` or `com_akeebabackup`.
+
+### `akeebabackup.info`
+
+The raw information retrieved from the server.
+
+```json5
+{
+  // ID of the backup component. Will be 0 or null when not installed
+  "id": 123,
+  // Is the component installed and enabled? If this is false no other keys are populated (NULL).
+  "installed": true,
+  // Component version
+  "version": "9.6.1",
+  // Maximum Akeeba Backup JSON API version supported.
+  "api": "3",
+  // Secret Key for the API. If one was not provided, it's automatically created.
+  "secret": "thisisanexamplesecretkey",
+  // Endpoints for the API
+  "endpoints": {
+    // APIv3 endpoints. This is always the one offered through the API application. Only for Akeeba Backup 9.7+.
+    "v3": [
+      "https://www.example.com/api/index.php/v3/akeebabackup"
+    ],
+    // APIv2 endpoints. Might be more than one (through API application and through frontend).
+    "v2": [
+      "https://www.example.com/api/index.php/v2/akeebabackup/index.php",
+      "https://www.example.com/index.php?option=com_akeebabackup&view=Api&format=raw"
+    ]
+  }
+}
+```
+
+On older versions of the component you also get `"v1"` endpoints for APIv1 (deprecated in December 2019).
+
+Panopticon currently only uses APIv1 and APIv2.
+
+### `akeebabackup.endpoint`
+
+The verified Akeeba Backup endpoint information. 
