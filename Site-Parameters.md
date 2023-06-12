@@ -106,11 +106,12 @@ Caches the information collected about core Joomla! and the server environment. 
 }
 ```
 
-### The `extensions` key
+## The `extensions` key
 
-It has two subkeys:
+It has three subkeys:
 * `list` A list of installed top-level extensions. This means it does not include core or third party sub-extensions, which are part of another package.
 * `lastAttempt` When was Panopticon's last attempt to fetch this information from Joomla (UNIX timestamp)?
+* `hasUpdates` 1 if any of the installed top-level extensions has updates available. This is updated when retrieving the list of extensions, and after installing each extension update.
 
 Each extension in the `list` is keyed by its extension ID and contains an object with the following items:
 
@@ -162,6 +163,8 @@ Each extension in the `list` is keyed by its extension ID and contains an object
 		"valid": false,
 	},
     // Does the extension have any associated update sites?
-	"hasUpdateSites": false
+	"hasUpdateSites": false,
+    // The IDs of the update sites for this extension. Most extensions will only have one update site.
+	"updatesites": [1, 2, 3, 4]
 }
 ```
