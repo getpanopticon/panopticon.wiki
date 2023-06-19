@@ -102,7 +102,25 @@ Caches the information collected about core Joomla! and the server environment. 
     // When was Panopticon's last attempt to fetch this information from Joomla (UNIX timestamp)?
     "lastAttempt": 1683481398,
     // Which version did Panopticon try to automatically install, or notified you about, or skipped over per config?
-    "lastAutoUpdateVersion": "4.3.0", 
+    "lastAutoUpdateVersion": "4.3.0",
+    // Information about the Panopticon Connector
+    "panopticon": {
+        "version": "1.0.0",
+        "date": "2023-06-13",
+        "api": 100
+    },
+    // Information about the Admin Tools installation (if installed)
+    "admintools": {
+        "enabled": true,
+        "renamed": false,
+        "secret_word": "boot",
+        "admindir": "administrator",
+        "awayschedule": {
+            "timezone": "Europe\/Athens",
+            "from": null,
+            "to": null
+        }
+    }
 }
 ```
 
