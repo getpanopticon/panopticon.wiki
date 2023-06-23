@@ -1,4 +1,8 @@
-Let's the installation down to discrete steps.
+**IMPORTANT!** This installation method is meant for expert users only.
+
+You can install Akeeba Panopticon using the command-line, e.g. as part of a deployment using Ansible, Puppet, etc. It can also come in handy if the person installing Panopticon does not have access to the web interface itself, e.g. a contractor deploying Panopticon to an Intranet over a tunnelled SSH connection.
+
+Below, you can find the discrete installation steps and the relevant commands.
 
 ## Create a configuration file
 
@@ -19,7 +23,7 @@ The `prefix` must be one to five **lowercase** alphanumeric characters (a-z, 0-9
 
 Upon successful execution of this command the `config.php` file will be created in Panopticon's installation root.
 
-## Create the database table
+## Create the database tables
 
 Run the command
 
@@ -29,7 +33,7 @@ php cli/panopticon.php database:update
 
 This will automatically connect to the database and create the necessary database tables.
 
-**Tip**: You can use the same command after updating Panopticon to update the database tables, if necessary.
+**Tip**: You can use the same command after updating Panopticon to update the database tables, if necessary. The `database:update` command is _idempotent_.
 
 ## Create an administrator user
 
@@ -39,7 +43,7 @@ You need to create a user to access Akeeba Panopticon's web interface. For examp
 php cli/panopticon.php user:create --username=admin --password="MyP@s5w0rD" --name "Super Administrator" --email="foo@example.com"
 ```
 
-**Tip**: If you ommit the `--password` parameter you will be asked to type in your password.
+**Tip**: If you omit the `--password` parameter you will be asked to type in your password. If you are using an automation script you can feed the password and a newline character to STDIN (standard input) in this case. This is a more secure alternative to having your password logged in the deployment log.
 
 ## Update the CRON jobs timing settings
 
@@ -56,3 +60,13 @@ You will then need to edit config.php and set
 ```
 
 the number being the maximum number of seconds reported by the previous command.
+
+## Set up the CRON job
+
+Finally, set up a CRON job which runs every minute. For example, add the following to your crontab file:
+
+```crontab
+* * * * * /path/to/php /path/to/panopticon/cli/panopticon.php task:run
+```
+
+where `/path/to/php` is the absolute path to the PHP-CLI executable and `/path/to/panopticon` is the absolute path to where Panopticon has been installed.
