@@ -8,8 +8,11 @@
   * [Domain, or subdomain](Preparing-for-installation.md#domain-or-subdomain)
   * [Database](Preparing-for-installation.md#database)
 * [Get Panopticon](Get-Panopticon.md)
-* [Web Installer](Web-Installer.md)
-* [CLI setup](CLI-setup.md)
+  * [Pre-built package](Get-Panopticon.md#pre-built-package)
+  * [Install from Git](Get-Panopticon.md#install-from-git)
+* Installation
+  * [Web Installer](Web-Installer.md)
+  * [CLI setup](CLI-setup.md)
 * [Updates](Updates.md)
 
 ### Using Panopticon
