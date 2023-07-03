@@ -29,4 +29,4 @@
 
 ### Miscellaneous
 
-* [Uptime Monitoring]
+* [[Uptime Monitoring]]
