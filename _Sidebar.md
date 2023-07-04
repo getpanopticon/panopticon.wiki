@@ -2,18 +2,10 @@
 
 ### Installation and Updates
 
-* [Preparing for installation](Preparing-for-installation)
-  * [Server requirements](Preparing-for-installation#server-requirements)
-  * [CRON jobs](Preparing-for-installation#cron-jobs)
-  * [Domain, or subdomain](Preparing-for-installation#domain-or-subdomain)
-  * [Database](Preparing-for-installation#database)
-* [Get Panopticon](Get-Panopticon)
-  * [Pre-built package](Get-Panopticon#pre-built-package)
-  * [Install from Git](Get-Panopticon#install-from-git)
-* Installation
-  * [Web Installer](Web-Installer)
-  * [CLI setup](CLI-setup)
-* [Updates](Updates)
+#### Installation
+
+* [Install Panopticon](Install-Panopticon)
+* [CRON Jobs](CRON-Jobs)
 
 ### Using Panopticon
 
@@ -22,7 +14,17 @@
 
 ### For Experts
 
+#### Installation and updates
+* [Install from Git](Install-from-Git)
+* [CLI setup](CLI-setup)
+* [Updates](Updates)
+
+#### Customisation
+
 * [Advanced Customisation (user code)](Advanced-Customisation-(User-Code))
+
+#### Reference
+
 * [Configuration parameters reference](Configuration-parameters)
 * [Site parameters reference](Site-Parameters)
 * [User parameters reference](User-Parameters)

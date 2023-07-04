@@ -1,15 +1,3 @@
-You can get Panopticon either as a pre-built package (recommended), or by building it from its sources. 
-
-## Pre-built package
-
-Download the installation package [from the Releases page](https://github.com/akeeba/panopticon/releases). The latest version is listed towards the top of the page.
-
-Extract the ZIP file you downloaded into the web root of the domain or subdomain you're installing Panopticon in. In most cases it's called `public_html`, `htdocs`, `www`, or is named after the domain or subdomain name you are installing Panopticon in.
-
-You can now run the [web installer](Web-Installer.md) or use the [CLI setup](CLI-setup.md) method.
-
-## Install from Git
-
 If you are an advanced user you can download Panopticon directly from Git. On top of [the minimum requirements](Home.md#requirements) you will also need:
 * Command-line access to your server, e.g. over SSH.
 * The PHP CLI executable in your path.
@@ -34,4 +22,4 @@ composer install
 
 This will automatically retrieve all dependencies, run `npm install`, and prepare the static resources (CSS, JavaScript, web fonts, images, etc).
 
-You can now run the [web installer](Web-Installer.md) or use the [CLI setup](CLI-setup.md) method.
+You can now run the web installer or use the [CLI setup](CLI-setup.md) method.

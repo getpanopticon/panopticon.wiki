@@ -1,0 +1,132 @@
+# Before you begin
+
+Panopticon is only really useful when you can _automate_ it. It can automatically check for Joomla! and extension updates, install Joomla! updates, send you emails, etc. This requires _something_ to tell it to periodically execute the tasks in its automation queue. This something is [CRON jobs](https://en.wikipedia.org/wiki/Cron).
+
+This documentation page talks about setting up CRON jobs for processing the Panopticon tasks queue. 
+
+A CRON job always refers to executing a command line script in a predefined schedule. Some servers do not support real CRON jobs, they instead let you enter a URL. This is a pseudo-CRON, and it's supported to a certain extent but not recommended.
+
+We will not explain how to create a CRON job on your site. This depends on your host and which hosting control panel software they are using. If unsure, ask your host. We cannot know how your particular host works. If we did, we'd have already put it in the documentation.
+
+## Paths to be replaced in the documentation
+
+All CLI (command line) CRON examples use the paths `/path/to/php` and `/dir/to/my/site`. These paths are fake, they need to be replaced. The former path needs to be the absolute filesystem path to the PHP CLI executable. The latter path needs to be the absolute filesystem path to the root of your Panopticon installation. If unsure, ask your host. We cannot know what they are on your server; if we did, we'd have already put it in the documentation.
+
+## Mind the path to PHP
+
+Please be cautious about what you use to replace `/path/to/php`. The PHP binary specified in that path **MUST** be the CLI binary of PHP. Panopticon's command line script will _NOT_ work with the CGI/FastCGI script. To determine if you have the right script, run `/path/to/php -v`. You should get something similar to the following:
+```text
+PHP 8.2.7 (cli) (built: Jun 15 2023 02:44:23) (NTS)
+Copyright (c) The PHP Group
+Zend Engine v4.2.7, Copyright (c) Zend Technologies
+    with Zend OPcache v8.2.7, Copyright (c), by Zend Technologies
+```
+Note the first line. Right after the version it states “**(cli)**”. This tells us it's the right binary.
+
+If, instead you get something like the following then you are using the wrong binary:
+```text
+PHP 8.2.7 (cgi-fcgi) (built: Jun 15 2023 02:44:31)
+Copyright (c) The PHP Group
+Zend Engine v4.2.7, Copyright (c) Zend Technologies
+    with Zend OPcache v8.2.7, Copyright (c), by Zend Technologies
+```
+Note the first line. Right after the version it states “**(cgi-fcgi)**”. This is the **WRONG** binary. CGI / FastCGI can only be used for serving web pages. It has a different set of restrictions which makes it unsuitable for running command-line scripts. 
+
+# Real (CLI) CRON
+
+This is the preferred option when your host:
+
+1. supports real CRON jobs which can execute command-line scripts
+2. the maximum execution time for CRON jobs —in other words, the maximum CPU time as returned by `ulimit -t`— is _at least_ 30 seconds
+3. you can schedule tasks to run _every minute_
+
+>**What if this is not the case?** If your host does not meet these criteria you should go to a different host. These criteria are reasonable for mid-range, fairly inexpensive hosting since the mid-2010s. Hosts which do not allow that are either trying to cram too many sites on a server, or their knowledge of setting up a server is stuck in the early days of web hosting back in the early 2000s. Either way, their artificial limitations would prevent you from using Panopticon correctly.
+
+Create a new CRON job for the command
+```bash
+/path/to/php /dir/to/my/site/cli/panopticon.php task:run --loop
+```
+where `/path/to/php` and `/dir/to/my/site` are to be replaced as explained above.
+
+Make sure the command runs every minute. That's the CRON expression `* * * * *` (there are five stars in this expression).
+
+>**WARNING!** Panopticon's automation will NOT run reliably if you use a different schedule for its CRON job. Its CRON job **MUST** run every minute.
+
+Once you are sure that the CRON job runs correctly you may change that command line to read
+
+```bash
+/path/to/php /dir/to/my/site/cli/panopticon.php task:run --loop >/dev/null 2>&1
+```
+
+The `>/dev/null 2>&1` part at the end of the command line suppresses all output, therefore the host's CRON service will no longer be sending you emails about the execution of the CRON jobs every minute.
+
+## What does the `--loop` option do?
+
+The `task:run` command of the CLI CRON script processes pending items in Panopticon's task queue. Once the queue is empty, the script exits. It will not run until the CRON service tells it to run again, something which can take the better part of a minute.
+
+If a new task is added during this ‘dead’ time, it's not executed until the script runs again. This may be confusing for the user.
+
+Imagine the following example:
+
+* `00:13:00` The script executes and finds two tasks to execute.
+* `00:13:07` The script has executed the two tasks and exits.
+* `00:13:23` The user clicks on a UI button to update Joomla! on a site.
+* `00:14:00` The script executes again, finds the new task, and starts the Joomla! update on the site, per the user's instructions.
+
+From the user's perspective, nothing was happening between `00:13:23` and `00:14:00`, a whole 37 seconds. They could see that the update is scheduled, but it was not starting. The user might get confused as to why nothing is happening, especially if they know that no other site is being updated at that point in time.
+
+This is where the `--loop` option comes in. When this option is present, the script processes all pending tasks. When it sees that no other tasks are available it does not exit. It goes to sleep for 10 seconds. Then it checks for pending tasks again. This repeats until the script reaches the “Maximum Execution Time” configured in the System Configuration page which is typically _longer_ than one minute. This means that the execution of the CLI CRON scripts overlaps and the dead time is limited to a few seconds instead of the better part of a minute.
+
+Let's repeat our example with the `--loop` option.
+
+* `00:13:00` The script executes and finds two tasks to execute.
+* `00:13:07` The script has executed the two tasks and sleeps for 10 seconds.
+* `00:13:17` The script finds no tasks and sleeps for 10 seconds.
+* `00:13:23` The user clicks on a UI button to update Joomla! on a site.
+* `00:13:27` The script checks again for pending tasks and starts the Joomla! update on the site, per the user's instructions.
+* …
+
+As you can see, the time between the user clicking on the button to schedule the update and the update starting has dropped from 37 seconds down to 4 seconds. It could be even less due to the overlapping of CRON executions. Let's repeat the example with two CRON scripts executing at the same time (Maximum Execution Time being 100 seconds):
+
+* `00:12:00` Script instance 1 executes and finds one task to execute.
+* `00:12:05` Script instance 1 finishes processing tasks and sleeps for 10 seconds.
+* `00:12:15` Script instance 1 finds no tasks and sleeps for 10 seconds.
+* `00:12:25` Script instance 1 finds no tasks and sleeps for 10 seconds.
+* `00:12:35` Script instance 1 finds no tasks and sleeps for 10 seconds.
+* `00:12:45` Script instance 1 finds no tasks and sleeps for 10 seconds.
+* `00:12:55` Script instance 1 finds no tasks and sleeps for 10 seconds.
+* `00:13:00` Script instance 2 executes and finds two tasks to execute.
+* `00:13:05` Script instance 1 finds no tasks and sleeps for 10 seconds.
+* `00:13:07` The script has executed the two tasks and sleeps for 10 seconds.
+* `00:13:15` Script instance 1 finds no tasks and sleeps for 10 seconds.
+* `00:13:17` Script instance 2 finds no tasks and sleeps for 10 seconds.
+* `00:13:23` The user clicks on a UI button to update Joomla! on a site.
+* `00:13:25` Script instance 1 finds the new task and starts the Joomla! update on the site, per the user's instructions.
+* `00:13:27` Script instance 2 finds no tasks and sleeps for 10 seconds.
+* …
+
+Therefore, using the `--loop` option allows a single CRON job to offer a much more responsive experience and increase the number of tasks which can be handled by your Panopticon installation.
+
+## Handling installations with dozens to thousands of sites
+
+PHP is a single-threaded language by design. This means that it can do one thing at a time; it cannot really do parallel execution (at least not in the way most people would imagine). This means that the CLI CRON script can only process one task at any given time. When it's done with one task it moves onto the next, and so on and so forth.
+
+When your Panopticon installation grows to monitor several dozens, or even thousands, of sites there will simply be too many tasks to be handled by a single CRON job. Simply put, the available time to do things will be much less than the time requires to perform all tasks across all monitored sites. In this case you need to **create more CRON jobs**.
+
+This works because each CRON job retrieves the task to execute _atomically_, i.e. in a way that it's guaranteed (to the extent that MySQL table locking permits) to not let two or more scripts try to run the same task at the same time.
+
+There is no hard limit on how many sites can be handled by a single CLI CRON job. The rule of thumb is that a single CLI CRON job can handle between 10 and 30 sites, depending on how complex (number of extensions installed) the sites are, and how fast the servers hosting them are.
+
+The CLI CRON job script is designed to consume a minimal amount of memory, about 5MiB or less in most cases. This means that even a memory–limited shared site can easily run 10–15 CRON jobs without hitting any memory limits. 
+
+# Web pseudo-CRON
+
+Panopticon also provides a special URL which, when accessed, processes the task queue. This is documented in the software itself.
+
+We **do not** recommend using this option.
+
+Web requests usually have a stricter maximum CPU time usage limit than CLI scripts and there's also the timeout limits of PHP itself and the web server to take into account. Because of this restriction, there is no equivalent to the CLI CRON script's `--loop` option, which means that at the very least the URL can process _less_ tasks than a real CLI CRON job in the same amount of time. On some hosts these limits may be too low (2 to 10 seconds), to the point that they become practically unusable for automating Panopticon with a web-based pseudo–CRON. 
+
+Web servers also tend to block an IP address which calls the same URL repeatedly. This means that you are likely unable to set up multiple web-based pseudo–CRON jobs. This prevents you from monitoring more than a small handful of sites.
+
+Generally speaking, using the web pseudo-CRON is a _bad idea_. Don't do it. You will suffer.
