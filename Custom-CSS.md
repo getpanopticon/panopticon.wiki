@@ -6,7 +6,7 @@ To customise the CSS, first copy the `media/scss/theme.scss` to a different name
 
 Then, you can compile the SCSS to CSS. There are plenty of solutions out there. We use the command-line NPM `sass`, but there are GUI tools as well.
 
-Please remember that you will need the Bootstrap source SCSS files to compile Panopticon's SCSS. If you have installed Panopticon by cloning the Git repository you can install them with `npm install`.
+Please remember that you will need the Bootstrap source SCSS files to compile Panopticon's SCSS. If you have command-line access you can always run `npm install` in Panopticon's root folder to do that.
 
 The compiled file, e.g. `custom.css`, must be placed into the `media/css` folder.
 
