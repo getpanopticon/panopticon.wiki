@@ -21,6 +21,7 @@
 
 #### Customisation
 
+* [[The .htaccess file]]
 * [Advanced Customisation (user code)](Advanced-Customisation-(User-Code))
 * [[Custom CSS]]
 
