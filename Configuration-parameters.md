@@ -64,6 +64,15 @@ This is automatically set at the end of the initial installation, after the CRON
 
 Controls how the HTML application displays its information.
 
+### `theme`
+**Custom CSS File**
+
+Which CSS file should be loaded from `media/css`?
+
+Default: `theme` (loads `media/css/theme.min.css`)
+
+Valid settings: the base name, without extension, of any `.css` or `.min.css` file in the `media/css` folder.
+
 ### `darkmode`
 **Dark Mode**
 
