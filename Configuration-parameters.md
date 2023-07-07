@@ -13,6 +13,15 @@ Default: 1440
 
 UOM: Minutes
 
+### `language`
+**Default language**
+
+The language to use by default for displaying the Panopticon interface.
+
+Default: `en-GB`
+
+Valid range: the name, without the `.ini` extension, of any language file found in the `languages` folder.
+
 ### `timezone`
 **Time Zone**
 
