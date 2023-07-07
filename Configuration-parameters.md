@@ -13,6 +13,15 @@ Default: 1440
 
 UOM: Minutes
 
+### `language`
+**Default language**
+
+The language to use by default for displaying the Panopticon interface.
+
+Default: `en-GB`
+
+Valid range: the name, without the `.ini` extension, of any language file found in the `languages` folder.
+
 ### `timezone`
 **Time Zone**
 
@@ -63,6 +72,15 @@ This is automatically set at the end of the initial installation, after the CRON
 ## Display preferences
 
 Controls how the HTML application displays its information.
+
+### `theme`
+**Custom CSS File**
+
+Which CSS file should be loaded from `media/css`?
+
+Default: `theme` (loads `media/css/theme.min.css`)
+
+Valid settings: the base name, without extension, of any `.css` or `.min.css` file in the `media/css` folder.
 
 ### `darkmode`
 **Dark Mode**
