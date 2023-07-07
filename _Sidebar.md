@@ -30,5 +30,10 @@
 * [User parameters reference](User-Parameters)
 
 ### Miscellaneous
+* 
+* [[Etymology]]
+* [[Philosophy]]
+
+### Features We Decided Against
 
 * [[Uptime Monitoring]]
