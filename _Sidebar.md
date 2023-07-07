@@ -32,7 +32,7 @@
 * [User parameters reference](User-Parameters)
 
 ### Miscellaneous
-* 
+
 * [[Etymology]]
 * [[Philosophy]]
 
