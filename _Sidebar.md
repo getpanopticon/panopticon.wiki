@@ -17,6 +17,7 @@
 #### Installation and updates
 * [Install from Git](Install-from-Git)
 * [CLI setup](CLI-setup)
+* [[Using Docker]]
 * [Updates](Updates)
 
 #### Customisation
