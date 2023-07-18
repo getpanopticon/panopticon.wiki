@@ -11,7 +11,7 @@ Before you start installing Akeeba Panopticon you need to create a MySQL databas
 Then, you need to run the following command:
 
 ```bash
-php cli/panopticon.php config:create --driver mysqli --host localhost --user USER --pass PASS --name DBNAME \
+php cli/panopticon.php config:create --driver mysqli --host localhost --user USER --password PASS --name DBNAME \
     --prefix "ak_"
 ```
 
