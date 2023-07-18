@@ -87,9 +87,9 @@ Valid settings: the base name, without extension, of any `.css` or `.min.css` fi
 
 Should the application automatically switch to dark mode?
 
-Default: -1 (use browser settings)
+Default: 1 (use browser settings)
 
-Valid settings: -1 (auto; use browser), 0 (always light), 1 (always dark)
+Valid settings: 1 (auto; use browser), 2 (always light), 3 (always dark)
 
 ### `fontsize`
 **Font size**
