@@ -53,13 +53,14 @@ Assuming that you will be running the Panopticon CRON jobs from a CLI context, r
 php cli/panopticon.php config:maxtime:test
 ```
 
-You will then need to edit config.php and set
+You will then need to run:
 
-```injectablephp
-	public $max_execution = 180;
+```bash
+php cli/panopticon.php config:set max_execution 180
+php cli/panopticon.php config:set finished_setup true
 ```
 
-the number being the maximum number of seconds reported by the previous command.
+the number (180 in the example) being the maximum number of seconds reported by the previous command.
 
 ## Set up the CRON job
 
@@ -70,3 +71,13 @@ Finally, set up a CRON job which runs every minute. For example, add the followi
 ```
 
 where `/path/to/php` is the absolute path to the PHP-CLI executable and `/path/to/panopticon` is the absolute path to where Panopticon has been installed.
+
+Tip: You can automate the creation of the CRON job using the following shell code:
+```bash
+crontab -u myuser -l > mycron
+echo "* * * * * /path/to/php /path/to/panopticon/cli/panopticon.php task:run" >> mycron
+crontab -u myuser mycron
+rm mycron
+```
+
+where `myuser` is the username under which you want the CRON job to run, `/path/to/php` is the absolute path to the PHP-CLI executable, and `/path/to/panopticon` is the absolute path to where Panopticon has been installed.
