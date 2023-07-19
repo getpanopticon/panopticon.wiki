@@ -35,7 +35,11 @@ After installing the connector software to your site, you will need to get the E
 
 Copy the Endpoint and API Token from your site's administrator backend to Panopticon's fields.
 
+Please note that the API Token may end with one or more equal signs (`=`). When you double-click on the API token these _are not selected_. If they are missing, the token is invalid and triggers an invalid login error on your site.
+
 > ℹ If you have trouble connecting please check that your server's firewall or any security software installed on or in front of your site is not preventing access to your site. To make it easier for you to create a whitelist record, if necessary, Panopticon prints the public hostname and public IP address of the server you have installed Panopticon on at the bottom of the page. It also lists the `User-Agent` HTTP header sent be panopticon (it always starts with `panopticon/`).
+
+Panopticon will try to connect ot your site using this information after you click Save or Save & Close. If you receive a message that you are getting a 403 (Access Denied) error after having tried the wrong token, and you are using Admin Tools Professional, go to your site's administrator backend, Components, Admin Tools for Joomla, Web Application Firewall, Auto Blocked IP Addresses. If you see an address which matches the IP addresses reported by Panopticon _OR_ you see a record with an IPv6 address (the ones with the `:` in them) at around the same time you tried adding your site: note down the IP address, go to Components, Admin Tools for Joomla, Web Application Firewall, Unblock an IP and past the IP address there, then click on Unblock this IP.
 
 #### Administrator Directory Password Protection
 
