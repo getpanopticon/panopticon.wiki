@@ -4,27 +4,29 @@
 
 #### Installation
 
-* [Install Panopticon](Install-Panopticon)
-* [CRON Jobs](CRON-Jobs)
+* [[Install Panopticon]]
+* [[CRON Jobs]]
 
 ### Using Panopticon
 
+* [[Managing Sites]]
 * [Mail templates](Mail-Templates)
 * [Log files](Working-with-log-files)
 
 ### For Experts
 
 #### Installation and updates
-* [Install from Git](Install-from-Git)
-* [CLI setup](CLI-setup)
+* [[Install from Git]]
+* [[CLI setup]]
 * [[Using Docker]]
-* [Updates](Updates)
+* [[Updates]]
 
 #### Customisation
 
 * [[The .htaccess file]]
 * [Advanced Customisation (user code)](Advanced-Customisation-(User-Code))
 * [[Custom CSS]]
+* [[Advanced Permissions]]
 
 #### Reference
 

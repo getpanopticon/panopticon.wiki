@@ -27,6 +27,6 @@ The server running Panopticon must meet the following minimum requirements:
 * Able to run CRON jobs, either command-line (preferred) or URLs with a frequency of once every minute
 
 The sites being monitored (running the Panopticon Connector) must meet the following minimum requirements:
-* Joomla 4.0 or later
+* Joomla 3.9, 3.10, 4.0, 4.1, 4.2, 4.3, 4.4, or 5.0
 * PHP 7.2 or later
-* The Joomla! API application must not be disabled
+* The Joomla! API application must not be disabled on Joomla 4 and 5
