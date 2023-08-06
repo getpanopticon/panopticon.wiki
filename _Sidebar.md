@@ -20,6 +20,7 @@
 * [[CLI setup]]
 * [[Using Docker]]
 * [[Updates]]
+* [[Building the connectors]]
 
 #### Customisation
 
