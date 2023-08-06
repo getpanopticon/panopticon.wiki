@@ -52,6 +52,8 @@ To build the connectors you need to have the working copies of three Git reposit
 * Akeeba Panopticon Connector for Joomla `https://github.com/akeeba/panopticon-connector` in `panopticon-connector`
 * Akeeba Panopticon Connector for Joomla 3.9 and 3.10 `https://github.com/akeeba/panopticon_connector_j3` in `panopticon_connector_j3`
 
+After cloning the repositories you need to run `composer install` on each one of them to update the dependencies.
+
 You can do this from the terminal, putting everything in the `panopticon-sources` directory under your home folder:
 
 ```bash
@@ -60,13 +62,22 @@ cd ~/panopticon-sources
 git clone https://github.com/akeeba/buildfiles.git
 git clone https://github.com/akeeba/panopticon-connector
 git clone https://github.com/akeeba/panopticon_connector_j3
+pushd buildfiles
+composer install
+popd
+pushd panopticon-connector
+composer install
+popd
+pushd panopticon_connector_j3
+composer install
+popd
 ```
 
 ## Building the connectors
 
 You just need to change into the directory of each connector package and run `phing`. This creates the installable ZIP package in the repository's `release` directory.
 
-Remember to run `git pull` before building each connector. This will ensure you always have a connector built against the latest code.
+Remember to run `git pull` and `composer install` before building each connector. This will ensure you always have a connector built against the latest code and the corresponding, updated dependencies.
 
 Assuming your repository working copies are as described in the previous section, you can do the following from the command line:
 
@@ -74,10 +85,12 @@ Assuming your repository working copies are as described in the previous section
 cd ~/panopticon-sources
 pushd panopticon-connector
 git pull
+composer install
 phing
 popd
 pushd panopticon_connector_j3
 git pull
+composer install
 phing
 popd
 ```
