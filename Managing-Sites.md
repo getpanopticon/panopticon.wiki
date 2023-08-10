@@ -69,7 +69,7 @@ Controls how Joomla!™ updates will be taking place.
 **What To Do On CMS Update Found** tells Panopticon to do when an update for Joomla!™ is found:
 * **Do nothing**. Panopticon will take no action. When you visit Panopticon you will be shown the information that an update is available.
 * **Send email**. Panopticon will email you about the availability of the update, but it will not install it for you.
-* **Install patch versions only**. Panopticon will install only patch updates, i.e. updates where only the _third_ number of a version changes e.g. 1.2.**3** to 1.2.**4**. This also installs versions where all three version numbers remain the same but the stability indicator has changed, e.g. 1.2.3**-Beta1** to 1.2.3**-Beta2** and 1.2.3**-RC2** to 1.2.3 (unstable to stable). For any other detected version it acts as “Do nothing”.
+* **Install patch versions only**. Panopticon will install only patch updates, i.e. updates where only the _third_ number of a version changes e.g. 1.2.**3** to 1.2.**4**. This also installs versions where all three version numbers remain the same but the stability indicator has changed, e.g. 1.2.3-**Beta1** to 1.2.3-**Beta2** and 1.2.3-**RC2** to 1.2.3 (unstable to stable). For any other detected version it acts as “Do nothing”.
 * **Install minor versions only**. Panopticon will install only patch updates (as above) and minor updates, i.e. stable updates where the _second_ number of the version changes, but the _first_ remains the same, e.g. 1.**2**.3 to 1.**3**.2 but NOT 1.2.3 to 2.0.0.
 * **Install any version**. Panopticon will install any new version, even major releases.
 
@@ -83,7 +83,7 @@ We strongly recommend against using “Install any version”. Major versions of
 
 > ℹ Panopticon will email you after every attempt at installing an update. It will also email you when an update is foind when you use the Send Email option.
 
-Finally, please note that Panopticon —unlike the Joomla Update component shipped with Joomla— will try to download the update package on your site using _chunked downloads_. That is to say, it will try to download anywhere from 56KiB to 10MiB at a time, trying to ensure that the download will not time out. This lets you update sites which would otherwise fail to update with Joomla Update itself. The rest of the update process is handled by your site's Joomla Update code. Therefore, if the update fails it's Joomla!™ which messed up, not Panopticon.
+Finally, please note that Panopticon — unlike the Joomla Update component shipped with Joomla — will try to download the update package on your site using _chunked downloads_. That is to say, it will try to download anywhere from 56KiB to 10MiB at a time, trying to ensure that the download will not time out. This lets you update sites which would otherwise fail to update with Joomla Update itself. The rest of the update process is handled by your site's Joomla Update code. Therefore, if the update fails it's Joomla!™ which messed up, not Panopticon.
 
 ### Extensions Update
 
