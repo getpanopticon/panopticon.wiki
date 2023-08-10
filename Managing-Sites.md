@@ -35,7 +35,7 @@ After installing the connector software to your site, you will need to get the E
 
 Copy the Endpoint and API Token from your site's administrator backend to Panopticon's fields.
 
-> ℹ If you have trouble connecting please check that your server's firewall or any security software installed on or in front of your site is not preventing access to your site. To make it easier for you to create a whitelist record, if necessary, Panopticon prints the public hostname and public IP address of the server you have installed Panopticon on at the bottom of the page. It also lists the `User-Agent` HTTP header sent be panopticon (it always starts with `panopticon/`).
+> ℹ If you have trouble connecting please check that your server's firewall or any security software installed on or in front of your site is not preventing access to your site. To make it easier for you to create a whitelist record, if necessary, Panopticon prints the public hostname and public IP address of the server you have installed Panopticon on at the bottom of the page. It also lists the `User-Agent` HTTP header sent by Panopticon (it always starts with `panopticon/`).
 
 #### Administrator Directory Password Protection
 
