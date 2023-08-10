@@ -100,3 +100,13 @@ You cannot change the preference for Akeeba Panopticon's connector software. It 
 Updates are always scheduled to run as soon as possible.
 
 Extension updates is performed by the Joomla!™ core code running on your site. Panopticon simply tells it which extensions to update. If the update fails it's because Joomla!™ messed up, not because Panopticon did something wrong.
+
+## Invalid login logs / messages on your site
+
+After clicking on Save or Save & Close when adding a site which is not already connected with Panopticon, or when the endpoint or token changed, you may notice that your site logs an invalid login. If you have Admin Tools Professional installed on your site you will receive an email about it. This is normal and expected.
+
+When adding a site we check if the Joomla! API application is available, and that it responds with the expected error message when we do not provide an authentication token. This is a deliberate check. It allows Panopticon to determine whether the Joomla! API application throws an error regardless of the existence of authentication information which would indicate something is wrong with the server, or the site configuration. If that happens, Panopticon will let you know.
+
+Moreover, by not using an authentication token during this check we make sure that any observed problem is not the result of the server itself (e.g. Apache mod_security2), or any similar protection on or in front of the server, getting triggered by the long gibberish that's the authentication token.
+
+Therefore, you should ignore a log message, or an email, about an invalid login attempt to the API application.
