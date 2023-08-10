@@ -77,7 +77,7 @@ We strongly recommend against using “Install any version”. Major versions of
 
 **When Should Updates Be Installed** tells Panopticon when to schedule the installation of updates.
 * **Immediately** tries to install the updated version as soon as possible. This may really be immediate, or it may be after several hours, depending on how many sites you have that need to be updated at the same time.
-* **Time of Day** schedules the update to take place sometime _after_ the time of the day described in “Time of the dat to install updates on”. Remember that the time _is always expressed in the GMT timezone_.
+* **Time of Day** schedules the update to take place sometime _after_ the time of the day described in “Time of the day to install updates on”. Remember that the time _is always expressed in the GMT timezone_.
 
 **CC the Following Email Addresses** tells Panopticon to email not only the owner user of the site, but also the email addresses listed here.
 
