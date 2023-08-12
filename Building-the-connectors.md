@@ -1,4 +1,4 @@
-**The vast majority of users _do not need_ to build the connectors yourself**. It is recommended that you use the pre-build, versioned connectors instead.
+**The vast majority of users _do not need_ to build the connectors yourself**. It is recommended that you use the pre-built, versioned connectors instead.
 
 Building the connector is only meant for experts, and only in very specific use cases. You should only need to build the connector yourself if you suspect you are affected by a bug which has been resolved in the development branch of the connector's repository, but has not yet made it to a published release. Alternatively, you will need to build the connector yourself if you are working on the code of the connector, e.g. to make a Pull Request for a bug fix or new feature.
 
