@@ -2,7 +2,7 @@
 
 Email messages which have a system-wide (Panopticon installation) scope are only sent to users with the `Super` privilege.
 
-Email messages concerning a site are sent to all users with the `Super` and `Manage` privileges. Moreover, they are sent to the users you have chose to CC, as set up in the site's configuration.
+Email messages concerning a site are sent to all users with the `Super` and `Manage` privileges. Moreover, they are sent to the users you have chosen to CC, as set up in the site's configuration.
 
 ## Common CSS
 
