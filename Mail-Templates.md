@@ -12,7 +12,7 @@ To work around those problems, Panopticon can insert CSS styles within the `<hea
 
 Go to Mail Templates and click on Common CSS in the toolbar to edit the CSS which is added to all HTML-formatted email messages.
 
-The Common CSS is also loaded automatically into the mail template editor. Therefore, what you see is (mostly) what you get. Please keep in mind that most email clients support a subset of the CSS syntax.
+The Common CSS is also loaded automatically into the mail template editor. Therefore, what you see is (mostly) what you get. Please keep in mind that most email clients only support a subset of the CSS syntax.
 
 ## Mail Template Types
 
