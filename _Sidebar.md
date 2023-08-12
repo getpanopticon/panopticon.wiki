@@ -31,9 +31,9 @@
 
 #### Reference
 
-* [Configuration parameters reference](Configuration-parameters)
-* [Site parameters reference](Site-Parameters)
-* [User parameters reference](User-Parameters)
+* [Configuration parameters](Configuration-parameters)
+* [Site parameters](Site-Parameters)
+* [User parameters](User-Parameters)
 
 ### Miscellaneous
 
