@@ -2,7 +2,7 @@
 
 Email messages which have a system-wide (Panopticon installation) scope are only sent to users with the `Super` privilege.
 
-Email messages concerning a site are sent to all users with the `Super` and `Manage` privileges. Moreover, they are sent to the users you have chose to CC, as set up in the site's configuration.
+Email messages concerning a site are sent to all users with the `Super` and `Manage` privileges. Moreover, they are sent to the users you have chosen to CC, as set up in the site's configuration.
 
 ## Common CSS
 
@@ -12,7 +12,7 @@ To work around those problems, Panopticon can insert CSS styles within the `<hea
 
 Go to Mail Templates and click on Common CSS in the toolbar to edit the CSS which is added to all HTML-formatted email messages.
 
-The Common CSS is also loaded automatically into the mail template editor. Therefore, what you see is (mostly) what you get. Please keep in mind that most email clients support a subset of the CSS syntax.
+The Common CSS is also loaded automatically into the mail template editor. Therefore, what you see is (mostly) what you get. Please keep in mind that most email clients only support a subset of the CSS syntax.
 
 ## Mail Template Types
 
@@ -24,7 +24,7 @@ If a mail template is missing the corresponding email is not sent.
 
 Every mail template has a Subject, HTML Content, and Plain Text Content. The Subject is, of course, the subject line of the email message sent. The emails are sent as both HTML formatted email and as plain text email. The HTML Content of a mail template is the HTML-formatted version of the email, whereas the Plain Text Content is the plain text (not formatted text) version. They are defined separately because they are expected to differ ever so slightly in content.
 
-All three content fields —Subject, HTML Content, and Plain Text Content— support _variables_. The variables are in the form `[SOME_THING]` (uppercase string enclosed in square brackets). They are replaced before the email is sent.
+All three content fields — Subject, HTML Content, and Plain Text Content — support _variables_. The variables are in the form `[SOME_THING]` (uppercase string enclosed in square brackets). They are replaced before the email is sent.
 
 All mail types support the following variables:
 

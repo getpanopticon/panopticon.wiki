@@ -73,7 +73,7 @@ Controls how Joomla!™ updates will be taking place.
 **What To Do On CMS Update Found** tells Panopticon to do when an update for Joomla!™ is found:
 * **Do nothing**. Panopticon will take no action. When you visit Panopticon you will be shown the information that an update is available.
 * **Send email**. Panopticon will email you about the availability of the update, but it will not install it for you.
-* **Install patch versions only**. Panopticon will install only patch updates, i.e. updates where only the _third_ number of a version changes e.g. 1.2.**3** to 1.2.**4**. This also installs versions where all three version numbers remain the same but the stability indicator has changed, e.g. 1.2.3**-Beta1** to 1.2.3**-Beta2** and 1.2.3**-RC2** to 1.2.3 (unstable to stable). For any other detected version it acts as “Do nothing”.
+* **Install patch versions only**. Panopticon will install only patch updates, i.e. updates where only the _third_ number of a version changes e.g. 1.2.**3** to 1.2.**4**. This also installs versions where all three version numbers remain the same but the stability indicator has changed, e.g. 1.2.3-**Beta1** to 1.2.3-**Beta2** and 1.2.3-**RC2** to 1.2.3 (unstable to stable). For any other detected version it acts as “Do nothing”.
 * **Install minor versions only**. Panopticon will install only patch updates (as above) and minor updates, i.e. stable updates where the _second_ number of the version changes, but the _first_ remains the same, e.g. 1.**2**.3 to 1.**3**.2 but NOT 1.2.3 to 2.0.0.
 * **Install any version**. Panopticon will install any new version, even major releases.
 
@@ -81,13 +81,13 @@ We strongly recommend against using “Install any version”. Major versions of
 
 **When Should Updates Be Installed** tells Panopticon when to schedule the installation of updates.
 * **Immediately** tries to install the updated version as soon as possible. This may really be immediate, or it may be after several hours, depending on how many sites you have that need to be updated at the same time.
-* **Time of Day** schedules the update to take place sometime _after_ the time of the day described in “Time of the dat to install updates on”. Remember that the time _is always expressed in the GMT timezone_.
+* **Time of Day** schedules the update to take place sometime _after_ the time of the day described in “Time of the day to install updates on”. Remember that the time _is always expressed in the GMT timezone_.
 
 **CC the Following Email Addresses** tells Panopticon to email not only the owner user of the site, but also the email addresses listed here.
 
 > ℹ Panopticon will email you after every attempt at installing an update. It will also email you when an update is foind when you use the Send Email option.
 
-Finally, please note that Panopticon —unlike the Joomla Update component shipped with Joomla— will try to download the update package on your site using _chunked downloads_. That is to say, it will try to download anywhere from 56KiB to 10MiB at a time, trying to ensure that the download will not time out. This lets you update sites which would otherwise fail to update with Joomla Update itself. The rest of the update process is handled by your site's Joomla Update code. Therefore, if the update fails it's Joomla!™ which messed up, not Panopticon.
+Finally, please note that Panopticon — unlike the Joomla Update component shipped with Joomla — will try to download the update package on your site using _chunked downloads_. That is to say, it will try to download anywhere from 56KiB to 10MiB at a time, trying to ensure that the download will not time out. This lets you update sites which would otherwise fail to update with Joomla Update itself. The rest of the update process is handled by your site's Joomla Update code. Therefore, if the update fails it's Joomla!™ which messed up, not Panopticon.
 
 ### Extensions Update
 
@@ -104,3 +104,13 @@ You cannot change the preference for Akeeba Panopticon's connector software. It 
 Updates are always scheduled to run as soon as possible.
 
 Extension updates is performed by the Joomla!™ core code running on your site. Panopticon simply tells it which extensions to update. If the update fails it's because Joomla!™ messed up, not because Panopticon did something wrong.
+
+## Invalid login logs / messages on your site
+
+After clicking on Save or Save & Close when adding a site which is not already connected with Panopticon, or when the endpoint or token changed, you may notice that your site logs an invalid login. If you have Admin Tools Professional installed on your site you will receive an email about it. This is normal and expected.
+
+When adding a site we check if the Joomla! API application is available, and that it responds with the expected error message when we do not provide an authentication token. This is a deliberate check. It allows Panopticon to determine whether the Joomla! API application throws an error regardless of the existence of authentication information which would indicate something is wrong with the server, or the site configuration. If that happens, Panopticon will let you know.
+
+Moreover, by not using an authentication token during this check we make sure that any observed problem is not the result of the server itself (e.g. Apache mod_security2), or any similar protection on or in front of the server, getting triggered by the long gibberish that's the authentication token.
+
+Therefore, you should ignore a log message, or an email, about an invalid login attempt to the API application.
