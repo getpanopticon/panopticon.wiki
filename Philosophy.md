@@ -24,7 +24,7 @@ Likewise, we could have very easily built our own site monitoring and backup sch
 
 Like all our software, it doesn't make the task — in this case, site monitoring — possible. It only gives you the _choice_ of doing that while maintaining ownership and control over your data and the software you use. If you decide this software is not for you, this is still a net positive. You made an informed choice instead of being forced into using a SaaS because you had no other choice. 
 
-There are always second order effects from using FOSS instead of proprietary software. We do expect that a lot of users will see a reduction in their costs for site monitoring should they choose to use Panopticon. That said, please bear in mind that being cheap is never the primary objective of FOSS. It's a positive side effect of the Freedoms teh FOSS licenses afford you.
+There are always second order effects from using FOSS instead of proprietary software. We do expect that a lot of users will see a reduction in their costs for site monitoring should they choose to use Panopticon. That said, please bear in mind that being cheap is never the primary objective of FOSS. It's a positive side effect of the Freedoms the FOSS licenses afford you.
 
 > The reward of a thing well done is to have done it.
 > — Ralph Waldo Emerson, American philosopher
