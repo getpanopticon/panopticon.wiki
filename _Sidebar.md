@@ -10,6 +10,10 @@
 ### Using Panopticon
 
 * [[Managing Sites]]
+* Working with sites
+  * [[Site Overview]]
+  * [[Backup Management]] <small>with Akeeba Backup Pro</small>
+  * [[Security]] <small>with Admin Tools Pro</small>
 * [Mail templates](Mail-Templates)
 * [Log files](Working-with-log-files)
 
