@@ -18,6 +18,8 @@ The first time you open Panopticon you are greeted with the welcome page.
 
 Click on “Let's go!” to start setting up Panopticon.
 
+If Panopticon finds an issue with your PHP session save path being unwritable by PHP it will show you a page about it. We strongly recommend to follow our instructions in the [[Fixing your session save path]] page and then restarting the installation.
+
 ## Check Requirements
 
 The very next thing that happens is that Panopticon checks whether your server meets the minimum requirements.
