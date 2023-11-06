@@ -146,9 +146,11 @@ The output of the application is generated similarly to Joomla! itself: using vi
 
 The original files can be found in the `ViewTemplates` folder. Each subfolder in there corresponds to the `view=...` part of a URL.
 
-You can create your won `ViewTemplates` folder inside the `user_code` folder to _override_ the view templates shipped with Panopticon. For example, you can copy `ViewTemplates/main/default.blade.php` into `user_code/ViewTemplates/main/default.blade.php` to customise Panopticon's main page.
+You can create your own `ViewTemplates` folder inside the `user_code` folder to _override_ the view templates shipped with Panopticon. For example, you can copy `ViewTemplates/main/default.blade.php` into `user_code/ViewTemplates/main/default.blade.php` to customise Panopticon's main page.
 
 **Tip**: If you do not see your changes taking effect immediately, delete the contents of the `tmp/compiled_templates` folder.
+
+Make sure you frequently check your view template overrides against the original files supplied with Panopticon. Many new features and bug fixes take place in the code included in the view templates.
 
 ## Overriding core code (NOT RECOMMENDED — DANGER)
 

@@ -31,6 +31,7 @@
 * [[The .htaccess file]]
 * [Advanced Customisation (user code)](Advanced-Customisation-(User-Code))
 * [[Custom CSS]]
+* [[Custom Templates]]
 * [[Advanced Permissions]]
 * [.env For Configuration](dotenv-Configuration.md)
 
