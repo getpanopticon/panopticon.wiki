@@ -93,7 +93,7 @@ These email templates are sent in response to Akeeba Panopticon detecting new ve
 
 The following variables are available for all Joomla! extensions update mail templates:
 
-* `[SITE]` The name of the site related to the Joomla! core update, as defined in Akeeba Panopticon
+* `[SITE_NAME]` The name of the site related to the Joomla! core update, as defined in Akeeba Panopticon
 * `[SITE_URL]` The URL to the site related to the Joomla! core update, inferred from the Endpoint URL set up in Akeeba Panopticon.
 
 #### Joomla! Extension Update: Autoupdate Results
