@@ -46,7 +46,7 @@ volumes:
 
 This assumes that you have a folder named `user_code` in the same directory as `docker-compose.yml` where you will be storing your [user code for advanced customization](Advanced-Customisation-(User-Code).md).
 
-> ❗️ **IMPORTANT** Do not change the MySQL environment information. It is hardcoded in the entrypoint file (`docker-entrypoint.sh`) which is used to perform the initial installation. You can change these, and reconfigure Panopticon, after you have created the initial installation.
+> ❗️ **IMPORTANT** Do not change the MySQL environment information. It is hardcoded in the entrypoint file (`docker-entrypoint.sh`) which is used to perform the initial installation. You can change these, and reconfigure Panopticon, after you have performed the initial installation.
 
 Doing `docker compose up -d` will bring up the services. You can access Panopticon as `http://localhost:4280`.
 
