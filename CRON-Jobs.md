@@ -109,15 +109,15 @@ Therefore, using the `--loop` option allows a single CRON job to offer a much mo
 
 ## Handling installations with dozens to thousands of sites
 
-PHP is a single-threaded language by design. This means that it can do one thing at a time; it cannot really do parallel execution (at least not in the way most people would imagine). This means that the CLI CRON script can only process one task at any given time. When it's done with one task it moves onto the next, and so on and so forth.
+PHP is a single-threaded language by design. This means that it can do one thing at a time; it cannot really do multiple things at the same time (at least not in the way most people would imagine parallel execution to work). This means that the CLI CRON script can only process _one_ task at any given time. When it's done with one task it moves onto the next, and so on and so forth.
 
-When your Panopticon installation grows to monitor several dozens, or even thousands, of sites there will simply be too many tasks to be handled by a single CRON job. Simply put, the available time to do things will be much less than the time requires to perform all tasks across all monitored sites. In this case you need to **create more CRON jobs**.
+As you start using Panopticon to perform more and longer tasks for each site (for example, running backups and the PHP File Change Scanner are usually quite lengthy), or you use it for more sites there will simply be too much work to be handled by a single CRON job in a reasonable amount of time. Simply put, the available time to do things will be less than the time required to perform all tasks across all monitored sites. In this case you need to **create more CRON jobs**.
 
-This works because each CRON job retrieves the task to execute _atomically_, i.e. in a way that it's guaranteed (to the extent that MySQL table locking permits) to not let two or more scripts try to run the same task at the same time.
+"Creating more CRON jobs" means that you need to create copies of the same CRON job you have already created. That's right. You can have the exact same command, running with the exact same once-a-minute frequency multiple times. Each instance is its own CRON job. And yes, they all run at around the same time (at least within the same couple of seconds from each other for reasons you don't need to care about).
 
-There is no hard limit on how many sites can be handled by a single CLI CRON job. The rule of thumb is that a single CLI CRON job can handle between 10 and 30 sites, depending on how complex (number of extensions installed) the sites are, and how fast the servers hosting them are.
+There is no rule of thumb to how many CRON jobs you need. It all depends on how Panopticon is configured and how busy things get at the worst of times. It could be as little as one CRON job for every 30 sites or as much as one CRON job for every 2 sites. Since version 1.0.5, when Panopticon detects that your CRON jobs struggle to keep up it will warn you, which gives you a good hint that you need to create more CRON jobs.
 
-The CLI CRON job script is designed to consume a minimal amount of memory, about 5MiB or less in most cases. This means that even a memory–limited shared site can easily run 10–15 CRON jobs without hitting any memory limits. 
+The CLI CRON job script is designed to consume a minimal amount of memory, about 5MiB or less in most cases. This means that even a site on very memory–constricted shared server can easily run 10–15 CRON jobs without hitting any memory limits.
 
 # Web pseudo-CRON
 
