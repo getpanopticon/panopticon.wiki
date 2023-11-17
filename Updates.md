@@ -22,7 +22,7 @@ If for any reason Panopticon is unable to find, download, or install the update 
 
 The Panopticon installation package is _also_ its update package. Download the latest installation package [from the Releases page](https://github.com/akeeba/panopticon/releases). The latest version is listed towards the top of the page. Please note that items marked as “pre-release” are testing versions; you may not want to use them on a production environment.
 
-Delete the folders `media`, and `vendor` from your Panopticon installation. 
+Delete the folders `media`, `tmp/compiled_templates`, and `vendor` from your Panopticon installation. 
 
 Extract the installation package on top of your existing Panopticon installation.
 
