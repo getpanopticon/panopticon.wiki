@@ -107,7 +107,7 @@ As you can see, the time between the user clicking on the button to schedule the
 
 Therefore, using the `--loop` option allows a single CRON job to offer a much more responsive experience and increase the number of tasks which can be handled by your Panopticon installation.
 
-## Handling installations with dozens to thousands of sites
+## Busy installations will need more than one CRON job
 
 PHP is a single-threaded language by design. This means that it can do one thing at a time; it cannot really do multiple things at the same time (at least not in the way most people would imagine parallel execution to work). This means that the CLI CRON script can only process _one_ task at any given time. When it's done with one task it moves onto the next, and so on and so forth.
 
