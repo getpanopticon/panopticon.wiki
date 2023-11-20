@@ -17,6 +17,10 @@
 * [Mail templates](Mail-Templates)
 * [Log files](Working-with-log-files)
 
+### How it works
+
+* [[Periodic information update]]
+
 ### For Experts
 
 #### Installation and updates
