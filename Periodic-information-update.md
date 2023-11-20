@@ -46,12 +46,36 @@ If you have waited for at least a full day – 24 hours – and nothing happened
 
 ### Viewing the scheduled tasks
 
-Panopticon lets you see its scheduled tasks. Go to Administration, Tasks.
+Panopticon lets you see its scheduled tasks. Go to Administration, Tasks. In the “– Site –” drop-down select “System Task”.
 
-TODO
+You can now see the `refreshinstalledextensions` and `refreshsiteinfo` tasks. If one of the tasks is missing look towards the bottom of this page.
+
+These tasks must be both Enabled (checkmark) and have a Status of OK (checkmark in a green circle). 
+
+The “Last Run / Next Run” column shows you when each task was last executed and when it is scheduled to execute next. If you see that the next execution is a time in the past, read the next section to understand what is going on.
 
 ### Understanding delays in execution
 
-### What happens when errors occur
+Please read the [[CRON Jobs]] page, under “Busy installations will need more than one CRON job”.
 
-### What happens when these tasks disappear
+As explained there, the CRON job you set up when installing Panopticon is a task runner. It runs tasks scheduled by Panopticon.
+
+When you are installing updates, taking backups, or running the PHP File Change Scanner there is no magic involved, just some good old scheduled tasks. These tasks have a slightly higher priority than System Tasks, and take a heck of a lot more time to complete. While these tasks are executing, there is no time for Panopticon to run its System Tasks to pull information about your sites, their extensions, and their update information. This means that your site information will appear out-of-date and you will see that the System Tasks have a next execution time in the past.
+
+As of Panopticon 1.0.5, when this lag becomes longer than 2 minutes on average (note that some tasks may have fallen behind an hour or more before the average hits two minutes!) it will show you a warning that you need more CRON jobs. Older versions of Panopticon _do not do that_, therefore you will have to check yourself if System Tasks are falling behind.
+
+Either way, if you detect this kind of situation, you will need to set up more CRON jobs for Panopticon. These are identical to the CRON job you created when you first installed Panopticon. It runs every minute, and executes the exact same command line. 
+
+Adding more CRON jobs adds more capacity to Panopticon to execute tasks in parallel. The more CRON jobs you have, the more things can happen at the same time. The more things can happen at the same time, the more likely it is that System Tasks will execute on time.
+
+There is no hard rule on how many CRON jobs you need to install. Typically, the more sites you have, and the more work you ask Panopticon to do (especially when it comes to long-running operations, like taking backups) the more CRON jobs you will need. Try to not overlap the backups / scanning of too many sites, and try to add a bit of a time buffer between executions (don't schedule everything back-to-back). Try to spread out the load throughout the day as much as possible.
+
+### What happens when these tasks disappear or get disabled
+
+Normally, System Tasks will not disappear and will not get disabled. If you messed up your database, this might happen.
+
+There's an easy way to fix that.
+
+Log into Panopticon. Edit the URL in your browser to point to `index.php?view=selfupdate&task=postinstall` and press the ENTER key on your keyboard. For example, if you installed Panopticon on `https://monitor.example.com` log into it and then visit `https://monitor.example.com/index.php?view=selfupdate&task=postinstall` in your browser. This will check if the default system tasks are installed and enabled. If not, it will reinstall them and reactivate them.
+
+If you prefer using the command line, use the Panopticon CLI command `config:tasks:install` which does the same thing.
