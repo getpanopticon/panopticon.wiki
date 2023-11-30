@@ -68,6 +68,15 @@ If any of these plugins is disabled, _or if its Access is set to anything other 
 
 **Did Admin Tools Professional block your access?** If you receive a message that you are getting a 403 (Access Denied) error after having tried the wrong token, and you are using Admin Tools Professional, go to your site's administrator backend, Components, Admin Tools for Joomla, Web Application Firewall, Auto Blocked IP Addresses. If you see an address which matches the IP addresses reported by Panopticon _OR_ you see a record with an IPv6 address (the ones with the `:` in them) at around the same time you tried adding your site: note down the IP address, go to Components, Admin Tools for Joomla, Web Application Firewall, Unblock an IP and post the IP address there, then click on Unblock this IP.
 
+**Do you have a password protection on your site?** Sometimes you may have chosen to apply password protection to your entire site while you are developing it. Nothing wrong with that, except it won't really let you connect to the Joomla! API which is a requirement for Panopticon to work. The reason you can't directly provide the server username and password to connect to the API is explained [in this comment](https://github.com/akeeba/panopticon/discussions/348#discussioncomment-7702435). You can, however, work around the problem by explicitly allowing access to the URLs starting with `api/` and the `administrator/components/com_joomlaupdate/extract.php` file (Joomla! Update on Joomla! 4.0.4 and later versions). On an Apache web server you can do this with the following code in your `.htaccess` file:
+```apache
+SetEnvIf Request_URI "^/api/*" pleaseletmein
+SetEnvIf Request_URI "^/administrator/components/com_joomlaupdate/extract.php" pleaseletmein
+Order allow,deny 
+Allow from env=pleaseletmein
+Satisfy any
+```
+
 **Third party plugins MAY break the API application**. Some third party plugins —especially those in the `system`, `content`, `actionlog`, and `behaviour` folders which are loaded by Joomla! on every request— may have been written incorrectly, causing PHP error when you try to access the API application of your site. If this is the case, you need to contact the developer of the plugin and let them know that they need to fix it. 
 
 #### Administrator Directory Password Protection
