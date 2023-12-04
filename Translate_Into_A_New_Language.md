@@ -12,17 +12,17 @@ You can download and install Poedit on Windows, macOS, and Linux from its site. 
 
 Before you start translating Panopticon, you need to download [the translation file template (POT)](https://github.com/akeeba/panopticon/blob/main/languages/panopticon.pot) from its GitHub repository. On the toolbar, towards the right hand side, there's a download button (to the left of the pencil icon).
 
-You need to rename this file to the language code you're translating in, and the extension `.po` (instead `.pot`).  The naming of languages is explained in the [File Structure](translate/File_Structure) page. If you come from the Joomla! world you'll immediately recognise the convention used, e.g. `de-DE` for German (Germany) and `de-AT` for German (Austria). If you come from the WordPress world, remember that the language name is followed by a dash and the two-letter ISO country code.
+You need to rename this file to the language code you're translating in, and the extension `.po` (instead `.pot`).  The naming of languages is explained in the [File Structure](Translation-File-Structure) page. If you come from the Joomla! world you'll immediately recognise the convention used, e.g. `de-DE` for German (Germany) and `de-AT` for German (Austria). If you come from the WordPress world, remember that the language name is followed by a dash and the two-letter ISO country code.
 
 So, let's say you want to translate to Canadian French. You will have to rename `panopticon.pot` to `fr-CA.po`.
 
 To open a translation for editing, open Poedit and click on Browse Files.
 
-![Poedit startup page](..%2Fimages%2Fpoedit_startup.png)
+![Poedit startup page](images/poedit_startup.png)
 
 Select your PO file (in this example, I selected `el-GR.po` for the Greek language) and click on Open. You will then see the translation interface.
 
-![POedit main page](..%2Fimages%2Fpoedit_main.png)
+![POedit main page](images/poedit_main.png)
 
 ## Initial configuration
 
@@ -72,17 +72,17 @@ First, log into GitHub and go to the [`languages` folder](https://github.com/ake
 
 From the top part of the page click on Add file, Create New File.
 
-![GitHub Add File dropdown](..%2Fimages%2Fgithub_add_file.png)
+![GitHub Add File dropdown](images/github_add_file.png)
 
 _If you have never done this before_ GitHub will tell you that you need to “fork” the repository.
 
-![GitHub says you need to fork the repo](..%2Fimages%2Fgithub_must_fork.png)
+![GitHub says you need to fork the repo](images/github_must_fork.png)
 
 Don't worry! Just click on the bright green Fork this repository button. Magic takes place in the background.
 
 Fill in the name of your file. It's the same filename you created, e.g. `fr-CA.po` for Canadian French.
 
-![GitHub naming a file](..%2Fimages%2Fgithub_name_file.png)
+![GitHub naming a file](images/github_name_file.png)
 
 Copy all the file contents into your clipboard. How? On Windows and Linux, click anywhere inside the text and press CTRL-A followed by CTRL-C. On macOS, click anywhere inside the text and press CMD-A followed by CMD-C.
 
@@ -92,7 +92,7 @@ Give it a quick glance over to make sure you have pasted the right text. Then, c
 
 You will see a message box where you can enter some optional information. You don't need to change anything. Just click on “Sign off and propose changes”.
 
-![GitHub propose changes.png](..%2Fimages%2Fgithub_propose_changes.png)
+![GitHub propose changes.png](images/github_propose_changes.png)
 
 That's it! You have submitted a pull request to the Panopticon project with the new language file. The developers will merge it within a couple of days, and update the INI files a few minutes to hours later.
 

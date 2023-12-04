@@ -15,17 +15,17 @@ You need two files to translate Panopticon into your language:
 * [The POT file for the main language](https://github.com/akeeba/panopticon/blob/main/languages/panopticon.pot) (English, United Kingdom).
 * The PO file for the language you are translating in.
 
-The naming of languages is explained in the [File Structure](translate/File_Structure) page. If you come from the Joomla! world you'll immediately recognise the convention used, e.g. `de-DE` for German (Germany) and `de-AT` for German (Austria). If you come from the WordPress world, remember that the language name is followed by a dash and the two-letter ISO country code.
+The naming of languages is explained in the [File Structure](Translation-File-Structure) page. If you come from the Joomla! world you'll immediately recognise the convention used, e.g. `de-DE` for German (Germany) and `de-AT` for German (Austria). If you come from the WordPress world, remember that the language name is followed by a dash and the two-letter ISO country code.
 
 You can download both files [from Panopticon's GitHub repository](https://github.com/akeeba/panopticon/tree/main/languages).
 
 To open a translation for editing, open Poedit and click on Browse Files.
 
-![Poedit startup page](..%2Fimages%2Fpoedit_startup.png)
+![Poedit startup page](images/poedit_startup.png)
 
 Select your PO file (in this example, I selected `el-GR.po` for the Greek language) and click on Open. You will then see the translation interface.
 
-![POedit main page](..%2Fimages%2Fpoedit_main.png)
+![Poedit main page](images/poedit_main.png)
 
 ## Initial configuration
 
@@ -83,17 +83,17 @@ First, log into GitHub and go to the [`languages` folder](https://github.com/ake
 
 Click on the PO file you want to change. On that page you will see a pencil icon with a downwards pointing arrow next to it. Click on it and select Edit in place.
 
-![Choosing to edit a file in place](..%2Fimages%2Fgithub_po_edit.png)
+![Choosing to edit a file in place](images/github_po_edit.png)
 
 _If you have never done this before_ GitHub will tell you that you need to “fork” the repository.
 
-![GitHub says you need to fork the repo](..%2Fimages%2Fgithub_must_fork.png)
+![GitHub says you need to fork the repo](images/github_must_fork.png)
 
 Don't worry! Just click on the bright green Fork this repository button. Magic takes place in the background.
 
 You will then see a text editor in your browser.
 
-![GitHub file editor](..%2Fimages%2Fgithub_file_editor.png)
+![GitHub file editor](images/github_file_editor.png)
 
 Open your PO file in your plain text editor, e.g. Notepad on Windows.
 
@@ -105,7 +105,7 @@ Give it a quick glance over to make sure you have pasted the right text. Then, c
 
 You will see a message box where you can enter some optional information. You don't need to change anything. Just click on “Sign off and propose changes”.
 
-![GitHub propose changes.png](..%2Fimages%2Fgithub_propose_changes.png)
+![GitHub propose changes.png](images/github_propose_changes.png)
 
 That's it! You have submitted a pull request to the Panopticon project with an update to your language file. The developers will merge it within a couple of days, and update the INI files a few minutes to hours later.
 

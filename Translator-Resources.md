@@ -10,11 +10,11 @@ We use PO files to manage translations. You can translate these files using [Poe
 
 ## Getting Started
 
-* [Translating an existing language](translators/Translate_Existing_Language)
-* [Creating a new language](translators/Translate_Into_A_New_Language)
+* [Translating an existing language](Translate_Existing_Language)
+* [Creating a new language](Translate_Into_A_New_Language)
 
 ## Deep dive
 
-* [Technical notes on file naming and structure](translators/File_Structure)
-* [How language selection works in Panopticon](translators/Language_Selection)
-* [Why not use a translation service?](translators/Why-Not-Use-A-Service)
+* [Technical notes on file naming and structure](Translation-File-Structure)
+* [How language selection works in Panopticon](Language_Selection)
+* [Why not use a translation service?](Why-not-use-a-translation-service)
