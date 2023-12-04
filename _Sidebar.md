@@ -48,6 +48,7 @@
 
 ### Miscellaneous
 
+* [[Translator Resources]]
 * [[Etymology]]
 * [[Philosophy]]
 
