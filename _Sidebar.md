@@ -46,9 +46,17 @@
 * [Site parameters](Site-Parameters)
 * [User parameters](User-Parameters)
 
-### Miscellaneous
+### Translation
 
 * [[Translator Resources]]
+* [Translating an existing language](Translate_Existing_Language)
+* [Creating a new language](Translate_Into_A_New_Language)
+* [Translation file naming and structure](Translation-File-Structure)
+* [How language selection works in Panopticon](Language_Selection)
+* [Why not use a translation service?](Why-not-use-a-translation-service)
+
+### Miscellaneous
+
 * [[Etymology]]
 * [[Philosophy]]
 
