@@ -2,7 +2,7 @@
 
 You need three things to translate Panopticon:
 
-* [Poedit][Poedit](https://poedit.net/), a free of charge, cross-platform, open source translation software.
+* [Poedit](https://poedit.net/), a free of charge, cross-platform, open source translation software.
 * A plain text editor such as Notepad (Windows), Notepad++ (Windows), BBedit (macOS), gEdit (Linux / GNOME), Kate (Linux / KDE) or similar. Don't worry, this is just to copy file contents around.
 * A GitHub account, to submit your work.
 
