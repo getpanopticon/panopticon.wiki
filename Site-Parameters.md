@@ -69,6 +69,25 @@ An array of user group IDs
 }
 ```
 
+### Other sub-keys under the `config` key
+
+These are all per-site settings, configurable when editing a site
+
+* `username` Unused. Only existed in pre-alpha development builds.
+* `password` Unused. Only existed in pre-alpha development builds.
+* `diaxeiristis_onoma` Admin HTTP Basic Authentication username.
+* `diaxeiristis_sunthimatiko` Admin HTTP Basic Authentication password.
+* `core_update.install` Which CMS updates should be installed automatically: `none`, `email`, `patch`, `minor`, or `major`. 
+* `core_update.when` When should a CMS update be installed: `immediately` or `time`.
+* `core_update.time.hour` Hour of the day (0-23) when the CMS update should be installed, when core_update.when is set to time.
+* `core_update.time.minute` Minute of the hour (0-59) when the CMS update should be installed, when core_update.when is set to time.
+* `core_update.email.cc` Email addresses to CC in CMS and extensions update status emails. Comma-separated list.
+* `core_update.email_error` Send Email after CMS Update Failure. Boolean.
+* `core_update.email_after` Send Email after CMS Update Success. Boolean.
+* `core_update.backup_on_update` Take a backup before applying a CMS update? Boolean. 
+* `core_update.backup_profile` Backup profile ID to use when taking a backup before updating the CMS.
+* `ssl.warning` How many days before your site's SSL/TLS certificate would you like to receive a warning? Default: 7. Added in 1.1.0.
+
 ## The `core` key
 
 Caches the information collected about core Joomla! and the server environment. It looks like this:
@@ -123,6 +142,8 @@ Caches the information collected about core Joomla! and the server environment. 
     }
 }
 ```
+
+⚠️ The sub-keys and their meanings may change over time. The above example is _NOT_ an exhaustive list.
 
 ## The `extensions` key
 
@@ -187,6 +208,8 @@ Each extension in the `list` is keyed by its extension ID and contains an object
 }
 ```
 
+⚠️ The sub-keys of each extension, and their meanings, may change over time. The above example is _NOT_ an exhaustive list.
+
 ## The `akeebabackup` key
 
 Stores information about connecting to Akeeba Backup on the site. Should only be populated when the site has a component named `com_akeeba` or `com_akeebabackup`.
@@ -229,3 +252,36 @@ Panopticon currently only uses APIv1 and APIv2.
 ### `akeebabackup.endpoint`
 
 The verified Akeeba Backup endpoint information. 
+
+### `ssl`
+
+_This key was added in 1.1.0_.
+
+Information about the SSL / TLS certificate of an HTTP site.
+
+If this key is missing or null we either failed to retrieve this information, or the site is not using HTTPS. Otherwise,
+it is a JSON object like thus:
+
+```json
+{
+	"hash": "08eb8e31",
+	"type": "RSA-SHA256",
+	"validTo": "2024-05-15T07:26:43+00:00",
+	"validFrom": "2023-05-16T07:26:43+00:00",
+	"commonName": [
+		"www.example.com"
+    ],
+	"issuerCommonName": "Trusted Corp Intermediate CA",
+	"issuerOrganisation": "Trusted Corp"
+}
+```
+
+### `auto_email`
+
+Information about automatically sent email messages, used to prevent double emails.
+
+⚠️ This does not include core CMS and installed software update emails. These are managed separately.
+
+Sub-keys:
+
+* `ssl.serial` The last TLS cert serial the user was notified is expiring
