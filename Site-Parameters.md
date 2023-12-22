@@ -87,6 +87,7 @@ These are all per-site settings, configurable when editing a site
 * `core_update.backup_on_update` Take a backup before applying a CMS update? Boolean. 
 * `core_update.backup_profile` Backup profile ID to use when taking a backup before updating the CMS.
 * `ssl.warning` How many days before your site's SSL/TLS certificate would you like to receive a warning? Default: 7. Added in 1.1.0.
+* `backup.max_age` The maximum age (in hours) of a successful backup to be considered up-to-date. Default: 168 (one week).
 
 ## The `core` key
 
@@ -253,7 +254,11 @@ Panopticon currently only uses APIv1 and APIv2.
 
 The verified Akeeba Backup endpoint information. 
 
-### `ssl`
+### `akeebabackup.latest`
+
+The information about the latest backup taken with Akeeba Backup. NULL if Akeeba Backup Professional is not installed, not connected to Panopticon, or no backup has been taken.
+
+## `ssl`
 
 _This key was added in 1.1.0_.
 
@@ -276,7 +281,7 @@ it is a JSON object like thus:
 }
 ```
 
-### `auto_email`
+## `auto_email`
 
 Information about automatically sent email messages, used to prevent double emails.
 
