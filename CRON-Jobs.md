@@ -130,3 +130,13 @@ Web requests usually have a stricter maximum CPU time usage limit than CLI scrip
 Web servers also tend to block an IP address which calls the same URL repeatedly. This means that you are likely unable to set up multiple web-based pseudo–CRON jobs. This prevents you from monitoring more than a small handful of sites.
 
 Generally speaking, using the web pseudo-CRON is a _bad idea_. Don't do it. You will suffer.
+
+# How to run multiple CRON jobs at the same time
+
+On some hosts you cannot set up the exact same CRON job more than once.
+
+For example, on a cPanel host you may have set up the CLI CRON job `/usr/bin/php /path/to/panopticon/cli/panopticon.php task:run` to run every minute. If you try to create an identical CRON job, cPanel tells you that you have already set up a CRON job. Since Panopticon 1.1.0 there is a new option, `--dummy` to overcome this problem. The second CRON job you set up should have `--dummy=2` at the end, i.e. `/usr/bin/php /path/to/panopticon/cli/panopticon.php task:run --dummy=2`. The third one should have `--dummy=3` at the end, i.e. `/usr/bin/php /path/to/panopticon/cli/panopticon.php task:run --dummy=3`. And so on and so forth.
+
+For Web CRON jobs you can simply append a URL parameter called dummy using the same idea. The second web CRON job should access the URL Panopticon gives you with `&dummy=2` at the end. And so on and so forth.
+
+The `dummy` option is _ignored_. It does absolutely nothing. Its sole function is to make every otherwise identical CRON job _look_ different, so that your hosting software managing the CRON jobs will stop complaining that this CRON job already exists.
