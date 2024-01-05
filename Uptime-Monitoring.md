@@ -1,4 +1,4 @@
-Akeeba Panopticon since version 1.1.0 offers _very basic_ uptime monitoring — but you should not be using it if you have more than a small handful of sites.
+Akeeba Panopticon since version 1.1.0 offers _very basic_ uptime monitoring, but you should not be using it if you have more than a small handful of sites.
 
 ## Why using a third party service makes more sense
 
@@ -9,15 +9,21 @@ Just by this definition we are putting three major demands on an uptime monitori
 * It must examine the _contents_ of the response, not just the HTTP status code. Getting an HTTP 200 OK with an empty response, or with the default “It works!” page of the Apache web server does not mean that our site is up.
 * The above must take place from _disparate geographic locations_ and the results correlated to determine if a site is up. For example, if your site can be accessed just fine from Germany, very slowly from the US east coast, it takes well over two minutes to respond for users trying to access it from the US west coast, and returns a blank page for users in Australia and Japan then _probably_ your site cannot be called online. This would be true even if the site is German-speaking only because you cannot guarantee neither the geographic path a request will take, nor that there are no Germans in Japan trying to access it.
 
-In short, it gets very complicated very fast.
+In short, it gets very complicated, very fast.
 
 The built-in site uptime monitoring in Panopticon only fulfills the first two requirements. The third requirement, however, is by definition impossible with Akeeba Panopticon which is self-hosted on a _single_ server, therefore a single geographic location. Even if we created small clients to install on servers across the world the set up of this constellation of servers would be both complicated and expensive, thereby negating the reason you are using Panopticon in the first place.
 
-Therefore, it makes far more sense to use a third party service. We recommend [HetrixTools](https://hetrixtools.com), the same service we use for our own sites.
+Therefore, it makes far more sense to use a third party service. We recommend [HetrixTools](https://hetrixtools.com), the same service we use for our own sites. If you prefer something self-hosted, you can use [Uptime Kuma](https://github.com/louislam/uptime-kuma), noting that being self-hosted it also does not fulfil the third requirement. Third party services and software offer many more features than the _very basic and sparse_ core feature in Panopticon.
+
+Remember. The core uptime monitoring in Panoption is _intentionally_ very basic. It's there to just let you know when a site goes up or down, as seen from Panopticon's server. It's not there to let your clients, or their site's visitors whether your site is up or not. It's not there to record availability over a period. It's not there to be accurate, and used to determine whether the site meets a Service Level Agreement. We know how to do all of that, but that is a software package of its own which will be far more complicated to set up than Panopticon. It also makes no sense duplicating what other people have done – there are self-hosted site monitoring solutions, as we said. People requesting this kind of features will be told to read this page as a reminder of why their request is out of scope for Panopticon.
 
 ## Caveats of using the built-in uptime monitoring
 
+**The built-in monitoring has exactly one goal: to notify you when the site goes down, or comes back up, as seen from Panopticon's server**. If you want any additional feature you need to use a dedicated third party site monitoring software or service.
+
 The uptime monitoring in Panopticon runs every minute and tries to access 50 sites at a time, in parallel. The mount of time it takes to complete this run is determined by the _slowest_ site in the batch. If most sites respond within 1-2 seconds but one site responds in 13 seconds then it will take just over 13 seconds to check this batch. This can make things run _slowly_ since the slowest site effectively acts as a roadblock.
+
+The uptime monitoring task has higher priority than anything else. The more sites you have, the more CRON jobs you will need to set up to create enough availability for _both_ uptime monitoring _and_ site monitoring, maintenance, site scanning, and site backup tasks. That's why **site monitoring is turned off by default**.
 
 Accessing a lot of sites hosted on the same server at once _may_ be misidentified as an attack by the host, blocking Panopticon's access to your server. If this happens, your sites across an entire server or hosting company will appear to be down but you'll still be able to access them from a web browser. In this case, please ask your host to whitelist your Panopticon server's IP address.
 
@@ -27,7 +33,7 @@ Redirections are always followed. There is no option to treat a redirection as a
 
 You only get one URL to test for each site being monitored. By default, it's the bare URL of the site, as determined by the API endpoint URL you have provided. You can enter a custom path, if you want, in the site's configuration. It is possible that you have a site which uses two or more applications, e.g. a Joomla! site with a WordPress blog in a subdirectory, or maybe an e-commerce system with a Joomla! or WordPress site in a subdirectory. Unfortunately, you won't be able to use additional URLs to monitor whether the other applications are working properly. This is only possible using a dedicated third party site monitoring software or service.
 
-Site up and down events are recorded in the Site Actions Log, but there is no historical data of site availability provided anywhere. The goal of Panopticon's uptime monitoring is to notify when the site goes down and comes back up, as seen from Panopticon's server. That's the beginning, middle, and end of it. If you want more features, please use a dedicated third party site monitoring software or service.
+Site up and down events are recorded in the Site Actions Log, but there is no historical data of site availability provided anywhere. Such a feature will NOT be implemented.
 
 ## Why not integrate with a third party service
 
@@ -43,8 +49,6 @@ The third and final reason can be summed up as “nobody will be content no matt
 
 Therefore, we chose not to implement an integration with any of these services.
 
-## But…
+**Yes, but!**
 
-So, you think we're wrong in our assessment about this feature being a bad idea — most likely because you have a use case where (you think) it's not.
-
-No problem! This is Free and Open Source Software which can be extended with [User Code](Advanced-Customisation-(User-Code)). You can hire a developer (not us; that would be hypocritical on our part) to implement this feature for you, as long as you abide by the software license.
+We are introducing a (primitive) plugin system in version 1.1.0 which allows you or any third party to extend Panopticon. This works by placing your custom plugins' code into the [User Code](Advanced-Customisation-(User-Code)) folder. You can hire a developer to implement a custom integration with the uptime monitoring service of your choosing. This is possible and easy, as long as you abide by the software license.
