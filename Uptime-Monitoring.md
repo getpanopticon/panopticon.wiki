@@ -1,4 +1,4 @@
-Akeeba Panopticon does not offer uptime monitoring — and there are no plans for offering this feature. This is intentional.
+Akeeba Panopticon since version 1.1.0 offers _very basic_ uptime monitoring — but you should not be using it if you have more than a small handful of sites.
 
 ## Why using a third party service makes more sense
 
@@ -7,15 +7,27 @@ When you think of a site's “uptime” the only definition which makes sense is
 Just by this definition we are putting three major demands on an uptime monitoring system:
 * It must measure and log the _response time_ of the site, not merely if the HTTP request is (eventually) responded to or not. If the site takes 150 seconds to respond it's far from being usable by real humans.
 * It must examine the _contents_ of the response, not just the HTTP status code. Getting an HTTP 200 OK with an empty response, or with the default “It works!” page of the Apache web server does not mean that our site is up.
-* The above must take place from disparate geographic locations and the results correlated to determine if a site is up. For example, if your site can be accessed just fine from Germany, very slowly from the US east coast, it takes well over two minutes to respond for users trying to access it from the US west coast, and returns a blank page for users in Australia and Japan then _probably_ your site cannot be called online. This would be true even if the site is German-speaking only because you cannot guarantee neither the geographic path a request will take, nor that there are no Germans in Japan trying to access it.
+* The above must take place from _disparate geographic locations_ and the results correlated to determine if a site is up. For example, if your site can be accessed just fine from Germany, very slowly from the US east coast, it takes well over two minutes to respond for users trying to access it from the US west coast, and returns a blank page for users in Australia and Japan then _probably_ your site cannot be called online. This would be true even if the site is German-speaking only because you cannot guarantee neither the geographic path a request will take, nor that there are no Germans in Japan trying to access it.
 
 In short, it gets very complicated very fast.
 
-We could easily implement the first two requirements in Akeeba Panopticon. Having this code run every minute to few minutes would make it a bit harder for you to set up CRON jobs but it would be workable. 
-
-The third requirement, however, is by definition impossible with Akeeba Panopticon which is self-hosted on a _single_ server, therefore a single geographic location. Even if we created small clients to install on servers across the world the set up of this constellation of servers would be both complicated and expensive, thereby negating the reason you are using Panopticon in the first place.
+The built-in site uptime monitoring in Panopticon only fulfills the first two requirements. The third requirement, however, is by definition impossible with Akeeba Panopticon which is self-hosted on a _single_ server, therefore a single geographic location. Even if we created small clients to install on servers across the world the set up of this constellation of servers would be both complicated and expensive, thereby negating the reason you are using Panopticon in the first place.
 
 Therefore, it makes far more sense to use a third party service. We recommend [HetrixTools](https://hetrixtools.com), the same service we use for our own sites.
+
+## Caveats of using the built-in uptime monitoring
+
+The uptime monitoring in Panopticon runs every minute and tries to access 50 sites at a time, in parallel. The mount of time it takes to complete this run is determined by the _slowest_ site in the batch. If most sites respond within 1-2 seconds but one site responds in 13 seconds then it will take just over 13 seconds to check this batch. This can make things run _slowly_ since the slowest site effectively acts as a roadblock.
+
+Accessing a lot of sites hosted on the same server at once _may_ be misidentified as an attack by the host, blocking Panopticon's access to your server. If this happens, your sites across an entire server or hosting company will appear to be down but you'll still be able to access them from a web browser. In this case, please ask your host to whitelist your Panopticon server's IP address.
+
+Because of the blocking nature of long-running requests (see two paragraphs above) Panopticon has a hard timeout of 5 seconds waiting for a connection to be established, and 15 seconds in total for the server to respond. If you have a particularly slow site you may blow past this timeout limit, and the site will appear down. This is _NOT_ a bug. In fact, a site which takes over 15 seconds to respond is _practically down_ as very few, if any, people will wait that long for the site to load.
+
+Redirections are always followed. There is no option to treat a redirection as a failure. This is intentional, as it's the default and only behaviour of web browsers. Remember, we are trying to determine if a person using a browser would perceive your site as functioning.
+
+You only get one URL to test for each site being monitored. By default, it's the bare URL of the site, as determined by the API endpoint URL you have provided. You can enter a custom path, if you want, in the site's configuration. It is possible that you have a site which uses two or more applications, e.g. a Joomla! site with a WordPress blog in a subdirectory, or maybe an e-commerce system with a Joomla! or WordPress site in a subdirectory. Unfortunately, you won't be able to use additional URLs to monitor whether the other applications are working properly. This is only possible using a dedicated third party site monitoring software or service.
+
+Site up and down events are recorded in the Site Actions Log, but there is no historical data of site availability provided anywhere. The goal of Panopticon's uptime monitoring is to notify when the site goes down and comes back up, as seen from Panopticon's server. That's the beginning, middle, and end of it. If you want more features, please use a dedicated third party site monitoring software or service.
 
 ## Why not integrate with a third party service
 
