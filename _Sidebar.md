@@ -36,6 +36,7 @@
 
 * [[The .htaccess file]]
 * [Advanced Customisation (user code)](Advanced-Customisation-(User-Code))
+* [[Plugins]]
 * [[Custom CSS]]
 * [[Custom Templates]]
 * [[Advanced Permissions]]
@@ -46,6 +47,7 @@
 * [Configuration parameters](Configuration-parameters)
 * [Site parameters](Site-Parameters)
 * [User parameters](User-Parameters)
+* [[Plugin Events]]
 
 ### Translation
 
