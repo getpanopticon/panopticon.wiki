@@ -18,6 +18,7 @@
   * [[Security]] <small>with Admin Tools Pro</small>
 * [Mail templates](Mail-Templates)
 * [Log files](Working-with-log-files)
+* [[Uptime Monitoring]]
 
 ### How it works
 
@@ -62,7 +63,3 @@
 
 * [[Etymology]]
 * [[Philosophy]]
-
-### Features We Decided Against
-
-* [[Uptime Monitoring]]
