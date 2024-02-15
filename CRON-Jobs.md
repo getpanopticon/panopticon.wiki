@@ -60,6 +60,52 @@ Once you are sure that the CRON job runs correctly you may change that command l
 
 The `>/dev/null 2>&1` part at the end of the command line suppresses all output, therefore the host's CRON service will no longer be sending you emails about the execution of the CRON jobs every minute.
 
+## CRON jobs on Windows
+
+Windows does not have CRON jobs, it has the Task Scheduler. The functionality is equivalent, but in typical Microsoft fashion it turns a simple, straightforward job into an annoyingly long series of clicking through endless screens.
+
+> **Note**: The instructions below are written using an English (UK) version of Windows 11. Task Scheduler is unchanged since the Windows XP era. Therefore, chances are it will be the same in future versions of Windows. However, if you are using a non-English version of Windows the labels and, most importantly, searching for Task Scheduler will be different. If you are unsure, temporarily switch your computer's interface language to English (UK) to follow the instructions below.
+
+First, run Task Scheduler. Press the Windows button on your keyboard and type `Task Scheduler` to find it; recent versions of Windows make it very hard to locate programmes in any other way.
+
+From the left hand pane click on the Task Scheduler Library under "Task Scheduler (Local)".
+
+On the right hand pane click on Create Task.
+
+In the General tab enter the following:
+
+* Name: Panopticon Task Runner
+* Description: Runs Akeeba Panopticon tasks
+* Security options: Run whether user is logged on or not
+  * Check the box "Do not store password. The task will only have access to local computer resources."
+* Hidden: checked
+
+Click on the Triggers tab. Click on the New button.
+
+* Begin the task: On a schedule
+* Settings: Daily
+* Repeat task every: 1 minute (**you have to type `1 minute` yourself; it's not one of the drop-down options!**)
+
+Click on the OK button.
+
+Click on the Actions tab. Click on New.
+
+* Action: Start a program
+* Program/script: your path to PHP, e.g. `C:\PHP\PHP-8.3\php.exe`
+* Add arguments: your path to Panopticon's CLIL script, followed by `task:run --loop`. For example `C:\Sites\panopticon\cli\panopticon.php task:run --loop`.
+
+Click on the OK button.
+
+Click on the Conditions tab.
+
+Clear the "Start the task only if the computer is on AC power" check box.
+
+Click on the Settings tab.
+
+Find the setting "If the task is already running, then the following rule applies:" at the bottom and set it to "Run a new instance in parallel".
+
+Click on OK to save your new task.
+
 ## What does the `--loop` option do?
 
 The `task:run` command of the CLI CRON script processes pending items in Panopticon's task queue. Once the queue is empty, the script exits. It will not run until the CRON service tells it to run again, something which can take the better part of a minute.
