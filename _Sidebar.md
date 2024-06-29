@@ -12,6 +12,7 @@
 * [[Sites Overview]]
 * [[Users and Groups]]
 * [[Managing Sites]]
+  * [[Connection Troubleshooting]] 
 * Working with sites
   * [[Site Overview]]
   * [[Backup Management]] <small>with Akeeba Backup Pro</small>
