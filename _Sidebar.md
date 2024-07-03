@@ -1,6 +1,6 @@
 ### [Home](Home)
 
-### Installation and Updates
+### Getting Started
 
 #### Installation
 
@@ -9,18 +9,29 @@
 
 ### Using Panopticon
 
-* [[System Configuration]]
-* [[Sites Overview]]
-* [[Users and Groups]]
-* [[Managing Sites]]
-  * [[Connection Troubleshooting]] 
+* Overview pages
+  * [[Sites Overview]]
+  * [[Extension Updates]]
+  * [[Core Updates]]
+  * [[Site Reports]]
 * Working with sites
   * [[Site Overview]]
   * [[Backup Management]] <small>with Akeeba Backup Pro</small>
   * [[Security]] <small>with Admin Tools Pro</small>
+
+### Administration
+
+* [[System Configuration]]
+  * [[Uptime Monitoring]]
+* [[Managing Sites]]
+  * [[Connection Troubleshooting]]
 * [Mail templates](Mail-Templates)
+* [[Users and Groups]]
+* [[Tasks]]
 * [Log files](Working-with-log-files)
-* [[Uptime Monitoring]]
+* [Update Panopticon](Updates.md)
+* [[Database Backups]]
+* [[Fixing your session save path]]
 
 ### How it works
 

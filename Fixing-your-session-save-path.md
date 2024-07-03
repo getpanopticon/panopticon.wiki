@@ -1,4 +1,4 @@
-Kindly note that the advice on this page applies for _all_ PHP applications, including Joomla! and WordPress. It is not specific to Akeeba Panopticon. It is specific to PHP and how a server needs to be set up to serve PHP applications.
+Kindly note that the general advice on PHP sessions found on this page applies for _all_ PHP applications, including Joomla! and WordPress. It is not specific to Akeeba Panopticon. It is specific to PHP and how a server needs to be set up to serve PHP applications.
 
 ## Why do you need a session save path and what does it do?
 
@@ -54,8 +54,22 @@ Please note that creating or changing the contents of this file may take about 5
 
 On some misconfigured hosts, the web server runs under a different user than your FTP / SFTP user. This configuration means that a folder you create over FTP / SFTP, or with the hosting control panel's file manager _will not be writeable_ by PHP itself.
 
-On those hosts you will additionally need to give 0777 permissions to the `tmp/session` folder to make it writeable by PHP. 
+On those hosts you will additionally need to give 0777 permissions to the `tmp/session` folder to make it writeable by PHP.
 
 We strongly recommend against using this kind of hosting, though, and we consider this kind of configuration as a big red flag about the security of the hosting environment. The writability issue of this kind of configuration is well-understood and solved in the early 2000s with the introduction of suPHP and, later, with PHP-FPM. If your host has not updated their hosting configuration to address this well-understood issue in the past 20 years it's unlikely that they understand security, therefore very likely that will have made other grave security-related mistakes in their configuration. Hence, our strong advisory against using such a hosting environment.
 
 If you are your own host, remember that you should **NEVER** be using PHP as an Apache module. This is a legacy mode of operation, dating back to early 2000, when PHP was a very young and immature language that was most suitable for light pre-processing of otherwise static HTML pages, not the powerful language it is today. You should always be using PHP-FPM with a pool that runs under the same user and group as your regular login account (therefore, the same user and group you use when managing your site's files with FTP / SFTP).
+
+## Improving session handling
+
+As noted above, the default behaviour of Akeeba Panopticon is to use the configured PHP Session Save Path of your server by default. However, this may not be a good idea.
+
+On most servers, the PHP session save path is common across all sites on the server. This means that PHP running on _any_ site on the server will be using the same folder. This is problematic for two reasons.
+
+If the server operator has not set up each site to use a different system user, or if they have not set the [sticky bit](https://en.wikipedia.org/wiki/Sticky_bit) on the PHP session save path folder, any site on the server can read any other site's PHP session data. This is a major security concern as it allows a malicious user on the server to read potentially privileged information and/or facilitate a session hijack. Since access to Akeeba Panopticon is functionally identical to being a Joomla! Super User or WordPress Administrator / Network Administrator on the site it becomes very clear that this kind of situation would put all of your configured sites at risk. Since the security of this kind of configuration cannot be evaluated without knowing how the server was set up, the only solution is to not use PHP's session save path.
+
+Beyond security, a shared PHP session save path means that accessing _any_ site using the same session save path will eventually trigger PHP's session garbage collection. By default, PHP is configured to delete sessions 24 minutes after they have been idle. This is typically lower than the session expiration time you have configured on your Akeeba Panopticon installation, which is why you may have a session expiration time of 1440 minutes (24 hours) but find yourself having to log in again after less than half an hour since you last accessed Akeeba Panopticon. Nope, Akeeba Panopticon isn't broken, it's the shared session save path and how PHP manages it that's the issue. The only solution to this problem is to use a private PHP session save path.
+
+If you are absolutely sure that you are not affected by any of these issues – for example, because you run a dedicated server instance for Akeeba Panopticon, or your host has properly configured their servers so that each site uses its own session save path – leave the System Configuration option “Use the default PHP Session Save Path” enabled. You'll be fine.
+
+If you are unsure, or you know that your server uses shared sessions, or you have more than one site hosted under the same hosting user account go to the System Configuration page and set “Use the default PHP Session Save Path” to No. This will tell Panopticon to create the `tmp/session` folder under its installation folder and use it for saving session data. If this folder is not created, or you cannot log into your site, create this folder yourself and give it 0777 permissions. Also read “What if this does not help?” above to understand why this happens, and why you should NOT be using this kind of hosting environment.
