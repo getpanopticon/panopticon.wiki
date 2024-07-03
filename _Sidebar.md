@@ -9,6 +9,7 @@
 
 ### Using Panopticon
 
+* [[System Configuration]]
 * [[Sites Overview]]
 * [[Users and Groups]]
 * [[Managing Sites]]
