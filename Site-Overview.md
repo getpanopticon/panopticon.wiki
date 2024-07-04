@@ -91,3 +91,9 @@ The last column shows you the installed version. If there is an update available
 The final panels you see are integrations with [Akeeba Backup Professional](https://extensions.joomla.org/extension/access-a-security/site-security/akeeba-backup/) and [Admin Tools Professional](https://extensions.joomla.org/extension/admin-tools-professional/).
 
 They are documented separately under [Backup Management](Backup-Management.md) and [Security](Security.md).
+
+## Notes
+
+At the bottom of the page you will find an area for notes. Click the pencil icon to edit them.
+
+⚠️ Notes are stored unencrypted, and they are visible by anyone with read access to the site in Panopticon. **DO NOT** store any secrets, password, privileged information, or information you do not want anyone else to see. This is here for simple things you might need administering the site, e.g. which hosting company is used, who's the contact person on your client's side, reminders about why some seemingly safe extensions are not set to auto-update, etc.
