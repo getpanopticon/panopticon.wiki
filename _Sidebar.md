@@ -18,6 +18,10 @@
   * [[Site Overview]]
   * [[Backup Management]] <small>with Akeeba Backup Pro</small>
   * [[Security]] <small>with Admin Tools Pro</small>
+  * [[Scheduled Update Summary]]
+  * [[Scheduled Action Summary]]
+  * [[Backup Tasks]]
+  * [[Scanner Tasks]]
 
 ### Administration
 
