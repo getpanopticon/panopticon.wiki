@@ -39,7 +39,7 @@ Akeeba Backup takes full backups of your sites (database and files). These backu
 
 Backup archives created by Akeeba Backup can either be stored on the same server the backup was taken (not advisable; if the server is compromised or otherwise becomes inaccessible you lose both the site _and_ its backups, leaving you with nothing) or external storage such as Amazon S3, Wasabi, BackBlaze B2, Microsoft Azure BLOB Storage, Google Storage, Dropbox, OneDrive, Google Drive, any server supporting WebDAV, FTP, or SFTP etc.
 
-You can have multiple backup profiles with different settings. This is useful if you have a very big site. A full backup may take several hours and only be necessary sporadically, e.g. once a week or once a month. You could have more restrained backup profiles for frequently changed information on your site which you want to run daily, or even mroe often.
+You can have multiple backup profiles with different settings. This is useful if you have a very big site. A full backup may take several hours and only be necessary sporadically, e.g. once a week or once a month. You could have more restrained backup profiles for frequently changed information on your site which you want to run daily, or even more often.
 
 There are two editions of Akeeba Backup. The free of charge Core edition does not allow you to store your backups outside of your site's server, and cannot be managed remotely. Akeeba Panopticon does not support Akeeba Backup Core and will tell you so. The for-a-fee (paid) Akeeba Backup Professional edition supports all features, and can be used with Akeeba Panopticon.
 

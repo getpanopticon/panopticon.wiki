@@ -90,7 +90,7 @@ The last column shows you the installed version. If there is an update available
 
 The final panels you see are integrations with [Akeeba Backup Professional](https://extensions.joomla.org/extension/access-a-security/site-security/akeeba-backup/) and [Admin Tools Professional](https://extensions.joomla.org/extension/admin-tools-professional/).
 
-They are documented separately under [Backup Management](Backup-Management.md) and [Security](Security.md).
+They are documented separately under [Backup Management](Backup-Management.md) and [Security Management](Security-Management.md).
 
 ## Notes
 
