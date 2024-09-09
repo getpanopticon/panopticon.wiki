@@ -315,3 +315,4 @@ Information about automatically sent email messages, used to prevent double emai
 Sub-keys:
 
 * `ssl.serial` The last TLS cert serial the user was notified is expiring
+* `whois.expiration` The last domain expiration date the user was notified about
