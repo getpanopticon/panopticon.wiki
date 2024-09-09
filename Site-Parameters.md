@@ -86,7 +86,8 @@ These are all per-site settings, configurable when editing a site
 * `core_update.email_after` Send Email after CMS Update Success. Boolean.
 * `core_update.backup_on_update` Take a backup before applying a CMS update? Boolean. 
 * `core_update.backup_profile` Backup profile ID to use when taking a backup before updating the CMS.
-* `ssl.warning` How many days before your site's SSL/TLS certificate would you like to receive a warning? Default: 7. Added in 1.1.0.
+* `ssl.warning` How many days before your site's SSL/TLS certificate expiration would you like to receive a warning? Default: 7. Added in 1.1.0.
+* `domain.warning` How many days before your site's domain expiration would you like to receive a warning? Default: 180. Added in 1.2.3.
 * `backup.max_age` The maximum age (in hours) of a successful backup to be considered up-to-date. Default: 168 (one week).
 
 ## The `core` key
@@ -278,6 +279,30 @@ it is a JSON object like thus:
     ],
     "issuerCommonName": "Trusted Corp Intermediate CA",
     "issuerOrganisation": "Trusted Corp"
+}
+```
+
+## `whois`
+
+_This key was added in 1.2.3_.
+
+Domain registration information.
+
+If this key is missing or null we could not retrieve this information. Otherwise,
+it is a JSON object like thus:
+
+```json
+{
+  "domain": "akeeba.dev",
+  "created": 1593613490,
+  "registrar": "NAMECHEAP INC",
+  "expiration": 2035376690,
+  "nameservers": [
+    "ns-179.awsdns-22.com",
+    "ns-1407.awsdns-47.org",
+    "ns-1672.awsdns-17.co.uk",
+    "ns-641.awsdns-16.net"
+  ]
 }
 ```
 
