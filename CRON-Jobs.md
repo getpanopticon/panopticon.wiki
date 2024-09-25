@@ -60,6 +60,30 @@ Once you are sure that the CRON job runs correctly you may change that command l
 
 The `>/dev/null 2>&1` part at the end of the command line suppresses all output, therefore the host's CRON service will no longer be sending you emails about the execution of the CRON jobs every minute.
 
+## CRON jobs on Linux
+
+If your host offers a hosting control panel (cPanel, Plesk, Webmin, etc) they will most likely have a page where you can set up CRON jobs. What we described above applies.
+
+If you are running your own Linux server, or have access to the command line of a Linux server maintained by a commercial hosting company, you can set up CLI CRON jobs using `crontab -e` while logged in as the hosting account user (not `root`). In this case, the periodicity of the task (when to run it) and its command line are in a single line, like so:
+
+```
+* * * * * /path/to/php /dir/to/my/site/cli/panopticon.php task:run --loop >/dev/null 2>&1
+```
+
+For more details on how this is constructed, you may refer to the [Wikipedia article on CRON](https://en.wikipedia.org/wiki/Cron#Overview).
+
+> ❗ **IMPORTANT!** Many Linux distributions, including Ubuntu, come with the CRON daemon _disabled_ by default. You will need to enable it manually. For example, on Ubuntu you need to do `sudo systemctl enable cron && sudo systemctl start cron` _once_ to let the CRON daemon operate correctly. Otherwise, your CRON jobs will have no effect.
+
+An alternative to traditional CRON jobs – at least on distributions which use systemd – is by using [systemd timers](https://wiki.archlinux.org/title/Systemd/Timers). However, they are far more complicated to set up, especially for beginners. It is our view that if you are going to be using systemd timers you already know what you're doing and don't need us to explain it.
+
+## CRON jobs on *BSD
+
+BSD distributions typically come with Vixie CRON preinstalled. Therefore, you can use `crontab -e` to edit your CRON jobs as described above.
+
+## CRON jobs on macOS
+
+macOS is a certified UNIX system which uses the BSD userland and does come with Vixie CRON preinstalled. The notes above regarding BSD apply on macOS as well. Use `crontab -e` to edit your CRON jobs.
+
 ## CRON jobs on Windows
 
 Windows does not have CRON jobs, it has the Task Scheduler. The functionality is equivalent, but in typical Microsoft fashion it turns a simple, straightforward job into an annoyingly long series of clicking through endless screens.
