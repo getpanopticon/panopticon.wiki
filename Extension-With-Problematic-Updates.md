@@ -1,6 +1,6 @@
 Some package extensions use the Joomla! extensions update system incorrectly. This affects how you use them with Panopticon _and_ causes problems with these extensions in Joomla! itself.
 
-**THIS IS NOT A BUG IN PANOPTICON**. It means that the developer of the extension in question is using extension updates wrongky. Please contact the developer and tell them to read this page, so they can fix their extension's updates.
+**THIS IS NOT A BUG IN PANOPTICON**. It means that the developer of the extension in question is using extension updates wrongly. Please contact the developer and tell them to read this page, so they can fix their extension's updates.
 
 **High-profile known extensions doing that**: Regular Labs extensions (sorry, Peter!).
 
