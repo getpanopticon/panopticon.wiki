@@ -208,7 +208,7 @@ Check that the Panopticon plugin is enabled on your site. Otherwise, Panopticon 
 
 ![WordPress](https://img.shields.io/badge/WordPress-navy?logo=wordpress&logoColor=white&labelColor=navy)
 
-Make sure you ahve copied the token in its entirety; it's long. Make sure you have not copied any spaces or newlines before or after the token.
+Make sure you have copied the token in its entirety; it's long. Make sure you have not copied any spaces or newlines before or after the token.
 
 ### A firewall / security extension on your site or server is blocking the request
 
