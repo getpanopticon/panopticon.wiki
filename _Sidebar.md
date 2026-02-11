@@ -30,8 +30,11 @@
 * [[Managing Sites]]
   * [[Connection Troubleshooting]]
 * [Mail templates](Mail-Templates)
+* [[Legal Policies]]
 * [[Users and Groups]]
   * [[User Registration]]
+  * [[User Consent]]
+  * [[PII Self-Management]]
 * [[Tasks]]
 * [Log files](Working-with-log-files)
 * [Update Panopticon](Updates.md)
