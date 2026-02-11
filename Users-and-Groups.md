@@ -66,3 +66,9 @@ The `operator` user can only see the `Main Site`. They can also execute updates 
 The `secretary` user can only see the `Main Site`. They can neither edit its configuration, nor execute updates on it.
 
 **Your takeaway**: By creating appropriate groups and assigning them to your users and sites, you can give your clients' staff access to the Panopticon pages for their sites. You are not exposing your other clients' sites to them - Panopticon remains mum about these other sites to these users. By varying the per-group privileges you can prevent your clients from carrying out potentially problematic operations on their sites in Panopticon.
+
+## User Registration
+
+Panopticon supports optional self-registration, allowing new users to create their own accounts from the login page. Two registration modes are available: **Admin Approval** (administrator must review and approve each account) and **Self-Approval** (users activate via email). Registration includes CAPTCHA protection, forbidden username blocking, email domain restrictions, and password complexity enforcement.
+
+For full details see the [[User Registration]] page. Registration is configured in the **Registration** section of [[System Configuration]].

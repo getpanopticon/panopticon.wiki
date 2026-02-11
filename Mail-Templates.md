@@ -192,3 +192,60 @@ The available variables are:
 * `[OLD_VERSION]` The currently installed Panopticon version
 
 ⚠️ This email is sent _once per version_ and only to Super Users.
+
+### User Registration
+
+These email templates are sent as part of the [[User Registration]] workflow. They are only relevant when user self-registration is enabled in the [[System Configuration]].
+
+The following variables are available for all registration mail templates:
+
+* `[NAME]` The full name of the registrant
+* `[USERNAME]` The username of the registrant
+* `[EMAIL]` The email address of the registrant
+* `[SITENAME]` The name of the Panopticon installation
+* `[SITEURL]` The URL of the Panopticon installation
+
+#### Registration Pending (Admin Approval)
+
+Key: `registration_pending_admin`
+
+Sent to the user when they register and the registration mode is set to Admin Approval. Informs the user that their account has been created but is pending administrator review.
+
+#### Registration: Notify Administrators
+
+Key: `registration_notify_admin`
+
+Sent to all users with Super User or Administrator privileges when a new user registers in Admin Approval mode. Notifies them that a registration is awaiting review.
+
+Additional variables available:
+
+* `[ADMIN_URL]` A link to the user management area in Panopticon
+
+#### Activation Email
+
+Key: `registration_activate`
+
+Sent to the user when they register and the registration mode is set to Self-Approval (Email Activation). Contains the activation link and token the user needs to activate their account.
+
+Additional variables available:
+
+* `[ACTIVATION_URL]` The full activation URL (with embedded token)
+* `[TOKEN]` The activation token (for manual entry)
+* `[EXPIRY_DAYS]` The number of days before the activation expires
+* `[LOGIN_URL]` The URL to the login page
+
+#### Registration Approved
+
+Key: `registration_approved`
+
+Sent to the user when their account is approved. In Admin Approval mode, this is sent when an administrator unblocks the account. In Self-Approval mode, this is sent after successful activation.
+
+Additional variables available:
+
+* `[LOGIN_URL]` The URL to the login page
+
+#### Registration Expired
+
+Key: `registration_expired`
+
+Sent to the user when their registration has expired — either because the activation window has passed, or the maximum number of activation attempts has been exceeded. The user account is deleted after this email is sent.

@@ -160,6 +160,47 @@ Options which control which passwords can be used by the users of your site. We 
 
 **Forbid using leaked passwords**. Prevent users from using passwords which are found in online password leaks. Powered by the third party service [Have I Been Pwned](https://haveibeenpwned.com/). This is a very secure feature. Your password is NOT transmitted to the third party service. Its SHA-1 sum is calculated, and only the first 5 digits of it are sent to the service. The service responds with a list of SHA-1 sums corresponding to leaked passwords. We then check these returned SHA-1 sums with your password's SHA-1 sum to determine if it's a leaked password. Someone observing the network traffic cannot figure out what your password is; they are still left with billions of quintillions of possibilities.
 
+### User Registration
+
+These options control whether and how new users can register themselves on your Panopticon installation. For a full overview of the registration feature see the [[User Registration]] page.
+
+**User Registration**. Controls the self-registration mode:
+* Disabled. No self-registration is allowed (default).
+* Admin Approval. Users can register, but a Super User or Administrator must approve (unblock) each account before the user can log in.
+* Self-Approval (Email Activation). Users register and receive an activation email. They must activate their account within the configured time window.
+
+The following options only appear when registration is set to Admin Approval or Self-Approval:
+
+**Allowed email domains**. A comma-separated list of email domains that are allowed for registration. Leave empty to allow all domains. Example: `example.com, mycompany.org`.
+
+**Disallowed email domains**. A comma-separated list of email domains that are rejected during registration. Example: `mailinator.com, throwaway.email`.
+
+**Default group for new registrations**. The user group that new registrations are automatically assigned to. Set to "No group" to not assign new users to any group.
+
+**Block forbidden usernames**. When enabled, a built-in list of common forbidden usernames (admin, root, administrator, etc.) is checked during registration. Enabled by default.
+
+**Custom blocked usernames**. A comma-separated list of additional usernames to block during registration.
+
+The following options only appear when registration is set to Self-Approval:
+
+**Activation period**. How many days a user has to activate their account. Default: 7 days. Range: 1 to 90 days.
+
+**Maximum activation attempts**. How many times a user can attempt to activate their account before it is automatically deleted. Default: 3.
+
+#### CAPTCHA Provider
+
+**CAPTCHA provider**. The CAPTCHA challenge displayed on the registration form to prevent automated registrations:
+* ALTCHA (self-hosted proof-of-work). The default. A cryptographic proof-of-work challenge that runs entirely on your server. No third-party API keys required.
+* reCAPTCHA Invisible (Google). Uses Google's reCAPTCHA v2 Invisible widget. Requires API keys from the [Google reCAPTCHA admin console](https://www.google.com/recaptcha/admin). You must select the "Invisible reCAPTCHA v2" type when creating your keys.
+* hCaptcha. Uses hCaptcha's invisible mode. Requires API keys from the [hCaptcha dashboard](https://dashboard.hcaptcha.com/).
+* None. No CAPTCHA. Not recommended for public-facing installations.
+
+The following fields appear based on the selected CAPTCHA provider:
+
+**reCAPTCHA Site Key** / **reCAPTCHA Secret Key**. The site key and secret key from the Google reCAPTCHA admin console. Only shown when reCAPTCHA Invisible is selected.
+
+**hCaptcha Site Key** / **hCaptcha Secret Key**. The site key and secret key from the hCaptcha dashboard. Only shown when hCaptcha is selected.
+
 ### Automatic IP blocking
 
 Akeeba Panopticon can automatically, temporarily block access to it for an IP address if it detects a lot of failed login attempts taking place. Please note that if you or any other user mess up entering your username and/or password you may be locked out of Akeeba Panopticon. 

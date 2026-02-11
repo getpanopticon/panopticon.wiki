@@ -31,6 +31,7 @@
   * [[Connection Troubleshooting]]
 * [Mail templates](Mail-Templates)
 * [[Users and Groups]]
+  * [[User Registration]]
 * [[Tasks]]
 * [Log files](Working-with-log-files)
 * [Update Panopticon](Updates.md)
