@@ -30,6 +30,7 @@
 * [[Managing Sites]]
   * [[Connection Troubleshooting]]
 * [Mail templates](Mail-Templates)
+* [[Web Push Notifications]]
 * [[Legal Policies]]
 * [[Users and Groups]]
   * [[User Registration]]
