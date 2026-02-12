@@ -18,6 +18,7 @@
   * [[Site Overview]]
   * [[Backup Management]] <small>with Akeeba Backup Pro</small>
   * [[Security Management]] <small>with Admin Tools Pro</small>
+  * [[Core File Integrity Check]]
   * [[Scheduled Update Summary]]
   * [[Scheduled Action Summary]]
   * [[Backup Tasks]]
