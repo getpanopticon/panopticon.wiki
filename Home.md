@@ -10,7 +10,11 @@ Akeeba Panopticon is a standalone PHP application. You install on a domain or su
 
 Panopticon is the Open Source alternative to proprietary third party services. With Panopticon **you own your data**. You don't have to trust a third party with full access to your sites, and your clients' sites. You don't have to pay a third party a fee for every site you monitor. 
 
-Currently, it supports sites running on Joomla 4 and later.
+Currently, it supports Joomla and WordPress sites. Each CMS requires a connector extension to be installed on the monitored site:
+
+* [Panopticon Connector for Joomla 3](https://github.com/akeeba/panopticon_connector_j3) — Joomla 3.9 and 3.10 only
+* [Panopticon Connector for Joomla](https://github.com/akeeba/panopticon-connector) — Joomla 4.x, 5.x, and 6.x
+* [Panopticon Connector for WordPress](https://github.com/akeeba/panopticon-connector-wordpress) — WordPress 5.x and 6.x
 
 ### Who's it for?
 
@@ -26,7 +30,7 @@ The server running Panopticon must meet the following minimum requirements:
 * MySQL 5.7.9 or later, or MariaDB 10.3 or later; MySQL 8.0 recommended
 * Able to run CRON jobs, either command-line (preferred) or URLs with a frequency of once every minute
 
-The sites being monitored (running the Panopticon Connector) must meet the following minimum requirements:
-* Joomla 3.9, 3.10, 4.0, 4.1, 4.2, 4.3, 4.4, or 5.0
-* PHP 7.2 or later
-* The Joomla! API application must not be disabled on Joomla 4 and 5
+The sites being monitored must have the appropriate Panopticon Connector extension installed:
+* **Joomla 3.9 / 3.10**: [Panopticon Connector for Joomla 3](https://github.com/akeeba/panopticon_connector_j3) — PHP 7.2 or later
+* **Joomla 4.x / 5.x / 6.x**: [Panopticon Connector for Joomla](https://github.com/akeeba/panopticon-connector) — PHP 7.2 or later; the Joomla! API application must not be disabled
+* **WordPress 5.x / 6.x**: [Panopticon Connector for WordPress](https://github.com/akeeba/panopticon-connector-wordpress)
