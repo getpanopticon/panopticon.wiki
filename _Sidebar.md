@@ -13,6 +13,7 @@
   * [[Sites Overview]]
   * [[Extension Updates]]
   * [[Core Updates]]
+  * [[Remote Extension Installation]]
   * [[Site Reports]]
 * Working with sites
   * [[Site Overview]]
