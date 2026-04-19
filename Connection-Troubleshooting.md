@@ -3,7 +3,7 @@ Sometimes you may run into some problems when you try to connect a new site to P
 ## Connection troubleshooting on Joomla! sites
 
 ### Extensions breaking the Joomla! API application
-![Joomla! 4](https://img.shields.io/badge/Joomla!-4.x-navy?logo=joomla&logoColor=black&labelColor=%23ccccdd) ![Joomla! 5](https://img.shields.io/badge/Joomla!-5.x-%236666ff?logo=joomla&logoColor=black&labelColor=%23ccccdd)
+![Joomla! 4](https://img.shields.io/badge/Joomla!-4.x-navy?logo=joomla&logoColor=black&labelColor=%23ccccdd) ![Joomla! 5](https://img.shields.io/badge/Joomla!-5.x-%236666ff?logo=joomla&logoColor=black&labelColor=%23ccccdd) ![Joomla! 6](https://img.shields.io/badge/Joomla!-6.x-%236666ff?logo=joomla&logoColor=black&labelColor=%23ccccdd)
 
 Some third party plugins — especially those in the `system`, `content`, `actionlog`, and `behaviour` folders which are loaded by Joomla! on every request — break the Joomla! API application in subtle, non-obvious ways. For example, they may set the document to HTML instead of JSON, replace the database driver, etc. These extensions are inherently incompatible with Joomla! 4.x and later versions as they break the API application entirely.
 
@@ -22,7 +22,7 @@ If you have such an extension you will have to contact its developer to get it f
 
 ### Panopticon reports an error with a plugin
 
-![Joomla! 4](https://img.shields.io/badge/Joomla!-4.x-navy?logo=joomla&logoColor=black&labelColor=%23ccccdd) ![Joomla! 5](https://img.shields.io/badge/Joomla!-5.x-%236666ff?logo=joomla&logoColor=black&labelColor=%23ccccdd)
+![Joomla! 4](https://img.shields.io/badge/Joomla!-4.x-navy?logo=joomla&logoColor=black&labelColor=%23ccccdd) ![Joomla! 5](https://img.shields.io/badge/Joomla!-5.x-%236666ff?logo=joomla&logoColor=black&labelColor=%23ccccdd) ![Joomla! 6](https://img.shields.io/badge/Joomla!-6.x-%236666ff?logo=joomla&logoColor=black&labelColor=%23ccccdd)
 
 You will see an error in the process step "Unauthenticated access (can I even access the API at all?)" with the HTTP Body referencing a plugin, and giving you contact information to its developer. This is really one of the previous two cases and Panopticon's connector was able to find out which plugin causes the problem.
 
@@ -42,7 +42,7 @@ If the connection to your site ‘suddenly’ broke start troubleshooting by che
 
 ![Joomla! 3](https://img.shields.io/badge/Joomla!-3.x-green?logo=joomla&logoColor=black&labelColor=%23ccccdd)
 ![Joomla! 4](https://img.shields.io/badge/Joomla!-4.x-navy?logo=joomla&logoColor=black&labelColor=%23ccccdd)
-![Joomla! 5](https://img.shields.io/badge/Joomla!-5.x-%236666ff?logo=joomla&logoColor=black&labelColor=%23ccccdd)
+![Joomla! 5](https://img.shields.io/badge/Joomla!-5.x-%236666ff?logo=joomla&logoColor=black&labelColor=%23ccccdd) ![Joomla! 6](https://img.shields.io/badge/Joomla!-6.x-%236666ff?logo=joomla&logoColor=black&labelColor=%23ccccdd)
 
 It is possible that something you, your host, or a third party did to your site resulted in some core Joomla! files getting removed, or corrupt. 
 
@@ -53,7 +53,7 @@ On Joomla! 3.x, go to Components, Joomla! Update and click on "Reinstall Joomla!
 ### Disabled API application, `webservices` plugins, or `api-authentication` plugins
 
 ![Joomla! 4](https://img.shields.io/badge/Joomla!-4.x-navy?logo=joomla&logoColor=black&labelColor=%23ccccdd)
-![Joomla! 5](https://img.shields.io/badge/Joomla!-5.x-%236666ff?logo=joomla&logoColor=black&labelColor=%23ccccdd)
+![Joomla! 5](https://img.shields.io/badge/Joomla!-5.x-%236666ff?logo=joomla&logoColor=black&labelColor=%23ccccdd) ![Joomla! 6](https://img.shields.io/badge/Joomla!-6.x-%236666ff?logo=joomla&logoColor=black&labelColor=%23ccccdd)
 
 Back in February 2023 there was [a security issue with the Joomla! API application which was blown out of proportion](https://www.dionysopoulos.me/joomla-428-security-fix-not-end-of-world.html). This led some people to disable the entire API application, or plugins related to the API application.
 
@@ -74,7 +74,7 @@ If any of these plugins is disabled, _or if its Access is set to anything other 
 ### Erroneous menu item
 
 ![Joomla! 4](https://img.shields.io/badge/Joomla!-4.x-navy?logo=joomla&logoColor=black&labelColor=%23ccccdd)
-![Joomla! 5](https://img.shields.io/badge/Joomla!-5.x-%236666ff?logo=joomla&logoColor=black&labelColor=%23ccccdd)
+![Joomla! 5](https://img.shields.io/badge/Joomla!-5.x-%236666ff?logo=joomla&logoColor=black&labelColor=%23ccccdd) ![Joomla! 6](https://img.shields.io/badge/Joomla!-6.x-%236666ff?logo=joomla&logoColor=black&labelColor=%23ccccdd)
 
 If you have a menu item with the alias `api` you need to remove, or rename it. Otherwise, it _may_ prevent access to Joomla's API application in your site's `api` folder.
 
@@ -84,14 +84,14 @@ Please remember that deleting the item is not enough. You will need to empty the
 
 ![Joomla! 3](https://img.shields.io/badge/Joomla!-3.x-green?logo=joomla&logoColor=black&labelColor=%23ccccdd)
 ![Joomla! 4](https://img.shields.io/badge/Joomla!-4.x-navy?logo=joomla&logoColor=black&labelColor=%23ccccdd)
-![Joomla! 5](https://img.shields.io/badge/Joomla!-5.x-%236666ff?logo=joomla&logoColor=black&labelColor=%23ccccdd)
+![Joomla! 5](https://img.shields.io/badge/Joomla!-5.x-%236666ff?logo=joomla&logoColor=black&labelColor=%23ccccdd) ![Joomla! 6](https://img.shields.io/badge/Joomla!-6.x-%236666ff?logo=joomla&logoColor=black&labelColor=%23ccccdd)
 
 In all of those cases, the secret key is changed. Whenever this happens, the API token changes as well. In this case, you need to copy the new token to Panopticon.
 
 ### The token is disabled
 
 ![Joomla! 4](https://img.shields.io/badge/Joomla!-4.x-navy?logo=joomla&logoColor=black&labelColor=%23ccccdd)
-![Joomla! 5](https://img.shields.io/badge/Joomla!-5.x-%236666ff?logo=joomla&logoColor=black&labelColor=%23ccccdd)
+![Joomla! 5](https://img.shields.io/badge/Joomla!-5.x-%236666ff?logo=joomla&logoColor=black&labelColor=%23ccccdd) ![Joomla! 6](https://img.shields.io/badge/Joomla!-6.x-%236666ff?logo=joomla&logoColor=black&labelColor=%23ccccdd)
 
 Do keep in mind that the Super User has the option to regenerate or disable the token linked with their user account at any time. Do not assume it's unchanged and enabled; check, and double check. The simplest issues are always the most frequent ones.
 
@@ -99,14 +99,14 @@ Do keep in mind that the Super User has the option to regenerate or disable the 
 
 ![Joomla! 3](https://img.shields.io/badge/Joomla!-3.x-green?logo=joomla&logoColor=black&labelColor=%23ccccdd)
 ![Joomla! 4](https://img.shields.io/badge/Joomla!-4.x-navy?logo=joomla&logoColor=black&labelColor=%23ccccdd)
-![Joomla! 5](https://img.shields.io/badge/Joomla!-5.x-%236666ff?logo=joomla&logoColor=black&labelColor=%23ccccdd)
+![Joomla! 5](https://img.shields.io/badge/Joomla!-5.x-%236666ff?logo=joomla&logoColor=black&labelColor=%23ccccdd) ![Joomla! 6](https://img.shields.io/badge/Joomla!-6.x-%236666ff?logo=joomla&logoColor=black&labelColor=%23ccccdd)
 
 The token is pretty long and will overflow the textbox it's displayed in, making it tricky to check if you have copied it in its entirety. Moreover, do note that the API Token may end with one or more equal signs (`=`); when you double-click on the API token these equal signs _are not selected_. If any characters, even the equals signs, are missing form the token you copied, the token is invalid and triggers an invalid login error on your site.
 
 ### The token does not correspond to an active Super User account
 
 ![Joomla! 4](https://img.shields.io/badge/Joomla!-4.x-navy?logo=joomla&logoColor=black&labelColor=%23ccccdd)
-![Joomla! 5](https://img.shields.io/badge/Joomla!-5.x-%236666ff?logo=joomla&logoColor=black&labelColor=%23ccccdd)
+![Joomla! 5](https://img.shields.io/badge/Joomla!-5.x-%236666ff?logo=joomla&logoColor=black&labelColor=%23ccccdd) ![Joomla! 6](https://img.shields.io/badge/Joomla!-6.x-%236666ff?logo=joomla&logoColor=black&labelColor=%23ccccdd)
 
 Joomla 4 and later generate API access tokens _per user_. Due to the privileged nature of Panopticon's operation on your site, only tokens generated for Super User accounts will work. The corresponding Super User account must be activated (not Blocked). Kindly note that for reasons that have to do with Joomla's security access model, Panopticon _cannot_ possibly know if this is the problem, or if you used the wrong token. As a result, it may not give you the best advice when it detects this kind of error: in both cases the error reported by Joomla! is that you are not allowed to log into the API application with the provided token.
 
@@ -114,7 +114,7 @@ Joomla 4 and later generate API access tokens _per user_. Due to the privileged 
 
 ![Joomla! 3](https://img.shields.io/badge/Joomla!-3.x-green?logo=joomla&logoColor=black&labelColor=%23ccccdd)
 ![Joomla! 4](https://img.shields.io/badge/Joomla!-4.x-navy?logo=joomla&logoColor=black&labelColor=%23ccccdd)
-![Joomla! 5](https://img.shields.io/badge/Joomla!-5.x-%236666ff?logo=joomla&logoColor=black&labelColor=%23ccccdd)
+![Joomla! 5](https://img.shields.io/badge/Joomla!-5.x-%236666ff?logo=joomla&logoColor=black&labelColor=%23ccccdd) ![Joomla! 6](https://img.shields.io/badge/Joomla!-6.x-%236666ff?logo=joomla&logoColor=black&labelColor=%23ccccdd)
 
 If you are using a security extension other than Admin Tools Professional it might be blocking the requests sent by Panopticon. The same applies for custom .htaccess files, security solutions applied by your host to the entire server (e.g. mod_security2, Immunify360 etc), and various CDN or security services (e.g. CloudFlare, Sucuri, etc). 
 
@@ -124,7 +124,7 @@ If you have trouble connecting please check that your server's firewall or any s
 
 ![Joomla! 3](https://img.shields.io/badge/Joomla!-3.x-green?logo=joomla&logoColor=black&labelColor=%23ccccdd)
 ![Joomla! 4](https://img.shields.io/badge/Joomla!-4.x-navy?logo=joomla&logoColor=black&labelColor=%23ccccdd)
-![Joomla! 5](https://img.shields.io/badge/Joomla!-5.x-%236666ff?logo=joomla&logoColor=black&labelColor=%23ccccdd)
+![Joomla! 5](https://img.shields.io/badge/Joomla!-5.x-%236666ff?logo=joomla&logoColor=black&labelColor=%23ccccdd) ![Joomla! 6](https://img.shields.io/badge/Joomla!-6.x-%236666ff?logo=joomla&logoColor=black&labelColor=%23ccccdd)
 
 If you receive a message that you are getting a 403 (Access Denied) error after having tried the wrong token, and you are using Admin Tools Professional, go to your site's administrator backend, Components, Admin Tools for Joomla, Web Application Firewall, Auto Blocked IP Addresses. If you see an address which matches the IP addresses reported by Panopticon _OR_ you see a record with an IPv6 address (the ones with the `:` in them) at around the same time you tried adding your site: note down the IP address, go to Components, Admin Tools for Joomla, Web Application Firewall, Unblock an IP and post the IP address there, then click on Unblock this IP.
 
@@ -132,7 +132,7 @@ If you receive a message that you are getting a 403 (Access Denied) error after 
 
 ![Joomla! 3](https://img.shields.io/badge/Joomla!-3.x-green?logo=joomla&logoColor=black&labelColor=%23ccccdd)
 ![Joomla! 4](https://img.shields.io/badge/Joomla!-4.x-navy?logo=joomla&logoColor=black&labelColor=%23ccccdd)
-![Joomla! 5](https://img.shields.io/badge/Joomla!-5.x-%236666ff?logo=joomla&logoColor=black&labelColor=%23ccccdd)
+![Joomla! 5](https://img.shields.io/badge/Joomla!-5.x-%236666ff?logo=joomla&logoColor=black&labelColor=%23ccccdd) ![Joomla! 6](https://img.shields.io/badge/Joomla!-6.x-%236666ff?logo=joomla&logoColor=black&labelColor=%23ccccdd)
 
 Some hosts use a transparent proxy (usually [Squid](http://www.squid-cache.org)) to cache requests made from your server to other hosts. Even though the Joomla! API and the Akeeba Panopticon Connector for Joomla! 3 send headers to indicate their contents must not be cached, some hosts misconfigure their servers in a way that causes stale data from a previous request to be delivered, or the request to flat out fail. In this case, you will need to contact your host and ask them to fix their server configuration.
 
@@ -140,7 +140,7 @@ Some hosts use a transparent proxy (usually [Squid](http://www.squid-cache.org))
 
 ![Joomla! 3](https://img.shields.io/badge/Joomla!-3.x-green?logo=joomla&logoColor=black&labelColor=%23ccccdd)
 ![Joomla! 4](https://img.shields.io/badge/Joomla!-4.x-navy?logo=joomla&logoColor=black&labelColor=%23ccccdd)
-![Joomla! 5](https://img.shields.io/badge/Joomla!-5.x-%236666ff?logo=joomla&logoColor=black&labelColor=%23ccccdd)
+![Joomla! 5](https://img.shields.io/badge/Joomla!-5.x-%236666ff?logo=joomla&logoColor=black&labelColor=%23ccccdd) ![Joomla! 6](https://img.shields.io/badge/Joomla!-6.x-%236666ff?logo=joomla&logoColor=black&labelColor=%23ccccdd)
 
 Sometimes you may have chosen to apply password protection to your entire site while you are developing it. Nothing wrong with that, except it won't let you connect to the Joomla! API (Joomla! 4.x or later) or the Panopticon connector plugin (Joomla! 3) which is a requirement for Panopticon to work. The reason you can't directly provide the server username and password to connect to the API is explained [in this comment](https://github.com/akeeba/panopticon/discussions/348#discussioncomment-7702435). 
 
