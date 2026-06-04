@@ -68,6 +68,15 @@
 * [[Advanced Permissions]]
 * [.env For Configuration](dotenv-Configuration.md)
 
+#### CLI Reference
+
+* [[CLI Reference]]
+* [[CLI config]]
+* [[CLI site]]
+* [[CLI user and group]]
+* [[CLI task and schedules]]
+* [[CLI maintenance]]
+
 #### Reference
 
 * [Configuration parameters](Configuration-parameters)

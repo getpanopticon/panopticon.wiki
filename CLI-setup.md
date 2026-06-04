@@ -86,6 +86,15 @@ where `myuser` is the username under which you want the CRON job to run, `/path/
 
 The commands above are the minimum required for installation. Panopticon's CLI also provides commands for managing sites, users, groups, tasks, backup schedules, scanner schedules, mail templates, and more — useful for scripting or automated deployments.
 
+For a full reference with examples and use cases, see:
+
+- [[CLI Reference]] — invocation, output formats, exit codes, and namespace index
+- [[CLI config]] — `config:*` and `database:*`: system configuration and schema management
+- [[CLI site]] — `site:*`: adding, configuring, and operating managed sites
+- [[CLI user and group]] — `user:*` and `group:*`: account and access control management
+- [[CLI task and schedules]] — `task:*`, `backup:schedule:*`, `scanner:schedule:*`: task engine and per-site schedules
+- [[CLI maintenance]] — `mailtemplate:*`, `selfupdate:*`, `log:*`: email templates, self-update, and log rotation
+
 To see all available commands and their options, run:
 
 ```bash
