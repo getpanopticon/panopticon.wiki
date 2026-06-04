@@ -74,6 +74,15 @@
 * [User parameters](User-Parameters)
 * [[Plugin Events]]
 
+#### JSON API
+
+* [API Overview](API-Overview)
+* [Sites endpoints](API-Sites)
+* [Stats & Site Status endpoints](API-Stats)
+* [System configuration endpoints](API-Sysconfig)
+* [Tasks endpoints](API-Tasks)
+* [Self-update endpoints](API-Selfupdate)
+
 ### Translation
 
 * [[Translator Resources]]

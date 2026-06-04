@@ -34,3 +34,13 @@ The sites being monitored must have the appropriate Panopticon Connector extensi
 * **Joomla 3.9 / 3.10**: [Panopticon Connector for Joomla 3](https://github.com/akeeba/panopticon_connector_j3) — PHP 7.2 or later
 * **Joomla 4.x / 5.x / 6.x**: [Panopticon Connector for Joomla](https://github.com/akeeba/panopticon-connector) — PHP 7.2 or later; the Joomla! API application must not be disabled
 * **WordPress 5.x / 6.x**: [Panopticon Connector for WordPress](https://github.com/akeeba/panopticon-connector-wordpress)
+
+### JSON API
+
+Panopticon ships a self-served read+write JSON API at `/api/v1/*`, authenticated with API tokens you mint from **System ▸ API tokens**. Endpoint groups:
+
+* [[API Overview|API-Overview]] — authentication, response envelope, error codes
+* [[Sites|API-Sites]] — list/create/read/modify, refresh, CMS updates, extensions
+* [[Sysconfig|API-Sysconfig]] — application configuration parameters
+* [[Tasks|API-Tasks]] — background task CRUD
+* [[Self-update|API-Selfupdate]] — integrated self-update lifecycle

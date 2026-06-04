@@ -20,3 +20,19 @@ The included `.htaccess` content is compatible with Apache 2.2, and Apache 2.4. 
 The included `.htaccess` content is written with the assumption that your Panopticon installation is accessible over HTTPS. This is the only recommended setup _for security reasons_. If you have some fringe use case where this is not the case, e.g. you use a standalone SSL/TLS Terminator in front of Apache, you will have to edit the file manually. Please do not ask for assistance; if you have such a use case you should be more than comfortable editing a `.htaccess` file.
 
 The `.htaccess` files are **NOT** supported by NginX and Microsoft Internet Information Services (ISS) web servers. We do not have plans on porting our `.htaccess` content to NginX and/or IIS. Users of these servers need to be technically adept, or work with such a person, therefore they can configure their server themselves.
+
+## JSON API: Authorization header forwarding
+
+If you intend to use Panopticon's JSON API with Bearer token authentication (`Authorization: Bearer …`), you must ensure that the `Authorization` HTTP header is forwarded to PHP. Many web server / PHP SAPI combinations strip this header by default.
+
+* **Apache + PHP-FPM (or CGI/FastCGI).** The shipped `.htaccess` already takes care of this through the `SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1` directive inside the `mod_rewrite` block. The alternative is `CGIPassAuth On`, available in Apache 2.4.13 and later.
+* **Apache + mod_php.** No action needed; the header is passed through automatically.
+* **NginX + PHP-FPM.** Add `fastcgi_pass_header Authorization;` to your `location` block that handles PHP. Alternatively, explicitly set the FastCGI parameter: `fastcgi_param HTTP_AUTHORIZATION $http_authorization;`. You will also want clean URL rewriting for the API, e.g.:
+  ```nginx
+  location /api/ {
+      try_files $uri $uri/ /index.php?$query_string;
+  }
+  ```
+* **IIS.** IIS forwards the `Authorization` header to PHP by default; no configuration is required.
+
+If Bearer tokens unexpectedly return HTTP 401 responses, this header-stripping behaviour is the first thing to check. As a fallback, you can pass the token through the `X-Panopticon-Token` header or the `_panopticon_token` query parameter (note: the query parameter form leaks the token into access logs and `Referer` headers — use Bearer in production).
