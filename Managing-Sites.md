@@ -30,7 +30,7 @@ Controls the connection to the site.
 
 After installing the connector software to your site, you will need to get the Endpoint URL and API Token from it, depending on the CMS and version of it you are using.
 
-* Joomla 4 and 5: Go to your site's administrator backend, Components, Akeeba Panopticon Connector. You will see the Endpoint URL and API Token there. If there is a problem, you will be told what to do to rectify it.
+* Joomla 4, 5, and 6: Go to your site's administrator backend, Components, Akeeba Panopticon Connector. You will see the Endpoint URL and API Token there. If there is a problem, you will be told what to do to rectify it.
 * Joomla 3: Go to your site's administrator backend, Extensions, Plugins. Find the “System - Panopticon Connector for Joomla 3” plugin and edit it. Make sure its Status is Enabled and its Access is Public.
 
 Copy the Endpoint and API Token from your site's administrator backend to Panopticon's fields.

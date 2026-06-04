@@ -26,7 +26,7 @@ Privacy–minded users with at least a moderate experience in web site managemen
 
 The server running Panopticon must meet the following minimum requirements:
 
-* PHP 8.1 or later; PHP 8.2 recommended
+* PHP 8.3 or later; PHP 8.4 recommended
 * MySQL 5.7.9 or later, or MariaDB 10.3 or later; MySQL 8.0 recommended
 * Able to run CRON jobs, either command-line (preferred) or URLs with a frequency of once every minute
 

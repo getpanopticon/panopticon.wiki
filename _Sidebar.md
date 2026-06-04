@@ -30,6 +30,7 @@
 * [[System Configuration]]
   * [[Uptime Monitoring]]
 * [[Managing Sites]]
+  * [[Connection Doctor]]
   * [[Connection Troubleshooting]]
 * [Mail templates](Mail-Templates)
 * [[Web Push Notifications]]

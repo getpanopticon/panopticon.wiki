@@ -146,24 +146,85 @@ function onBeforeBuildQuery(
 ## `onAfterBuildQuery`
 
 ```php
-function onBeforeBuildQuery(
+function onAfterBuildQuery(
     \Awf\Mvc\DataModel $model,
     \Awf\Database\Query $query
 ): void
 ```
 
-# Joomla! Update
+# Application Dispatch
 
-## `onTaskBeforeJoomlaUpdate`
+## `onBeforeDispatch`
+
+Fires at the very beginning of the request dispatch cycle, before any controller or view code runs. Return `false` from any handler to abort dispatch entirely.
 
 ```php
-function onTaskBeforeJoomlaUpdate(
+function onBeforeDispatch(): bool
+```
+
+## `onAfterDispatch`
+
+Fires at the end of the request dispatch cycle, after all controller and view code has run. Return `false` from any handler to signal a dispatch failure.
+
+```php
+function onAfterDispatch(): bool
+```
+
+# Joomla! Update
+
+## `onBeforeJoomlaUpdate`
+
+Fires immediately before Panopticon applies a Joomla! core update to a site. If any handler returns a non-OK status value the pre-update event is considered to have failed, but Panopticon continues with the update regardless (the failure is logged).
+
+```php
+function onBeforeJoomlaUpdate(
     object $task,
     \Awf\Registry\Registry $storage
 ): int
 ```
 
-Integers expected are the values of the `\Akeeba\Panopticon\Library\Task\Status` enumeration.
+Integer return values are the values of the `\Akeeba\Panopticon\Library\Task\Status` enumeration. Return `Status::OK->value` (0) to signal success.
+
+## `onAfterJoomlaUpdate`
+
+Fires immediately after Panopticon has successfully applied a Joomla! core update to a site. If any handler returns a non-OK status value the post-update event is considered to have failed, but Panopticon continues regardless (the failure is logged).
+
+```php
+function onAfterJoomlaUpdate(
+    object $task,
+    \Awf\Registry\Registry $storage
+): int
+```
+
+Integer return values are the values of the `\Akeeba\Panopticon\Library\Task\Status` enumeration. Return `Status::OK->value` (0) to signal success.
+
+# WordPress Update
+
+## `onBeforeWordPressUpdate`
+
+Fires immediately before Panopticon applies a WordPress core update to a site. If any handler returns a non-OK status value the pre-update event is considered to have failed, but Panopticon continues with the update regardless (the failure is logged).
+
+```php
+function onBeforeWordPressUpdate(
+    object $task,
+    \Awf\Registry\Registry $storage
+): int
+```
+
+Integer return values are the values of the `\Akeeba\Panopticon\Library\Task\Status` enumeration. Return `Status::OK->value` (0) to signal success.
+
+## `onAfterWordPressUpdate`
+
+Fires immediately after Panopticon has successfully applied a WordPress core update to a site. If any handler returns a non-OK status value the post-update event is considered to have failed, but Panopticon continues regardless (the failure is logged).
+
+```php
+function onAfterWordPressUpdate(
+    object $task,
+    \Awf\Registry\Registry $storage
+): int
+```
+
+Integer return values are the values of the `\Akeeba\Panopticon\Library\Task\Status` enumeration. Return `Status::OK->value` (0) to signal success.
 
 # Uptime Monitoring
 

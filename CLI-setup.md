@@ -67,17 +67,35 @@ the number (180 in the example) being the maximum number of seconds reported by 
 Finally, set up a CRON job which runs every minute. For example, add the following to your crontab file:
 
 ```crontab
-* * * * * /path/to/php /path/to/panopticon/cli/panopticon.php task:run
+* * * * * /path/to/php /path/to/panopticon/cli/panopticon.php task:run --loop
 ```
 
-where `/path/to/php` is the absolute path to the PHP-CLI executable and `/path/to/panopticon` is the absolute path to where Panopticon has been installed.
+where `/path/to/php` is the absolute path to the PHP-CLI executable and `/path/to/panopticon` is the absolute path to where Panopticon has been installed. The `--loop` option keeps the process alive between CRON invocations, greatly reducing the latency between a task being scheduled and it actually running. See [[CRON Jobs]] for a full explanation.
 
 Tip: You can automate the creation of the CRON job using the following shell code:
 ```bash
 crontab -u myuser -l > mycron
-echo "* * * * * /path/to/php /path/to/panopticon/cli/panopticon.php task:run" >> mycron
+echo "* * * * * /path/to/php /path/to/panopticon/cli/panopticon.php task:run --loop" >> mycron
 crontab -u myuser mycron
 rm mycron
 ```
 
 where `myuser` is the username under which you want the CRON job to run, `/path/to/php` is the absolute path to the PHP-CLI executable, and `/path/to/panopticon` is the absolute path to where Panopticon has been installed.
+
+## Further CLI commands
+
+The commands above are the minimum required for installation. Panopticon's CLI also provides commands for managing sites, users, groups, tasks, backup schedules, scanner schedules, mail templates, and more — useful for scripting or automated deployments.
+
+To see all available commands and their options, run:
+
+```bash
+php cli/panopticon.php list
+```
+
+To see help for a specific command, run:
+
+```bash
+php cli/panopticon.php help <command>
+```
+
+For example: `php cli/panopticon.php help site:add`

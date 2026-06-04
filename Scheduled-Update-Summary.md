@@ -33,7 +33,7 @@ The third party CRON expression engine in Akeeba Panopticon supports the special
 
 You can test your CRON expressions using [this third party page](https://www.atatus.com/tools/cron).
 
-⚠️ **Do NOT use an LLM (such as ChatGPT, Copilot, Gemini, …) to generate CRON expressions**. According to our testing, their results are laughably inaccurate, and very often _outright invalid_. Kindly note that complaining an LLM's hallucinations is causing problems to you is the fastest way to get your issue / discussion / email closed or deleted.
+ℹ️ If you use an LLM (such as ChatGPT, Copilot, Gemini, …) to generate a CRON expression, be aware that the results can be fairly inaccurate. Always validate any AI-generated expression with a third party CRON expression tester before relying on it.
 
 The **Repetition** field determines what happens when the task is executed:
 * **Repeat according to schedule** will periodically execute the task according to the schedule. This is what most people expect from a scheduling feature.
