@@ -3,7 +3,7 @@ The Core File Integrity Check feature verifies that the core files of your Jooml
 This feature is available for Joomla! and WordPress sites.
 
 - **Joomla!**: requires Panopticon Connector version 1.1.0 or later on Joomla 4/5/6 sites, or Panopticon Connector for Joomla 3 version 1.1.0 or later on Joomla 3 sites.
-- **WordPress**: requires Panopticon Connector for WordPress version 1.1.0 or later.
+- **WordPress**: requires Panopticon 2.1.2 or later and Panopticon Connector for WordPress version 1.2.1 or later.
 
 ## How it works
 
