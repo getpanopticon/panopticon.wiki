@@ -336,6 +336,14 @@ Controls the default behaviour for installing Joomla!® and WordPress core updat
 
 ℹ️ This preference can be changed per site.
 
+### Core File Integrity
+
+Controls the [[Core File Integrity Check]], which verifies that your site's core CMS files have not been tampered with.
+
+**Checksums source base URL**. The base URL the connector uses to download the reference checksums. Leave it empty to use the default `https://getpanopticon.com/checksums`. To use your own mirror, enter its base URL — without a trailing slash and without the CMS name. The connector appends `/joomla/<version>/sha256_squash.json.gz` or `/wordpress/<version>/sha256_squash.json.gz` to it, so your mirror must serve the same file layout.
+
+ℹ️ Using a custom checksums source requires newer connector versions: Joomla! 4/5/6 connector 1.1.1+, Joomla! 3 connector 1.1.3+, or WordPress connector 1.2.1+. Older connectors ignore the setting and use the default source.
+
 ### Extension Updates
 
 Controls the default behaviour for installing updates to Joomla!® extensions and WordPress plugins and themes.

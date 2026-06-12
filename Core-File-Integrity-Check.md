@@ -7,11 +7,29 @@ This feature is available for Joomla! and WordPress sites.
 
 ## How it works
 
-Panopticon downloads a list of known-good SHA-256 checksums for your site's exact CMS version from `https://getpanopticon.com/checksums/`. The connector extension on your site then compares each core file's checksum against the expected value. Files that have been modified, added, or deleted are flagged as potentially tampered.
+The connector extension on your site downloads a list of known-good SHA-256 checksums for your site's exact CMS version from `https://getpanopticon.com/checksums/`. It then compares each core file's checksum against the expected value. Files that have been modified, added, or deleted are flagged as potentially tampered.
 
 The check runs in multiple steps to avoid timeouts on servers with limited execution time. Each step processes a batch of files for up to 2 seconds before yielding control back to Panopticon's task scheduler.
 
 To normalise whitespace differences that may arise from different line endings or whitespace formatting on different operating systems, all whitespace in files is normalised before computing the checksum. This means that a file which only differs in line endings (e.g. CRLF vs LF) will not be flagged as modified.
+
+## Using a custom checksums source
+
+By default, the connector downloads its reference checksums from `https://getpanopticon.com/checksums/`. In keeping with Panopticon's decentralisation philosophy, you can point it at your own mirror instead.
+
+In **System Configuration**, on the **Automation** tab, the **Core File Integrity** section has a **Checksums source base URL** option. Leave it empty to use the default `https://getpanopticon.com/checksums`. To use your own mirror, enter its base URL. Panopticon passes this URL to the connector with each check; the connector appends `/joomla/<version>/sha256_squash.json.gz` or `/wordpress/<version>/sha256_squash.json.gz` to it, so your mirror must serve the same file layout. Do not include a trailing slash or the CMS name in the base URL.
+
+This setting applies to all sites.
+
+ℹ️ This feature requires newer connector versions than the basic check:
+
+- **Joomla! 4/5/6**: Panopticon Connector version 1.1.1 or later.
+- **Joomla! 3**: Panopticon Connector for Joomla 3 version 1.1.3 or later.
+- **WordPress**: Panopticon Connector for WordPress version 1.2.1 or later.
+
+Older connectors simply ignore the custom URL and continue to use `https://getpanopticon.com/checksums`.
+
+🔒 Although a malicious mirror could in theory serve falsified checksums, this is outside Panopticon's threat model: the request that triggers a check is already authenticated with a key granting full control of the monitored site. If that key is compromised, lying checksums are the least of your concerns.
 
 ## Running a check from the Site Overview
 
