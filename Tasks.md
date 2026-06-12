@@ -38,7 +38,7 @@ Common task types you will see in the list include:
 |---|---|
 | `akeebabackup` | Takes a backup of a site using Akeeba Backup Professional |
 | `filescanner` | Runs the PHP File Change Scanner on a site using Admin Tools Professional |
-| `corechecksums` | Checks core file integrity on a Joomla! site |
+| `corechecksums` | Checks core file integrity on a Joomla! or WordPress site |
 | `joomlaupdate` | Installs a pending Joomla! core update |
 | `wordpressupdate` | Installs a pending WordPress core update |
 | `extensionsupdate` | Installs pending extension/plugin/theme updates on a site |

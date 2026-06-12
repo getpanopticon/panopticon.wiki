@@ -7,7 +7,7 @@ The Automations dropdown button in the toolbar lets you access features which co
 * [[Scheduled Action Summary]]. You can create and manage scheduled tasks which generate a summary of detected updates, and actions take automatically and manually on the site to be delivered to you by email.
 * [Backup](Backup-Tasks.md). You can create and manage scheduled tasks which take a backup of your site. Only available when you have Akeeba Backup Professional installed on your site.
 * [PHP File Change Scanner](Scanner-Tasks.md). You can create and manage scheduled tasks which perform a scan of your site using Admin Tools' PHP File Change Scanner feature. Only available when you have Admin Tools Professional installed on your site.
-* [[Core File Integrity Check]]. You can schedule automatic checks of your Joomla! site's core files against known-good checksums. Only available for Joomla! sites.
+* [[Core File Integrity Check]]. You can schedule automatic checks of your Joomla! or WordPress site's core files against known-good checksums.
 
 The Troubleshooting dropdown button lets you access features which help you identify issues and fix them:
 * [[Connection Doctor]] shows you a page which checks if there are connectivity issues to the Panopticon API on your site, and tells you how to address them.
@@ -89,7 +89,7 @@ The last column shows you the installed version. If there is an update available
 
 ## Backup, Security, and File Integrity
 
-The final panels you see are integrations with [Akeeba Backup Professional](https://extensions.joomla.org/extension/access-a-security/site-security/akeeba-backup/) and [Admin Tools Professional](https://extensions.joomla.org/extension/admin-tools-professional/), as well as the built-in Core File Integrity Check for Joomla! sites.
+The final panels you see are integrations with [Akeeba Backup Professional](https://extensions.joomla.org/extension/access-a-security/site-security/akeeba-backup/) and [Admin Tools Professional](https://extensions.joomla.org/extension/admin-tools-professional/), as well as the built-in Core File Integrity Check for Joomla! and WordPress sites.
 
 They are documented separately under [Backup Management](Backup-Management.md), [Security Management](Security-Management.md), and [[Core File Integrity Check]].
 

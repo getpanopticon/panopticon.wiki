@@ -1,10 +1,13 @@
-The Core File Integrity Check feature verifies that the core files of your Joomla! site have not been tampered with or accidentally modified. It compares SHA-256 checksums of your site's core files against known-good values for the exact Joomla! version you have installed.
+The Core File Integrity Check feature verifies that the core files of your Joomla! or WordPress site have not been tampered with or accidentally modified. It compares SHA-256 checksums of your site's core files against known-good values for the exact CMS version you have installed.
 
-This feature is only available for Joomla! sites. It requires Panopticon Connector version 1.1.0 or later on Joomla 4/5/6 sites, or Panopticon Connector for Joomla 3 version 1.1.0 or later on Joomla 3 sites.
+This feature is available for Joomla! and WordPress sites.
+
+- **Joomla!**: requires Panopticon Connector version 1.1.0 or later on Joomla 4/5/6 sites, or Panopticon Connector for Joomla 3 version 1.1.0 or later on Joomla 3 sites.
+- **WordPress**: requires Panopticon Connector for WordPress version 1.1.0 or later.
 
 ## How it works
 
-Panopticon downloads a list of known-good SHA-256 checksums for your site's exact Joomla! version from `https://getpanopticon.com/checksums/`. The connector extension on your site then compares each core file's checksum against the expected value. Files that have been modified, added, or deleted are flagged as potentially tampered.
+Panopticon downloads a list of known-good SHA-256 checksums for your site's exact CMS version from `https://getpanopticon.com/checksums/`. The connector extension on your site then compares each core file's checksum against the expected value. Files that have been modified, added, or deleted are flagged as potentially tampered.
 
 The check runs in multiple steps to avoid timeouts on servers with limited execution time. Each step processes a batch of files for up to 2 seconds before yielding control back to Panopticon's task scheduler.
 
@@ -12,7 +15,7 @@ To normalise whitespace differences that may arise from different line endings o
 
 ## Running a check from the Site Overview
 
-On the Site Overview page for a Joomla! site you will see a **Core File Integrity** panel. This panel shows you:
+On the Site Overview page for a Joomla! or WordPress site you will see a **Core File Integrity** panel. This panel shows you:
 
 - Whether a check has ever been run
 - The result of the last check (clean or modified files found)
@@ -46,7 +49,7 @@ Common reasons for modified core files include:
 - **Malware**: An attacker may have modified core files to inject malicious code.
 - **Server issues**: File corruption due to disk problems or incorrect file transfers.
 
-If modified files are found, you should investigate the changes. You can use the "Reinstall Joomla" feature (available in the Site Overview's Joomla! version panel) to restore the core files to their original state.
+If modified files are found, you should investigate the changes. For Joomla! sites, you can use the "Reinstall Joomla" feature (available in the Site Overview's Joomla! version panel) to restore the core files to their original state. For WordPress sites, use the "Re-install now" option in WordPress Dashboard → Updates.
 
 ## Notifications
 
