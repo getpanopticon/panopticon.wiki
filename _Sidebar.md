@@ -93,6 +93,10 @@
 * [Tasks endpoints](API-Tasks)
 * [Self-update endpoints](API-Selfupdate)
 
+#### AI integration
+
+* [MCP Server](MCP-Server)
+
 ### Translation
 
 * [[Translator Resources]]
