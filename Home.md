@@ -35,9 +35,23 @@ The sites being monitored must have the appropriate Panopticon Connector extensi
 * **Joomla 4.x / 5.x / 6.x**: [Panopticon Connector for Joomla](https://github.com/akeeba/panopticon-connector) — PHP 7.2 or later; the Joomla! API application must not be disabled
 * **WordPress 5.x / 6.x**: [Panopticon Connector for WordPress](https://github.com/akeeba/panopticon-connector-wordpress)
 
+## Panopticon ❤️ automation
+
+We are big proponents of sensible automation. As a result, Panopticon is designed with end-to-end automation in mind.
+
+We provide a CLI application for use in scripts and CRON jobs, a JSON API which can be consumed by a plethora of diverse clients, and an MCP server to connect it to AI assistants and LLM chatbots. No matter your use case, Panopticon can help you get things done faster, smarter, and with the minimum amount of human intervention possible.
+
+### Command Line Interface (CLI)
+
+Panopticon comes with a built-in Command Line Interface (CLI) application. You can use this, for example, to automate site management using shell scripts and configuration tools like Ansible.
+
+You can read more about it in the [[CLI Reference]].
+
 ### JSON API
 
-Panopticon ships a self-served read+write JSON API at `/api/v1/*`, authenticated with API tokens you mint from **System ▸ API tokens**. Endpoint groups:
+Panopticon ships a self-served read+write JSON API at `/api/v1/*`, authenticated with API tokens you mint from **System ▸ API tokens**. You can use the JSON API to pull information into rich dashboards, or take automated and semi-automated actions remotely. For example, you could create a Home Assistant dashboard with the status of your sites, or have a button on your Stream Deck to update all of your sites. The possibilities are endless.
+
+Endpoint groups:
 
 * [[API Overview|API-Overview]] — authentication, response envelope, error codes
 * [[Sites|API-Sites]] — list/create/read/modify, refresh, CMS updates, extensions
