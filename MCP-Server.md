@@ -5,6 +5,7 @@ lets AI agents and chatbots — such as Claude Code, Claude Desktop, Codex, Curs
 Panopticon using the same operations as the [JSON API](API-Overview), so you can ask an assistant things like “which of
 my sites have pending updates?” or “refresh site 12 and tell me if its backup is healthy”.
 
+> [!IMPORTANT]  
 > **Minimum version:** the MCP server is available in **Akeeba Panopticon 2.2.0 and later**.
 
 The MCP server is **disabled by default**. You must enable it, and every request must authenticate with a Panopticon
@@ -50,7 +51,8 @@ To mint a token, log into Panopticon, click your name (top-right) → **API Toke
 your account's permissions. You can also restrict a token to specific **scopes** (e.g. read-only) — the MCP server
 honours those scopes exactly like the JSON API does. See [API Overview](API-Overview) for details on tokens and scopes.
 
-> **Security tip:** treat an API token like a password. Anyone holding it can use the MCP server with your account's
+> [!TIP]
+> Treat an API token like a password. Anyone holding it can use the MCP server with your account's
 > permissions. Prefer a dedicated, least-privilege token (restricted scopes, and an account that only has access to the
 > sites you want the assistant to manage).
 
@@ -78,7 +80,8 @@ always wins.
 **2. Per-user-group disabled tools.** When editing a [user group](Users-and-Groups), the *Disabled MCP tools* field
 lets a Super User deny specific tools to members of that group.
 
-> ### Important: ALLOW wins for per-group restrictions
+> [!IMPORTANT]
+> ### ALLOW wins for per-group restrictions
 >
 > When a user belongs to **several** groups, a tool is denied **only if every one of their groups disables it**. Being
 > granted a tool by *any* group overrides being denied it by another group.
