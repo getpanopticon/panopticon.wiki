@@ -44,3 +44,10 @@ Panopticon ships a self-served read+write JSON API at `/api/v1/*`, authenticated
 * [[Sysconfig|API-Sysconfig]] — application configuration parameters
 * [[Tasks|API-Tasks]] — background task CRUD
 * [[Self-update|API-Selfupdate]] — integrated self-update lifecycle
+
+### MCP Server
+
+Panopticon 2.2.0 and later ship with an [[MCP Server]] which allows you to manage your site using a Large Language Model (AI) assistant. This works with AI code assistants such as Claude Code, Codex CLI, Gemini CLI, Qwen Code, Mistral Vibe, Antigravity, PhpStorm (and other JetBrains IDEs), and OpenHands, as well as desktop AI assistants such as Claude Desktop, Codex Desktop, and Mistral Vibe desktop.
+
+> [!NOTE]
+> ChatGPT does not allow the use of authenticated MCP servers. You have to use the Codex Desktop application for chatting with ChatGPT. No coding experience required.
