@@ -24,17 +24,27 @@ While the server is disabled the endpoint responds as if it does not exist (HTTP
 
 ## Endpoint URL
 
-With `mod_rewrite` (recommended) or an nginx equivalent:
-
-```
-https://panopticon.example.com/mcp
-```
-
-Without URL rewriting (e.g. a barebones Apache without `mod_rewrite`):
+The endpoint is:
 
 ```
 https://panopticon.example.com/index.php/mcp
 ```
+
+This form works on **every** server, with or without URL rewriting, so it is the one to use in the AI-tool
+configuration examples below.
+
+If your server rewrites URLs — Apache with the shipped `.htaccess` (which includes the required rewrite rule), or an
+equivalent rule on Nginx/IIS — you can use the shorter form instead:
+
+```
+https://panopticon.example.com/index.php/mcp
+```
+
+> [!IMPORTANT]  
+> The short `/mcp` form needs a rewrite rule. The shipped `htaccess.txt` provides it, but you must rename that file to
+> `.htaccess` (see [The .htaccess file](The-.htaccess-file)). Without it, `/mcp` returns a plain **404** and you must
+> use the `/index.php/mcp` form. This rewrite rule was added in Panopticon 2.2.1; on 2.2.0 the `/mcp` form does not
+> work even with the `.htaccess` — use `/index.php/mcp`.
 
 Both forms route to the same server. The MCP server implements the **Streamable HTTP** transport in **stateless** mode:
 each request is self-contained and authenticated by a static HTTP header, so there is no session handshake to manage.
@@ -55,6 +65,13 @@ honours those scopes exactly like the JSON API does. See [API Overview](API-Over
 > Treat an API token like a password. Anyone holding it can use the MCP server with your account's
 > permissions. Prefer a dedicated, least-privilege token (restricted scopes, and an account that only has access to the
 > sites you want the assistant to manage).
+
+> [!IMPORTANT]  
+> Many web server / PHP combinations **strip the `Authorization` header** before it reaches PHP, which makes every
+> request fail with a 401 even when the token is correct. The shipped `.htaccess` handles this for Apache; Nginx and
+> IIS need a small amount of configuration. See [The .htaccess file](The-.htaccess-file) for the exact directives. If
+> you cannot forward the header at all, use the `_panopticon_token` query-parameter fallback described in the AI-tool
+> setup notes below.
 
 ## Security model
 
@@ -114,14 +131,16 @@ lets a Super User deny specific tools to members of that group.
 All of the coding tools below support Streamable HTTP MCP servers with a static HTTP header. **The configuration key for
 the server URL is `url` for every tool except Antigravity (which uses `serverUrl`) and Qwen Code (which uses `httpUrl`).**
 
-In every example, replace `https://panopticon.example.com/mcp` with your endpoint and `YOUR_API_TOKEN` with your token.
+In every example, replace `https://panopticon.example.com/index.php/mcp` with your endpoint and `YOUR_API_TOKEN` with
+your token. The examples use the universal `/index.php/mcp` form; if your server has the rewrite rule (Apache with the
+shipped `.htaccess`), you can shorten it to `/mcp`.
 
 ### Claude Code
 
 Use the CLI to add the server:
 
 ```bash
-claude mcp add --transport http panopticon https://panopticon.example.com/mcp \
+claude mcp add --transport http panopticon https://panopticon.example.com/index.php/mcp \
   --header "Authorization: Bearer YOUR_API_TOKEN"
 ```
 
@@ -129,8 +148,15 @@ claude mcp add --transport http panopticon https://panopticon.example.com/mcp \
 
 Open **Settings → Connectors → Add custom connector**, give it a name (e.g. *Panopticon*), and set the URL to your
 endpoint. If your build of Claude Desktop lets you add request headers, add `Authorization: Bearer YOUR_API_TOKEN`.
-Otherwise, append the token as a query parameter instead (`…/mcp?_panopticon_token=YOUR_API_TOKEN`), which Panopticon
-also accepts.
+Otherwise, append the token as a query parameter instead (`…/index.php/mcp?_panopticon_token=YOUR_API_TOKEN`), which
+Panopticon also accepts.
+
+> [!IMPORTANT]  
+> When you pass the token in the `_panopticon_token` query parameter you **must URL-encode it**. API tokens are Base64
+> and routinely contain `+`, `/` and `=`, which have special meaning in a URL — an unencoded `+` in particular is
+> decoded to a space and corrupts the token. Most clients URL-encode query parameters for you; if you are building the
+> URL by hand, encode the token first. Prefer the `Authorization` header in production: the query parameter also leaks
+> the token into server access logs and `Referer` headers.
 
 ### Codex CLI
 
@@ -138,7 +164,7 @@ Edit `~/.codex/config.toml`:
 
 ```toml
 [mcp_servers.panopticon]
-url = "https://panopticon.example.com/mcp"
+url = "https://panopticon.example.com/index.php/mcp"
 
 [mcp_servers.panopticon.http_headers]
 Authorization = "Bearer YOUR_API_TOKEN"
@@ -157,7 +183,7 @@ Qwen Code uses the key **`httpUrl`** (not `url`). Edit `~/.qwen/settings.json`:
 {
   "mcpServers": {
     "panopticon": {
-      "httpUrl": "https://panopticon.example.com/mcp",
+      "httpUrl": "https://panopticon.example.com/index.php/mcp",
       "headers": {
         "Authorization": "Bearer YOUR_API_TOKEN"
       }
@@ -179,7 +205,7 @@ Add the server to your OpenHands MCP configuration:
 {
   "mcpServers": {
     "panopticon": {
-      "url": "https://panopticon.example.com/mcp",
+      "url": "https://panopticon.example.com/index.php/mcp",
       "headers": {
         "Authorization": "Bearer YOUR_API_TOKEN"
       }
@@ -196,7 +222,7 @@ Antigravity uses the key **`serverUrl`** (not `url`):
 {
   "mcpServers": {
     "panopticon": {
-      "serverUrl": "https://panopticon.example.com/mcp",
+      "serverUrl": "https://panopticon.example.com/index.php/mcp",
       "headers": {
         "Authorization": "Bearer YOUR_API_TOKEN"
       }
@@ -214,7 +240,7 @@ Create `.mcp.json` in your workspace (or use **MCP: Add Server** from the Comman
   "servers": {
     "panopticon": {
       "type": "http",
-      "url": "https://panopticon.example.com/mcp",
+      "url": "https://panopticon.example.com/index.php/mcp",
       "headers": {
         "Authorization": "Bearer YOUR_API_TOKEN"
       }
@@ -231,7 +257,7 @@ Edit `~/.cursor/mcp.json` (global) or `.cursor/mcp.json` (per-project):
 {
   "mcpServers": {
     "panopticon": {
-      "url": "https://panopticon.example.com/mcp",
+      "url": "https://panopticon.example.com/index.php/mcp",
       "headers": {
         "Authorization": "Bearer YOUR_API_TOKEN"
       }
@@ -254,8 +280,15 @@ as shown above.
 
 ## Troubleshooting
 
-- **404 responses:** the MCP server is disabled. Enable it in System Configuration.
-- **401 responses:** the `Authorization: Bearer …` header is missing or the token is invalid, disabled, or expired.
+- **404 with a JSON body** (`{"error":{"code":-32601,"message":"The MCP server is not enabled."}}`)**:** the MCP server
+  is disabled. Enable it in System Configuration.
+- **404 with a plain HTML page** (your web server's own 404, no JSON)**:** the request never reached Panopticon. You are
+  almost certainly using the short `/mcp` form on a server without the rewrite rule. Switch to `/index.php/mcp`, or
+  install the shipped `.htaccess` (Panopticon 2.2.1 or later — see [The .htaccess file](The-.htaccess-file)).
+- **401 responses:** the token is invalid, disabled, or expired — **or** the `Authorization` header is being stripped
+  before it reaches PHP. Header stripping is the most common cause on shared hosting: verify your web server forwards
+  the `Authorization` header ([The .htaccess file](The-.htaccess-file)). If you are using the `_panopticon_token` query
+  parameter instead, make sure the token is URL-encoded.
 - **A tool you expected is missing from the list:** check (1) the token's scopes, (2) whether the tool is in the
   *Globally disabled tools* list, (3) whether every one of your groups disables it, and (4) for Super-User-only tools,
   whether your account is a Super User.

@@ -21,18 +21,42 @@ The included `.htaccess` content is written with the assumption that your Panopt
 
 The `.htaccess` files are **NOT** supported by NginX and Microsoft Internet Information Services (ISS) web servers. We do not have plans on porting our `.htaccess` content to NginX and/or IIS. Users of these servers need to be technically adept, or work with such a person, therefore they can configure their server themselves.
 
-## JSON API: Authorization header forwarding
+## JSON API and MCP Server: Authorization header forwarding
 
-If you intend to use Panopticon's JSON API with Bearer token authentication (`Authorization: Bearer …`), you must ensure that the `Authorization` HTTP header is forwarded to PHP. Many web server / PHP SAPI combinations strip this header by default.
+The [JSON API](API-Overview) and the [MCP Server](MCP-Server) both authenticate with Bearer tokens (`Authorization: Bearer …`) and share the same token-authentication code. For either to work you must ensure the `Authorization` HTTP header is forwarded to PHP. **Many web server / PHP SAPI combinations strip this header by default**, which makes every request fail with an HTTP 401 even when the token is correct. This is the single most common cause of "the token is right but I keep getting 401" reports.
 
 * **Apache + PHP-FPM (or CGI/FastCGI).** The shipped `.htaccess` already takes care of this through the `SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1` directive inside the `mod_rewrite` block. The alternative is `CGIPassAuth On`, available in Apache 2.4.13 and later.
 * **Apache + mod_php.** No action needed; the header is passed through automatically.
-* **NginX + PHP-FPM.** Add `fastcgi_pass_header Authorization;` to your `location` block that handles PHP. Alternatively, explicitly set the FastCGI parameter: `fastcgi_param HTTP_AUTHORIZATION $http_authorization;`. You will also want clean URL rewriting for the API, e.g.:
-  ```nginx
-  location /api/ {
-      try_files $uri $uri/ /index.php?$query_string;
-  }
+* **NginX + PHP-FPM.** Add `fastcgi_pass_header Authorization;` to your `location` block that handles PHP. Alternatively, explicitly set the FastCGI parameter: `fastcgi_param HTTP_AUTHORIZATION $http_authorization;`.
+* **IIS + PHP (FastCGI).** Behaviour varies by version and configuration; some setups forward `Authorization` and some strip it. If Bearer tokens fail, add a URL Rewrite rule to `web.config` that copies the header into a server variable PHP can see (you must first list `HTTP_AUTHORIZATION` under **URL Rewrite → View Server Variables** to allow setting it):
+  ```xml
+  <rule name="Forward Authorization header" stopProcessing="false">
+      <match url=".*" />
+      <serverVariables>
+          <set name="HTTP_AUTHORIZATION" value="{HTTP_AUTHORIZATION}" />
+      </serverVariables>
+      <action type="None" />
+  </rule>
   ```
-* **IIS.** IIS forwards the `Authorization` header to PHP by default; no configuration is required.
 
-If Bearer tokens unexpectedly return HTTP 401 responses, this header-stripping behaviour is the first thing to check. As a fallback, you can pass the token through the `X-Panopticon-Token` header or the `_panopticon_token` query parameter (note: the query parameter form leaks the token into access logs and `Referer` headers — use Bearer in production).
+### Minimal Apache configuration if you manage your own `.htaccess`
+
+If you do not use the full shipped `.htaccess` (for example, you maintain your own), the two things Panopticon's API and MCP server need are the `Authorization` header forwarding and — only if you want the short `/api/…` and `/mcp` URLs — the clean-URL rewrites:
+
+```apache
+<IfModule mod_setenvif.c>
+    SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1
+</IfModule>
+## …or, on Apache 2.4.13 and later, use "CGIPassAuth On" instead of the SetEnvIf block above.
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^api(/.*)?$ index.php/api$1 [L,QSA]
+    RewriteRule ^mcp(/.*)?$ index.php/mcp$1 [L,QSA]
+</IfModule>
+```
+
+> [!NOTE]  
+> The clean-URL rewrites (and their Nginx/IIS equivalents) are **optional**. The `https://…/index.php/api/v1/…` and `https://…/index.php/mcp` forms always work, on any server, without any rewrite rule. On Nginx and IIS, using the `index.php` form is the simplest option — you then only need to sort out `Authorization` header forwarding, not URL rewriting.
+
+If Bearer tokens unexpectedly return HTTP 401 responses, this header-stripping behaviour is the first thing to check. As a fallback, you can pass the token through the `X-Panopticon-Token` header or the `_panopticon_token` query parameter (URL-encode the token in that case — API tokens are Base64 and contain characters such as `+` that a URL otherwise mangles; note also that the query-parameter form leaks the token into access logs and `Referer` headers, so prefer Bearer in production).

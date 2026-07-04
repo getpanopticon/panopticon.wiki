@@ -51,10 +51,11 @@ Authorization: Bearer eW91ci10b2tlbi1oZXJl
 This is the recommended form for production automations: it is not logged by default, it is not
 echoed in browser `Referer` headers, and it works with every HTTP client.
 
-> **Apache + PHP-FPM gotcha.** Apache strips the `Authorization` header before it reaches PHP-FPM
-> unless `CGIPassAuth On` is enabled or the supplied `SetEnvIf Authorization "(.*)"
-> HTTP_AUTHORIZATION=$1` rule (present in the shipped `htaccess.txt`) is active. If Bearer auth
-> consistently returns 401 from a working token, check this first.
+> **Header-stripping gotcha.** Many web servers strip the `Authorization` header before it reaches
+> PHP. On Apache the shipped `htaccess.txt` handles it (`SetEnvIf Authorization "(.*)"
+> HTTP_AUTHORIZATION=$1`, or `CGIPassAuth On` on Apache 2.4.13+); Nginx and IIS need a little
+> configuration. If Bearer auth consistently returns 401 from a working token, check this first —
+> see [The .htaccess file](The-.htaccess-file) for the exact directives for each server.
 
 ### 2. `X-Panopticon-Token: …` header
 
@@ -71,6 +72,11 @@ proxies, some logging-pipeline constraints).
 ```
 GET /api/v1/sites?_panopticon_token=eW91ci10b2tlbi1oZXJl
 ```
+
+**URL-encode the token** when using this transport: API tokens are Base64 and contain characters
+such as `+`, `/` and `=` that have special meaning in a URL (an unencoded `+` decodes to a space and
+corrupts the token). Most HTTP clients encode query parameters for you; encode it yourself if you
+build the URL by hand.
 
 > **Security warning.** Query-string tokens are written to web-server access logs in plain text,
 > copied into the browser `Referer` header on cross-origin navigation, and frequently end up in
