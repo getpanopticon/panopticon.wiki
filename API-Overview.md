@@ -65,7 +65,11 @@ X-Panopticon-Token: eW91ci10b2tlbi1oZXJl
 ```
 
 Useful in environments where you cannot set an `Authorization` header (some legacy reverse
-proxies, some logging-pipeline constraints).
+proxies, some logging-pipeline constraints). It is also the reliable fallback when the
+`Authorization` header is stripped at the SAPI boundary *before PHP starts* — common on shared
+hosting running `cgi-fcgi`/LSPHP with a restricted `AllowOverride`, where no server-side workaround
+can recover it. Being a custom header, `X-Panopticon-Token` is forwarded untouched by most such
+setups. See [The .htaccess file](The-.htaccess-file) for header-forwarding details.
 
 ### 3. `_panopticon_token` query parameter
 

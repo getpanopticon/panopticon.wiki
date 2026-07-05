@@ -70,8 +70,42 @@ honours those scopes exactly like the JSON API does. See [API Overview](API-Over
 > Many web server / PHP combinations **strip the `Authorization` header** before it reaches PHP, which makes every
 > request fail with a 401 even when the token is correct. The shipped `.htaccess` handles this for Apache; Nginx and
 > IIS need a small amount of configuration. See [The .htaccess file](The-.htaccess-file) for the exact directives. If
-> you cannot forward the header at all, use the `_panopticon_token` query-parameter fallback described in the AI-tool
-> setup notes below.
+> you cannot forward the header at all — for example on shared hosting running `cgi-fcgi`/LSPHP with a restricted
+> `AllowOverride`, where the header is dropped *before PHP even starts* and no server-side workaround can recover it —
+> use the **`X-Panopticon-Token`** header described next.
+
+### Alternative: the `X-Panopticon-Token` header
+
+If the `Authorization` header does not reach PHP on your host, send the token in the `X-Panopticon-Token` header
+instead. Panopticon accepts it identically to a Bearer token, and — because it is a custom header rather than
+`Authorization` — most `cgi-fcgi`/LSPHP setups forward it untouched:
+
+```
+X-Panopticon-Token: YOUR_API_TOKEN
+```
+
+Some MCP clients only speak stdio, or do not let you set a raw request header. A convenient bridge is
+[supergateway](https://github.com/supercorp-ai/supergateway), which turns any Streamable HTTP MCP server into a stdio
+server and lets you attach arbitrary headers. This configuration works even on hosts that strip `Authorization`:
+
+```json
+{
+  "mcpServers": {
+    "panopticon-yoursite": {
+      "command": "npx",
+      "args": [
+        "-y", "supergateway",
+        "--streamableHttp", "https://panopticon.example.com/index.php/mcp",
+        "--header", "X-Panopticon-Token: YOUR_API_TOKEN"
+      ]
+    }
+  }
+}
+```
+
+Replace `https://panopticon.example.com/index.php/mcp` with your endpoint and `YOUR_API_TOKEN` with your token. The
+`X-Panopticon-Token` header can be substituted for `Authorization: Bearer …` in any of the AI-tool examples below whose
+client lets you name the header.
 
 ## Security model
 
@@ -287,8 +321,13 @@ as shown above.
   install the shipped `.htaccess` (Panopticon 2.2.1 or later — see [The .htaccess file](The-.htaccess-file)).
 - **401 responses:** the token is invalid, disabled, or expired — **or** the `Authorization` header is being stripped
   before it reaches PHP. Header stripping is the most common cause on shared hosting: verify your web server forwards
-  the `Authorization` header ([The .htaccess file](The-.htaccess-file)). If you are using the `_panopticon_token` query
-  parameter instead, make sure the token is URL-encoded.
+  the `Authorization` header ([The .htaccess file](The-.htaccess-file)). If the header is dropped *before PHP starts*
+  (common on `cgi-fcgi`/LSPHP) and no configuration recovers it, send the token in the
+  [`X-Panopticon-Token`](#alternative-the-x-panopticon-token-header) header instead. If you are using the
+  `_panopticon_token` query parameter, make sure the token is URL-encoded. You can confirm which is happening: each
+  failed attempt is written to the audit log with a *reason* — `missing_token` means no token reached PHP (header
+  stripping), `no_secret` means your `config.php` has no persisted `secret` (fixed in Panopticon 2.2.1; upgrade and
+  **re-mint your tokens**, as tokens created while the secret was missing can never validate).
 - **A tool you expected is missing from the list:** check (1) the token's scopes, (2) whether the tool is in the
   *Globally disabled tools* list, (3) whether every one of your groups disables it, and (4) for Super-User-only tools,
   whether your account is a Super User.
