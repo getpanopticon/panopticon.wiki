@@ -19,6 +19,8 @@ Every user can be given zero or more of the following Permissions which apply sy
 
 To create self-service users, grant them the **Add Own** and **Edit Own** privileges.
 
+ℹ️ Bear in mind that adding a site means telling Akeeba Panopticon to make a request to a URL of the user's choosing, from your server, and show them the result. If the users you grant **Add Own** to are not people you trust — for example, if they are clients who pay you for monitoring — you should also set up the **Forbidden IP Ranges** option described in [[System Configuration]], so that they cannot point your server at your own internal network.
+
 Remember that privileges granted to a user account (“global privileges”) override the privileges granted to a user by their Groups membership (“group privileges”).
 
 Think of permissions as _keys_. If you have the key, you get access. It doesn't matter if you have a regular key (group privilege) or a skeleton key (global privilege); you can unlock that lock.

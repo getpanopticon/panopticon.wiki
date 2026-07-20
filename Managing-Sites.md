@@ -43,6 +43,8 @@ It should be pretty obvious that Panopticon and its connectors are tested agains
 
 Please consult the [[Connection Troubleshooting]] for more information.
 
+ℹ️ If you are told that the site URL is not allowed on this installation, the URL has been refused before any connection was even attempted. This happens when the administrator of your Akeeba Panopticon installation has restricted where monitored sites may live, using the **Forbidden IP Ranges** option described in [[System Configuration]].
+
 #### Administrator Directory Password Protection
 
 Joomla!™ update may fail if you have password-protected your site's `administrator` folder. This will have happened if you did any of the following:

@@ -219,6 +219,49 @@ Example: If you set the two options above to 5 failures in 60 seconds, an IP add
 
 ℹ️ When under heavy attack from a bot sending dozens or hundreds of concurrent requests you may find that it takes a bit more than the “Maximum login failures” to block the IP address it's coming from. This has to do with the way the database server itself works. Writing data to a MySQL-compatible server from one thread does NOT guarantee that all other threads connecting to the database server will see the just-written changes right away. We do implement all the guidelines explained in the MySQL manual to get as close to consistency as possible, but MySQL cannot guarantee it. If you have dozens or hundreds of threads processing requests it is possible that some of them get stale data from the database which is why the number of login failures it takes before an IP address is blocked may be higher than the configured value.
 
+### Site definition limits
+
+These options let you restrict where the sites added to your Akeeba Panopticon installation are allowed to live.
+
+They are meant for installations where people you do not fully trust can add their own sites — typically when you offer monitoring as a paid service, and your clients add and manage their own sites through the **Add Own** and **Edit Own** privileges described in [[Users and Groups]]. If you are the only person adding sites to your installation you do not need any of this, and the default of “no limits at all” is the right choice for you.
+
+The reason these options exist is that adding a site tells Akeeba Panopticon to make a request to a URL of the user's choosing, from the server Akeeba Panopticon runs on, and shows them the result. That is exactly what the application is for. However, if the person entering the URL is not you, it also means they get to point your server at anything your server can reach, including machines on your internal network which are not reachable from the public Internet, and read back what comes out. The [[Connection Doctor]] is designed to show you the raw response, which is what makes it useful for diagnosing broken sites — and which is why you may not want a stranger aiming it at your infrastructure.
+
+**Forbidden IP Ranges**. A list of IP address ranges which monitored sites are not allowed to live in. If a site definition URL's domain part is an IP address, or resolves to an IP address, in any of these ranges the site will not be accepted; the user gets a validation error instead. This should include the IP addresses of your internal network where monitored sites cannot possibly live.
+
+Use the **Add IP range** button to add as many rows as you need, and the dustbin button next to a row to remove it. Leave the list empty — the default — to allow sites at any address.
+
+Each row accepts one of the following:
+
+* A single IP address. Example: `192.168.1.1`
+* An inclusive range of IP addresses. Example: `192.168.1.1-192.168.1.255`
+* An IP address with a netmask. Example: `192.168.1.1/255.255.255.0`
+* A [CIDR block](https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing). Example: `192.168.1.1/24`
+
+Both IPv4 and IPv6 addresses are supported. An IPv6 range is written the same way, e.g. `fd00::/8`.
+
+If you are hosting on a cloud platform you will most likely want to include its instance metadata address. This is a special address which returns configuration information about the machine itself — often including access credentials — to anything which asks for it from that machine. Amazon Web Services, Google Cloud, Microsoft Azure, and DigitalOcean all use `169.254.169.254`. Amazon Web Services additionally exposes it over IPv6 as `fd00:ec2::254`.
+
+A reasonable starting point for a machine which has no legitimate internal sites to monitor is:
+
+```
+127.0.0.0/8
+10.0.0.0/8
+172.16.0.0/12
+192.168.0.0/16
+169.254.0.0/16
+::1
+fd00::/8
+```
+
+⚠️ Do not copy that list blindly. If the machines you monitor live on your local network — which is perfectly normal, and the usual case for a self-hosted installation — then adding `192.168.0.0/16` or `10.0.0.0/8` will stop you monitoring your own sites. Only list the ranges where a monitored site genuinely cannot exist. Only you know which those are; Akeeba Panopticon cannot work it out for you, which is precisely why this option is a list you fill in rather than something switched on by default.
+
+ℹ️ “Internal” and “private IP address” are not the same thing. If you host on a cloud platform your internal machines may well have perfectly ordinary, world-routable IP addresses which merely happen to be firewalled. Those addresses belong in this list too, even though they look public.
+
+The list is enforced in two places. It is checked when a site is added or edited, so the person entering the URL gets an immediate validation error. It is also checked every time Akeeba Panopticon actually makes a request to a site, including on every redirect it follows. The second check is the one which really matters: without it, someone could enter a URL which is allowed at the time they save it, and change where it points afterwards, or point it at a host which is allowed but which immediately redirects into your internal network.
+
+ℹ️ The validation error shown to the user is deliberately vague; it does not say which address was rejected or which of your ranges matched it. Otherwise a user could work out your entire internal network layout by adding sites one at a time and watching which ones are refused. If you need to know what was rejected, look in your [log files](Working-with-log-files).
+
 ## Email
 
 Akeeba Panopticon is a site monitoring solution. Its main way to communicate with its users about its actions, and what is going on with monitored sites is by sending emails. These options tell it how to send those emails. If you are looking for a way to change the content and / or look and feel of the emails you need to head to the [Mail templates](Mail-Templates) page.

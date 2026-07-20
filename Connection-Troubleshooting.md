@@ -1,5 +1,19 @@
 Sometimes you may run into some problems when you try to connect a new site to Panopticon, or you may “suddenly” get an error, as diagnosed by the Connection Doctor page. In here, we will tell you some of the comment problems and how to troubleshoot them.
 
+## Problems which are not specific to the CMS
+
+### The URL is not allowed on this installation
+
+You are told that the site URL is not allowed on this installation, and the site is not saved.
+
+This does not mean there is anything wrong with the site itself. It means that whoever administers this Akeeba Panopticon installation has set up the **Forbidden IP Ranges** option, described in [[System Configuration]], and the URL you entered points at an address inside one of the ranges they listed.
+
+The error does not tell you which address was rejected. This is deliberate; otherwise it would be possible to map out the administrator's internal network by adding sites one at a time and watching which ones are refused.
+
+If you administer this installation yourself, look in your [log files](Working-with-log-files) — the rejected host is recorded there — and review the ranges you configured. It is easy to lock yourself out of monitoring your own machines by listing a range such as `192.168.0.0/16` when your sites actually live on your local network.
+
+If somebody else administers this installation, check that you typed the URL correctly. If you are sure it is right, contact them; only they can tell you whether the address is meant to be off-limits.
+
 ## Connection troubleshooting on Joomla! sites
 
 ### Extensions breaking the Joomla! API application
