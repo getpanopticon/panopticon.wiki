@@ -19,7 +19,7 @@ Every user can be given zero or more of the following Permissions which apply sy
 
 To create self-service users, grant them the **Add Own** and **Edit Own** privileges.
 
-ℹ️ Bear in mind that adding a site means telling Akeeba Panopticon to make a request to a URL of the user's choosing, from your server, and show them the result. If the users you grant **Add Own** to are not people you trust — for example, if they are clients who pay you for monitoring — you should also set up the **Forbidden IP Ranges** option described in [[System Configuration]], so that they cannot point your server at your own internal network.
+ℹ️ Bear in mind that adding a site means telling Akeeba Panopticon to make a request to a URL of the user's choosing, from your server, and show them the result. If the users you grant **Add Own** to are not people you trust — for example, if they are clients who pay you for monitoring — you should also review the **Forbidden IP Ranges** and **Connection Doctor access** options described in [[System Configuration]], so that they cannot point your server at your own internal network and read what comes back. That page also explains, under “A block list is always observable”, what such users can and cannot infer about your network whatever you configure, so that you can make an informed decision about whether this use case suits you at all.
 
 Remember that privileges granted to a user account (“global privileges”) override the privileges granted to a user by their Groups membership (“group privileges”).
 

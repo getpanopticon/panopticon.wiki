@@ -14,6 +14,14 @@ If you administer this installation yourself, look in your [log files](Working-w
 
 If somebody else administers this installation, check that you typed the URL correctly. If you are sure it is right, contact them; only they can tell you whether the address is meant to be off-limits.
 
+### You are not allowed to use the Connection Doctor
+
+The Connection Doctor option is missing, or you are told you may not use it.
+
+The administrator of this Akeeba Panopticon installation has restricted who may run it, using the **Connection Doctor access** option described in [[System Configuration]]. This is not the default; installations only behave this way if the administrator deliberately changed it, which they typically do when the people adding sites are not the people running the installation.
+
+The Connection Doctor shows the raw response received from a site, so an administrator who lets other people add their own sites may reasonably decide not to expose it to them. If you cannot use it, you will need to ask them to diagnose the connection for you.
+
 ## Connection troubleshooting on Joomla! sites
 
 ### Extensions breaking the Joomla! API application

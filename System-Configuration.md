@@ -219,9 +219,9 @@ Example: If you set the two options above to 5 failures in 60 seconds, an IP add
 
 ℹ️ When under heavy attack from a bot sending dozens or hundreds of concurrent requests you may find that it takes a bit more than the “Maximum login failures” to block the IP address it's coming from. This has to do with the way the database server itself works. Writing data to a MySQL-compatible server from one thread does NOT guarantee that all other threads connecting to the database server will see the just-written changes right away. We do implement all the guidelines explained in the MySQL manual to get as close to consistency as possible, but MySQL cannot guarantee it. If you have dozens or hundreds of threads processing requests it is possible that some of them get stale data from the database which is why the number of login failures it takes before an IP address is blocked may be higher than the configured value.
 
-### Site definition limits
+### Site and Tools Limits
 
-These options let you restrict where the sites added to your Akeeba Panopticon installation are allowed to live.
+These options let you restrict where the sites added to your Akeeba Panopticon installation are allowed to live, and who is allowed to use the diagnostic tools which read those sites.
 
 They are meant for installations where people you do not fully trust can add their own sites — typically when you offer monitoring as a paid service, and your clients add and manage their own sites through the **Add Own** and **Edit Own** privileges described in [[Users and Groups]]. If you are the only person adding sites to your installation you do not need any of this, and the default of “no limits at all” is the right choice for you.
 
@@ -260,7 +260,38 @@ fd00::/8
 
 The list is enforced in two places. It is checked when a site is added or edited, so the person entering the URL gets an immediate validation error. It is also checked every time Akeeba Panopticon actually makes a request to a site, including on every redirect it follows. The second check is the one which really matters: without it, someone could enter a URL which is allowed at the time they save it, and change where it points afterwards, or point it at a host which is allowed but which immediately redirects into your internal network.
 
-ℹ️ The validation error shown to the user is deliberately vague; it does not say which address was rejected or which of your ranges matched it. Otherwise a user could work out your entire internal network layout by adding sites one at a time and watching which ones are refused. If you need to know what was rejected, look in your [log files](Working-with-log-files).
+ℹ️ The validation error shown to the user is deliberately vague; it does not say which address was rejected or which of your ranges matched it. If you need to know what was rejected, look in your [log files](Working-with-log-files). Please read “A block list is always observable”, below, before relying on that vagueness for anything.
+
+**Connection Doctor access**. Who is allowed to run the [[Connection Doctor]]?
+
+The Connection Doctor shows you the raw response received from the site. That is exactly what makes it useful: when a third party plugin breaks a site's API application, the only way to see what went wrong is to look at the response body and notice it contains a PHP error or HTML instead of the expected JSON. It also means that whoever runs it can read the response from any URL they are able to enter.
+
+* Create / Edit Own Site. Anyone who can add or edit a site can run the Connection Doctor on it. This is the default, and how Akeeba Panopticon has always worked.
+* Global Create / Edit Sites. Only users with the global Create / Edit Sites privilege, and Super Users.
+* Super Users only. Only Super Users.
+
+If you are the only person adding sites — the overwhelmingly common case — this option makes no difference to you whatsoever, and you can leave it alone. If you give people read-only access it also makes no difference; they could never run the Connection Doctor in the first place.
+
+It matters when you let people you do not fully trust add and edit their own sites. In that case the Forbidden IP Ranges list above is your first line of defence, but it can only ever be as good as your own list. Anything internal which you forgot to list stays readable through the Connection Doctor. Restricting who may run it is what limits the damage when your list turns out to be incomplete — and a hand-maintained list eventually will be.
+
+⚠️ The cost is real, so decide deliberately. If you set this to Global Create / Edit Sites or Super Users only, your self-service users can no longer diagnose their own connection problems, and supporting them becomes your job. That is the trade: either you trust them with a tool that reads raw responses, or you keep the tool and take on the support burden.
+
+### A block list is always observable
+
+This section exists so that you can make an informed decision, and so that nobody has to rediscover the reasoning from scratch.
+
+If you use the Forbidden IP Ranges option, the users you are restricting can work out what is on your list. They do not need any special access or any clever technique. They add a site, see whether it is accepted or refused, and note the answer. Repeat with a different address. It is slow and tedious, but nothing stops it, and no amount of vagueness in the error message prevents it — the acceptance or refusal *is* the answer, whatever words accompany it.
+
+This is not a flaw in Akeeba Panopticon, and it is not fixable in Akeeba Panopticon. It is a property of every block list ever made. Consider the equivalent at the operating system level: if you block access to your internal network with a firewall such as `iptables`, someone behind that firewall can still test individual addresses one at a time and infer from what succeeds and what fails which addresses you decided to block. You cannot enforce a boundary against somebody without that somebody being able to detect where the boundary is. The only way to hide the block list completely is to not have a block list, which does not help.
+
+The only complete “fix” is to not let untrusted users create or edit their own sites at all. That is already available to you — simply do not grant the **Add Own** and **Edit Own** privileges described in [[Users and Groups]] — but it removes the entire multi-tenant, self-service use case. That use case is optional and switched off by default; Akeeba Panopticon does not grant those privileges to anybody unless you deliberately do so.
+
+So the question to ask yourself is not “can this be prevented”, because it cannot. The question is what the knowledge is actually worth to an adversary, and that is a judgement only you can make about your own installation:
+
+* What a user can learn is **which addresses you chose to put on your list**. That is a fact about your configuration. It correlates with your internal network layout, but it is not the same thing, and it reveals nothing about what is actually running at those addresses.
+* What matters far more is what they can **do** with that knowledge. On its own, knowing an address is blocked achieves nothing — it is blocked. The knowledge is only useful as reconnaissance for reading something you did not block. That is why the **Connection Doctor access** option above is the more consequential of the two settings: with the Connection Doctor restricted, finding an address you forgot to list buys an adversary very little, because they have no way to read what is there.
+
+⚠️ For completeness, two things remain visible regardless of how you configure any of this, because they are inherent to monitoring a URL somebody else chose. A user can cause your server to make a request to their URL through the normal background tasks, though they do not get to see the response. And [[Uptime Monitoring]] reports whether a site is up or down, which reveals whether something is listening at that address. If your risk assessment cannot tolerate that, then the multi-tenant use case is not for you, and you should not grant **Add Own** to people you do not trust.
 
 ## Email
 
