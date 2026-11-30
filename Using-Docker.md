@@ -1,4 +1,20 @@
-You can use Docker to run Panopticon. You can either use the published images (tagged as `ghcr.io/akeeba/panopticon:latest`), or build an image from source.
+You can use Docker to run Panopticon. You can either use the published images (tagged as `ghcr.io/getpanopticon/panopticon:latest`), or build an image from source.
+
+## The image has moved
+
+> ⚠️ **From version 2.5.0, the official image is `ghcr.io/getpanopticon/panopticon`.**
+
+Panopticon's repository moved from the `akeeba` to the `getpanopticon` organisation on GitHub, and its container image moved with it. Version 2.5.0 is published under both names. The old name, `ghcr.io/akeeba/panopticon`, **will not get any newer versions, including security updates.**
+
+If you use the published image, change the `image` line of the `php` service in your Docker Compose file (or your `docker-compose.override.yml`) to:
+
+```yaml
+    image: ghcr.io/getpanopticon/panopticon:latest
+```
+
+Then follow the [Updates](#updates) instructions below. The tags are the same as before: `latest`, the exact version (e.g. `2.5.0`), and the minor version (e.g. `2.5`).
+
+If you build the image from source, nothing changes for you.
 
 > ⚠️ The instructions on this page apply from version 1.2.0 onwards.
 
@@ -91,7 +107,7 @@ version: "3.5"
 services:
   php:
     build: !reset null
-    image: ghcr.io/akeeba/panopticon:latest
+    image: ghcr.io/getpanopticon/panopticon:latest
 ```
 
 ## Volumes
@@ -219,7 +235,7 @@ When using Panopticon in a container you need to first fetch or build the new ve
 If you are using a prebuilt image run
 
 ```bash
-docker image pull ghcr.io/akeeba/panopticon:latest 
+docker image pull ghcr.io/getpanopticon/panopticon:latest 
 ```
 
 If you are building from sources, run
