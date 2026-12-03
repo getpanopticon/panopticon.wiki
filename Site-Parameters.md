@@ -189,6 +189,10 @@ Each extension in the `list` is keyed by its extension ID and contains an object
         "current": "revB061E1B9",
         // Latest available, if different
         "new": null,
+        // Security level of the available update (Joomla! 5.4.9+ / 6.2+ with Connector 1.2.2+ only):
+        // 1 = Low, 2 = Medium, 3 = High, 4 = Critical, null = not a security release or unknown.
+        // Joomla!'s level 0 (None) is stored as null. Not present in data collected before this feature was added.
+        "security": null,
     },
     // Extension type, human-readable
     "type_s": "File",

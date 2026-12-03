@@ -1,4 +1,4 @@
-This page shows you all detected updates discovered and all actions taken across all sites you can manage in Akeeba Panopticon. You can filter this page by site and by a time range.
+This page shows you all detected updates discovered and all actions taken across all sites you can manage in Akeeba Panopticon. You can filter this page by site and by a time range. When a detected or installed extension update is a security release, its entry shows a security badge, e.g. “Security: High”, and, for installed updates, the text “Security release, level High”. See [[Extension Updates]].
 
 ℹ️ You also schedule automatic, periodic report generation per site. You can find this feature in the [[Site Overview]] page of each site under Automations, Scheduled Action Summary.
 

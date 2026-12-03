@@ -75,7 +75,9 @@ You can renew this information manually by clicking the renew button. Don't over
 
 On Joomla! sites not all software reported by Joomla! to be installed is listed.  Only the “top level” extensions which are not part of Joomla! itself are listed. If you see sub-extensions which normally belong to a package, or core Joomla! extensions, being listed that's because there is a problem with your `#__extensions` table contents, namely the contents of the `package_id` field, for that extension. Fixing that is beyond the scope of Panopticon. On WordPress things are simpler. There are no core plugins / themes you can't/shouldn't remove, nor is there a concept of sub-extensions. You see all software installed in yoru site.
 
-The filters let you display only a portion of the installed software, e.g. only software with missing Download Keys (Joomla! only), or only software with updates. Filters cannot be combined.
+The filters let you display only a portion of the installed software, e.g. only software with missing Download Keys (Joomla! only), only software with updates, or only software with security updates (the **Security Updates Available** button; Joomla! only). Filters cannot be combined.
+
+On Joomla! 5.4.9+ and 6.2+ sites with the Panopticon Connector 1.2.2 or later, an available update which the developer has marked as a security release has a badge such as “Security: High” next to it. The badge is amber for the Low and Medium security levels, and red for the High and Critical levels. The “Security Updates Available” filter shows the software with an available update of any security level. See [[Extension Updates]] for the details.
 
 If there are automatic updates enqueued, running, or failed you will see the relevant information above the filters.
 
@@ -85,7 +87,7 @@ If automatic updates are enabled, or already enqueued for installation, you will
 
 You will see the author information next to each extension. If there is an author site provided, the author's name will be a link to that site. If there is an author email provided, it will be displayed underneath the author's name.
 
-The last column shows you the installed version. If there is an update available you will see the new version number available. If automatic updates are disabled for this extension, or automatic updates have failed, you will see a button to enqueue an update for this extension.
+The last column shows you the installed version. If there is an update available you will see the new version number available, and the security badge if the update is a security release. If automatic updates are disabled for this extension, or automatic updates have failed, you will see a button to enqueue an update for this extension.
 
 ## Backup, Security, and File Integrity
 

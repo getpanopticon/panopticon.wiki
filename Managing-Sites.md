@@ -103,6 +103,8 @@ Panopticon lists every _top level_ extension reported by Joomla. That is, extens
 
 The installation options are similar to Joomla!™ Update.
 
+On Joomla! sites, each extension also has a **Security Override** column. It lets you choose, for this extension on this site only, when Panopticon should install an update automatically because its developer has marked it as a security release: **None (no action based on security)**, **Low or higher**, **Medium or higher**, **High and Critical**, or **Critical**. This overrides the update preference, even when it is set to Do nothing. Leave it at the “Use Global” option to use the setting for this extension in the System Configuration page, or, failing that, the default Security Update Override option there. The column is not displayed for WordPress sites. See [[Extension Updates]] for the requirements and details.
+
 You cannot change the preference for Akeeba Panopticon's connector software. It is set to always install an available update.
 
 Updates are always scheduled to run as soon as possible.

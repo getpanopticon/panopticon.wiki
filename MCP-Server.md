@@ -160,6 +160,8 @@ lets a Super User deny specific tools to members of that group.
 | `schedule_extension_update` | Schedule an extension/plugin update | `sites:extensions` | no |
 | `cancel_extension_update` | Cancel a queued extension/plugin update | `sites:extensions` | no |
 
+For Joomla! sites, each item returned by `list_site_extensions` has a `security` field: the security level of the available update as marked by its developer. It is `null` when the update is not a security release (or the level is unknown, e.g. on older Joomla! versions or connectors), or 1 = Low, 2 = Medium, 3 = High, 4 = Critical. The `summary` of the response also includes the number of security updates in `security_updates`. See [[Extension Updates]].
+
 ## Setting up the MCP server in AI tools
 
 All of the coding tools below support Streamable HTTP MCP servers with a static HTTP header. **The configuration key for

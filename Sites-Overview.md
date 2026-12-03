@@ -12,7 +12,7 @@ The first column of the table lists the name of the site, as you have entered it
 
 The second column shows you the CMS (Joomla! or WordPress) version information. You can see if there is an update available, if you are using a deprecated or obsolete version of the CMS, as well as the number of changed view templates which require your attention (Joomla! only). The reload button on this column forcibly reloads the CMS update information, as well as general information about your site including the PHP version.
 
-The third column shows you information about the software you have installed on your CMS, i.e. Joomla! extensions, and WordPress plugins and themes. On Joomla! sites you can also see the number of paid extensions which are missing Download Keys, therefore cannot be updated. The reload button on this column forcibly reloads the update information for all installed software on your site. On some sites this may result in a timeout.
+The third column shows you information about the software you have installed on your CMS, i.e. Joomla! extensions, and WordPress plugins and themes. On Joomla! sites you can also see the number of paid extensions which are missing Download Keys, therefore cannot be updated. If at least one of the available updates is a security release (Joomla! 5.4.9+ and 6.2+ sites with the Panopticon Connector 1.2.2 or later only; see [[Extension Updates]]), the badge with the number of updates turns red instead of amber, and its tooltip tells you how many of the updates are security updates. The reload button on this column forcibly reloads the update information for all installed software on your site. On some sites this may result in a timeout.
 
 The fourth column displays the PHP version used on your site, whether it's deprecated or obsolete, and whether it should be updated to a newer version.
 
@@ -28,7 +28,7 @@ Each site is displayed as a card.
 
 The card header shows the site ID and site name, as entered in Panopticon. Click the header to open the [site's overview page](Site-Overview.md).
 
-The main body of the card shows the CMS type (Joomla!, or WordPress) and its version, the PHP version used by your site, the number of template overrides you need to check (Joomla! only), and the number of software installed on your site with available updates. The CMS and PHP version rows will also tell you if the version you are using is deprecated or obsolete, and whether there is an update available. The CMS and installed software rows will also indicate if an automatic update is scheduled, running, or has failed.
+The main body of the card shows the CMS type (Joomla!, or WordPress) and its version, the PHP version used by your site, the number of template overrides you need to check (Joomla! only), and the number of software installed on your site with available updates. The software updates badge turns red instead of amber when at least one of the updates is a security release, and its tooltip tells you how many of them are security updates. The CMS and PHP version rows will also tell you if the version you are using is deprecated or obsolete, and whether there is an update available. The CMS and installed software rows will also indicate if an automatic update is scheduled, running, or has failed.
 
 The footer of the card shows you the CMS type as an icon with the logo of the respective CMS, and the public URL of the site.
 

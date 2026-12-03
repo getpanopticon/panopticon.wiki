@@ -2,6 +2,8 @@ You can reach this page from Site Overview, Automations, Scheduled Update Summar
 
 This page lets you create and manage scheduled tasks which compile and email a summary of available updates for the site.
 
+The summary lists the security level, e.g. “Security: High”, next to any available extension update which is a security release (Joomla! 5.4.9+ and 6.2+ with Panopticon Connector 1.2.2+ only). See [[Extension Updates]]. If you use the “Prevent identical emails” option, each site's summary may be sent once more after you upgrade to the Panopticon version which adds this information, as the summary now includes the security level.
+
 These tasks make sense on sites where the core and/or third party software update preferences have been set to None, i.e. they are neither automatically installed, nor do they result in emails sent out automatically.
 
 To create a new task click on the Add button in the toolbar.

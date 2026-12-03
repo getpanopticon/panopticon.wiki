@@ -133,6 +133,19 @@ Additional variables available:
 * `[EXTENSION_TYPE]` The Joomla! extensions type: component, module, plugin, template, package, library, or file.
 * `[EXTENSION_AUTHOR]` The author (company or individual) who made this extension, as reported by Joomla!. This is provided by the developer of the extension and may not be in a language or writing system that you can read.
 
+#### Joomla! Extension Update: Security Update Found
+
+Key: `extension_security_update_found`
+
+Sent instead of “Update Found” when Akeeba Panopticon has detected a new update for one of your installed extensions, the extension's developer has marked it as a security release (level Low, Medium, High, or Critical), and the site is configured to not install it automatically, just email you. Updates with security level None are not security releases and result in the regular “Update Found” email. This requires Joomla! 5.4.9+ or 6.2+ and Panopticon Connector 1.2.2 or later; see [[Extension Updates]].
+
+The default message states the security level and reminds you that you can use the Security Update Override setting to have security releases installed automatically.
+
+Additional variables available:
+
+* `[OLD_VERSION]`, `[NEW_VERSION]`, `[EXTENSION_NAME]`, `[EXTENSION_DESCRIPTION]`, `[EXTENSION_TYPE]`, and `[EXTENSION_AUTHOR]`. They work exactly like in the “Update Found” template above.
+* `[SECURITY_LEVEL]` The security level of the update: Low, Medium, High, or Critical. It is translated to the language of the email.
+
 ### WordPress™ Plugins and Themes Update
 
 These email templates are sent in response to Akeeba Panopticon detecting new versions of plugins and themes, and after trying to install these updated new versions on your WordPress site.

@@ -422,6 +422,8 @@ List all extensions (Joomla) or plugins (WordPress) reported by the site.
 
 ACL: `panopticon.read`. No audit entry (read-only).
 
+The `version` object of each extension has a `security` property, the security level of the available update: `1` (Low) to `4` (Critical), or `null` when the update is not a security release or the level is unknown. Joomla! 5.4.9+ / 6.2+ with Connector 1.2.2+ only; data collected before this was added may lack the property.
+
 ---
 
 ### `POST /api/v1/site/:id/extensions`
