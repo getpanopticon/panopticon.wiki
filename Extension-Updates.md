@@ -68,6 +68,8 @@ The setting is inherited in three tiers, similar to the update preference. Panop
 
 An empty selection (the “Use Global” option) at the first two tiers means “inherit from the next one”.
 
+❗ Panopticon acts on each new version of an extension only once per site: it either emails you about it, or installs it. It never reconsiders that version afterwards. The Security Update Override therefore applies to versions Panopticon has not acted on yet. For example, if Panopticon emailed you about version 1.1 of an extension, and _after that_ you set the Security Update Override (or upgraded Panopticon, or the site's Panopticon Connector, to a version which supports security levels), Panopticon will not install version 1.1 automatically. Install it yourself from the Extension Updates page or the site's page. The override applies again as soon as a newer version, say 1.2, becomes available. Versions which Panopticon ignored because the update preference was “Do nothing” were never acted upon, so the override does apply to them.
+
 ℹ️ When the update preference of an extension is to email you about new updates, and the available update is a security release, Panopticon sends you the security update email. It reminds you that you can use the Security Update Override to have such updates installed automatically.
 
 ## Why does this feature exist?
