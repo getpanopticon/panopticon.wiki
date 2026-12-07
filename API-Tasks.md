@@ -9,9 +9,22 @@ Tasks are background jobs executed by Panopticon's task runner. Each task has a 
 ## Access control
 
 - **Super-user**: full access to every endpoint, every task.
-- **Non-super user with `panopticon.admin` on a site**: can list / read / create / modify
-  tasks **scoped to that site only**. System tasks (`site_id` null/0) always require
-  super-user.
+- **Non-super user with `panopticon.run` (Execute) on a site**: can list / read / create / modify
+  tasks **of that site only**. Owners of a site with the Edit Own privilege have Execute on it.
+  System tasks (`site_id` null/0) always require super-user. Administration alone is not enough.
+
+Non-super users can only create and modify these task types, which act on the task's own site:
+`actionsummaryemail`, `akeebabackup`, `corechecksums`, `extensioninstall`, `extensionsupdate`,
+`filescanner`, `joomlaupdate`, `pluginsupdate`, `updatesummaryemail`, `wordpressupdate`.
+
+For `extensioninstall`, non-super users need Administration or Execute on every site listed in
+`params.sites`. Only super-users can set `params.file`, and it must name a package uploaded
+through the web interface.
+
+The `storage` field of a task record is its internal state. Non-super users also need
+Administration on the site to see it; otherwise it is returned empty.
+
+These rules apply to version 2.5.1 and later.
 
 Listing without an explicit `site_id` filter requires super-user.
 
@@ -48,7 +61,7 @@ Read a single task by id.
 | 200 | — | Task record. |
 | 400 | `validation.bad_request` | `id` missing/non-positive. |
 | 401 | `auth.invalid_token` | |
-| 403 | `auth.forbidden` | Non-super, and lacks `panopticon.admin` on the task's site, OR target is a system task. |
+| 403 | `auth.forbidden` | Non-super, and lacks `panopticon.run` on the task's site, OR target is a system task. |
 | 404 | `task.not_found` | Unknown task id. |
 
 ## `PUT /v1/task`
@@ -72,7 +85,7 @@ Omit `site_id` (or pass `null` / `0`) to create a system task — requires super
 | 201 | — | Created; response contains the new task record. |
 | 400 | `validation.bad_request` | Missing `type` or `cron_expression`. |
 | 401 | `auth.invalid_token` | |
-| 403 | `auth.forbidden` | Insufficient privileges (system tasks; or no admin on `site_id`). |
+| 403 | `auth.forbidden` | Insufficient privileges (system tasks; no Execute on `site_id`), or a type or `params` reserved to super-users. |
 | 422 | `task.unknown_type` | The `type` is not registered with the task registry. |
 | 422 | `task.invalid_cron` | The cron expression failed validation. |
 
@@ -88,7 +101,7 @@ Supported fields: `type`, `cron_expression`, `enabled`, `params`.
 | 200 | — | Updated record. |
 | 400 | `validation.bad_request` | No updatable fields supplied. |
 | 401 | `auth.invalid_token` | |
-| 403 | `auth.forbidden` | Non-super lacking `panopticon.admin` on the site. |
+| 403 | `auth.forbidden` | Non-super lacking `panopticon.run` on the site, or a type or `params` reserved to super-users. |
 | 404 | `task.not_found` | Unknown task id. |
 | 422 | `task.unknown_type` / `task.invalid_cron` | Validation failure. |
 

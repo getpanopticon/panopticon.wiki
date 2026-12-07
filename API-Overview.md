@@ -216,11 +216,12 @@ compute next/previous pages.
 
 ## Secrets and the `config` field
 
-Site responses include the **complete** site configuration Registry — download keys, basic-auth
-credentials, custom HTTP headers and every other secret the UI lets you set against a site. The
-chosen trust model is:
+For users with Administration on a site, its responses include the **complete** site configuration
+Registry — download keys, basic-auth credentials, custom HTTP headers and every other secret the UI
+lets you set against a site. Everyone else only gets a fixed list of non-secret settings. The chosen
+trust model is:
 
-> Token confidentiality is sufficient. There is no in-API redaction layer.
+> A token can read whatever its user can. Keep it confidential.
 
 Consequences:
 

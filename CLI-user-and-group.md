@@ -68,7 +68,7 @@ php cli/panopticon.php user:add \
 | `panopticon.view` | Can view sites and their status |
 | `panopticon.run` | Can trigger updates, backups, and other tasks |
 | `panopticon.addown` | Can add and configure sites they own |
-| `panopticon.editown` | Can edit configuration of sites they own |
+| `panopticon.editown` | Can edit, and execute actions on, sites they own |
 
 Pass `--permission` multiple times to combine permissions. If you omit `--permission` entirely, the account is created with no permissions at all.
 

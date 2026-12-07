@@ -11,11 +11,13 @@ Users control who can log into Panopticon and what they can do. Every user can b
 Every user can be given zero or more of the following Permissions which apply system-wide:
 
 * **Superuser**. Gives access to application-level configuration pages, and automatically grants all other permissions. You need at least one User account with this permission. Try to keep the number of users with Superuser privileges to a minimum and only use them for configuration and maintenance of the system.
-* **Administration**. Allows editing the configuration of a Site.
+* **Administration**. Allows (re)configuring a Site, including publishing, unpublishing and deleting it. It does **not** include Execute.
 * **View**. Allows viewing the Site Overview page of a Site.
-* **Execute**. Allows executing actions (scheduling updates, taking backups, …) on a Site.
-* **Add Own**. Allows adding new sites, owned by the User. The user will need to have the View or Edit Own privilege to view the Site Overview page of their own sites. The user will need to have Administration or Edit Own privilege to edit their own sites. The user will need the Execute or Edit Own privilege to execute actions on their own sites.
-* **Edit Own**. Grants the user the Administration, View, and Execute privileges only on sites which are owned by the user, i.e. sites where the Created By matches this user.
+* **Execute**. Allows executing actions on a Site: scheduling and cancelling updates, taking backups, running scans, and managing its scheduled tasks. It does **not** include Administration.
+* **Add Own**. Allows adding new sites, owned by the User. Whoever created a site can always view it, with or without the View privilege. Editing it takes the Administration or Edit Own privilege, and executing actions on it the Execute or Edit Own privilege.
+* **Edit Own**. Only applies to the sites the user created, i.e. sites where the Created By matches this user. On those sites it allows editing the site, including its extension Download Keys and automatic update settings, and grants the Execute privilege. It does **not** grant Administration: the user cannot delete, publish or unpublish the site, nor change its Groups.
+
+Only Superuser grants other permissions system-wide. To install extensions remotely, either Administration or Execute is enough (see [[Remote Extension Installation]]). These rules apply to version 2.5.1 and later.
 
 To create self-service users, grant them the **Add Own** and **Edit Own** privileges.
 
@@ -34,6 +36,8 @@ Groups only carry a name and zero or more of the following permissions:
 * **Administration**
 
 These are the same permissions as the ones you saw for each User. However, they do NOT apply across all sites. They only apply to the sites which belong to that Group, as long as the user trying to access that site also belongs in that Group.
+
+Since a site's Groups decide who can do what with it, only users with the system-wide Administration or Superuser permission can change them, either on the site's edit page or with the Batch button of the sites list.
 
 The idea is that Group privileges grant users privileges they don't have at the User (global) level, for specific sites. This allows you for fine-grained control of site access.
 
@@ -61,7 +65,7 @@ We have two sites:
 
 The `root` user can view both sites. They can also edit these sites' configurations, and execute updates on them.
 
-The `admin` user can only see the `Main Site`. They can also edit this one site's configuration, and execute updates on it.
+The `admin` user can only see the `Main Site`. They can also edit this one site's configuration (because of the Admins group), and execute updates on it (because of the Operators group).
 
 The `operator` user can only see the `Main Site`. They can also execute updates on it, but not edit its configuration.
 

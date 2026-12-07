@@ -8,7 +8,7 @@ You will see a list of the sites you are allowed to view and/or manage with your
 
 The **Site** column shows you the name you have given the site and below it its URL.
 
-The **Enabled** column shows you if the site is active. A green circle with a checkmark means it's active, whereas a red circle with an X means it's disabled. If you have Administrator or Edit Own access on the site you can click on the icon to toggle the status.
+The **Enabled** column shows you if the site is active. A green circle with a checkmark means it's active, whereas a red circle with an X means it's disabled. If you have Administration access on the site you can click on the icon to toggle the status.
 
 The last column marked as **#** is the internal numeric ID of the site. This is how the site is identified in log files and tasks.
 
@@ -62,9 +62,9 @@ The **Enabled** field controls whether a site is active or not. Active sites are
 
 You only need to concern yourself with this section if you are using [[Advanced Permissions]] to control access to your sites.
 
-The **Groups** fields lets you select one or more user groups the site belongs to. Any user who also belongs to the same group will get the permissions granted by the group, regardless of their global (user-level) permissions.
+The **Groups** fields lets you select one or more user groups the site belongs to. Any user who also belongs to the same group will get the permissions granted by the group, regardless of their global (user-level) permissions. Only users with the system-wide Administration or Superuser permission can change this field.
 
-The **Created By** field lists the _owner_ of the site. If the user has the Edit Own user-level permission they will be able to edit the site's configuration and take actions on it such as scheduling Joomla!™ and extension updates, backups etc.
+The **Created By** field lists the _owner_ of the site. The owner can always view it. If they have the Edit Own user-level permission they will be able to edit the site's configuration and take actions on it such as scheduling Joomla!™ and extension updates, backups etc. They cannot delete, publish or unpublish it. See [[Users and Groups]].
 
 The other fields are self-explanatory and there just for informational purposes.
 

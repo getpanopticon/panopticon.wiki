@@ -48,8 +48,8 @@ List sites visible to the authenticated user, with filtering and pagination.
 | 400    | `validation.bad_request` | `cmsType` is not a known enum value.                  |
 | 401    | `auth.invalid_token`     | Missing or invalid token.                             |
 
-ACL: super-users see all sites; non-super users see sites for which they hold
-`panopticon.read` (filtering is applied by the underlying `Model\Site` query).
+ACL: super-users see all sites; non-super users see their own sites and those for which they hold
+`panopticon.view` (filtering is applied by the underlying `Model\Site` query).
 
 ---
 
@@ -93,16 +93,16 @@ Return the full record for a single site, including its complete `config` Regist
 }
 ```
 
-> **Important.** The `config` object is returned **verbatim**, with no redaction. Every secret
-> stored against the site (download keys, basic-auth credentials, custom headers, …) is in the
-> response. See [overview.md § Secrets and the `config` field](./overview.md#secrets-and-the-config-field).
+> **Important.** With Administration on the site, the `config` object is returned **verbatim**: every
+> secret stored against the site (download keys, basic-auth credentials, custom headers, …) is in
+> the response. Without it, only a fixed list of non-secret settings is returned. See [overview.md § Secrets and the `config` field](./overview.md#secrets-and-the-config-field).
 
 ### Errors
 
 | Status | `code`               | When                                                                   |
 |--------|----------------------|------------------------------------------------------------------------|
 | 401    | `auth.invalid_token` | Missing or invalid token.                                              |
-| 403    | `auth.forbidden`     | The user lacks `panopticon.read` on this site and is not a super-user. |
+| 403    | `auth.forbidden`     | The user lacks `panopticon.view` on this site and did not create it.   |
 | 404    | `site.not_found`     | No site exists with that id.                                           |
 
 ---
@@ -143,8 +143,9 @@ Create a new monitored site.
 }
 ```
 
-`name` and `url` are required. `enabled` defaults to `true`. `groups` is an array of
-integer group ids that becomes `config.groups`.
+`name` and `url` are required. `enabled` defaults to `true`; adding an unpublished site takes
+Administration. `groups` is an array of integer group ids that becomes `config.groups`; only users
+with the system-wide Administration or Superuser permission can set it.
 
 #### Success — `201 Created`
 
@@ -171,7 +172,7 @@ integer group ids that becomes `config.groups`.
 | 400    | `validation.bad_request`     | Missing required fields (`name`/`url`) or malformed payload types.       |
 | 400    | `request.invalid_json`       | Body is not valid JSON.                                                  |
 | 401    | `auth.invalid_token`         | Missing or invalid token.                                                |
-| 403    | `auth.forbidden`             | Caller lacks `panopticon.super`, `panopticon.admin` and `panopticon.addown`. |
+| 403    | `auth.forbidden`             | Caller lacks `panopticon.super`, `panopticon.admin` and `panopticon.addown`, or may not set `groups` or `enabled`. |
 | 422    | `validation.unprocessable`   | The model's `check()` rejected the payload (e.g. empty trimmed name).    |
 
 ACL: matches the legacy UI `onBeforeAdd`/`canAddEditOrSave` — super, global admin, or
@@ -208,12 +209,16 @@ Same shape as `PUT /v1/site`.
 | 400    | `validation.bad_request`     | Empty body or invalid field types.                                  |
 | 400    | `request.invalid_json`       | Body is not valid JSON.                                             |
 | 401    | `auth.invalid_token`         | Missing or invalid token.                                           |
-| 403    | `auth.forbidden`             | Caller is neither super, nor `panopticon.admin`, nor owner with `editown`. |
+| 403    | `auth.forbidden`             | Caller is neither super, nor `panopticon.admin`, nor owner with `editown`; or tries to change `groups` or `enabled` without the permission to. |
 | 404    | `site.not_found`             | No site exists with that id.                                        |
 | 422    | `validation.unprocessable`   | The model's `check()` rejected the payload.                         |
 
 ACL: super → always allowed; otherwise `panopticon.admin` on the site, or `panopticon.editown`
 when the caller is the owner (`created_by`).
+
+Changing the site's groups (`groups` or `config.groups`) takes the system-wide Administration or
+Superuser permission, and changing `enabled` takes Administration on the site. Sending either back
+unchanged is accepted.
 
 Audit: writes `site.update`.
 
@@ -239,7 +244,7 @@ Empty.
 | Status | `code`                | When                                                          |
 |--------|-----------------------|---------------------------------------------------------------|
 | 401    | `auth.invalid_token`  | Missing or invalid token.                                     |
-| 403    | `auth.forbidden`      | Caller lacks `panopticon.read` on the site and is not super.  |
+| 403    | `auth.forbidden`      | Caller lacks `panopticon.view` on the site and is not super.  |
 | 404    | `site.not_found`      | No site exists with that id.                                  |
 | 500    | (none)                | The refresh callback raised an exception.                     |
 
@@ -268,7 +273,7 @@ Empty.
 | Status | `code`                | When                                                          |
 |--------|-----------------------|---------------------------------------------------------------|
 | 401    | `auth.invalid_token`  | Missing or invalid token.                                     |
-| 403    | `auth.forbidden`      | Caller lacks `panopticon.admin` on the site and is not super. |
+| 403    | `auth.forbidden`      | Caller lacks `panopticon.run` on the site and is not super.   |
 | 404    | `site.not_found`      | No site exists with that id.                                  |
 | 422    | `site.wrong_cms`      | The site is not a Joomla site.                                |
 | 500    | (none)                | The connector call raised an exception.                       |
@@ -417,10 +422,10 @@ List all extensions (Joomla) or plugins (WordPress) reported by the site.
 | Status | `code`               | When                                                         |
 |--------|----------------------|--------------------------------------------------------------|
 | 401    | `auth.invalid_token` | Missing or invalid token.                                    |
-| 403    | `auth.forbidden`     | Caller lacks `panopticon.read` on the site.                  |
+| 403    | `auth.forbidden`     | Caller lacks `panopticon.view` and did not create the site.  |
 | 404    | `site.not_found`     | No site exists with that id.                                 |
 
-ACL: `panopticon.read`. No audit entry (read-only).
+ACL: `panopticon.view`, or being the site's creator. No audit entry (read-only).
 
 The `version` object of each extension has a `security` property, the security level of the available update: `1` (Low) to `4` (Critical), or `null` when the update is not a security release or the level is unknown. Joomla! 5.4.9+ / 6.2+ with Connector 1.2.2+ only; data collected before this was added may lack the property.
 
@@ -443,11 +448,11 @@ extensions** action). May take several seconds.
 | Status | `code`               | When                                                |
 |--------|----------------------|-----------------------------------------------------|
 | 401    | `auth.invalid_token` | Missing or invalid token.                           |
-| 403    | `auth.forbidden`     | Caller lacks `panopticon.read` on the site.        |
+| 403    | `auth.forbidden`     | Caller lacks `panopticon.view` on the site.        |
 | 404    | `site.not_found`     | No site exists with that id.                        |
 | 500    | (none)               | The refresh callback raised an exception.           |
 
-ACL: `panopticon.read`. Audit: `site.extensions.refresh`.
+ACL: `panopticon.view`. Audit: `site.extensions.refresh`.
 
 > Happy-path integration test is **skipped** — running the refresh callback hits the connector.
 
@@ -580,12 +585,13 @@ Return the download-key info for a Joomla extension. Joomla sites only.
 | Status | `code`                | When                                                  |
 |--------|-----------------------|-------------------------------------------------------|
 | 401    | `auth.invalid_token`  | Missing or invalid token.                             |
-| 403    | `auth.forbidden`      | Caller lacks `panopticon.admin` on the site.          |
+| 403    | `auth.forbidden`      | Caller may not edit the site.                         |
 | 404    | `site.not_found`      | No site exists with that id.                          |
 | 404    | `extension.not_found` | The extension does not exist on this site.            |
 | 422    | `site.wrong_cms`      | The site is not a Joomla site.                        |
 
-ACL: `panopticon.admin`. Audit: `site.extension.downloadkey.get`.
+ACL: whoever may edit the site (`panopticon.admin`, or its owner with `editown`).
+Audit: `site.extension.downloadkey.get`.
 
 ---
 
@@ -608,7 +614,7 @@ Save a new download-key value for a Joomla extension. Delegates to
 |--------|-----------------------------------|------------------------------------------------------------|
 | 400    | `validation.bad_request`          | `key` field missing or not a string/null.                  |
 | 401    | `auth.invalid_token`              | Missing or invalid token.                                  |
-| 403    | `auth.forbidden`                  | Caller lacks `panopticon.admin` on the site.               |
+| 403    | `auth.forbidden`                  | Caller may not edit the site.                              |
 | 404    | `site.not_found`                  | No site exists with that id.                               |
 | 404    | `extension.not_found`             | The extension does not exist on this site.                 |
 | 422    | `site.wrong_cms`                  | The site is not a Joomla site.                             |

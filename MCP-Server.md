@@ -149,7 +149,7 @@ lets a Super User deny specific tools to members of that group.
 | `get_site` | Get a single site's details | `sites:read` | no |
 | `get_site_status` | Health summary for a site (CMS/PHP/extensions/backup) | `sites:read` | no |
 | `list_site_extensions` | List a site's extensions/plugins and update state | `sites:extensions` | no |
-| `list_tasks` | List scheduled tasks (others must pass a `site_id` they administer) | `tasks:read` | no |
+| `list_tasks` | List scheduled tasks (others must pass a `site_id` they have the Execute privilege on) | `tasks:read` | no |
 | `get_task` | Get a single scheduled task | `tasks:read` | no |
 | `get_stats` | Global dashboard counters across all sites/tasks | `sites:read` | yes |
 | `get_sysconfig` | Read non-sensitive system configuration | `sysconfig:read` | yes |
