@@ -36,6 +36,7 @@
 * [[Web Push Notifications]]
 * [[Legal Policies]]
 * [[Users and Groups]]
+  * [Permissions in Panopticon 2.6.0](Permissions-in-Panopticon-2.6.0)
   * [[User Registration]]
   * [[User Consent]]
   * [[PII Self-Management]]
