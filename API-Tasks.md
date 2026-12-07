@@ -10,7 +10,7 @@ Tasks are background jobs executed by Panopticon's task runner. Each task has a 
 
 - **Super-user**: full access to every endpoint, every task.
 - **Non-super user with `panopticon.run` (Execute) on a site**: can list / read / create / modify
-  tasks **of that site only**. Owners of a site with the Edit Own privilege have Execute on it.
+  tasks **of that site only**. Owners of a site with the Self-Manage privilege have Execute on it.
   System tasks (`site_id` null/0) always require super-user. Administration alone is not enough.
 
 Non-super users can only create and modify these task types, which act on the task's own site:

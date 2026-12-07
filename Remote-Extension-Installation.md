@@ -21,7 +21,7 @@ The review page shows a summary of your selected sites and lets you provide the 
 **Providing the extension.** You can either:
 
 * **URL**: Paste a direct download URL to the extension package (ZIP file). The remote site will download it directly from this URL.
-* **File upload**: Upload a package file from your computer. Panopticon will send the file to each remote site.
+* **File upload**: Upload a package file from your computer. It must be a ZIP archive, with a name ending in `.zip`. Panopticon will send the file to each remote site.
 
 Click the **Install Extension** button to start the installation.
 

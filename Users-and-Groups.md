@@ -14,12 +14,12 @@ Every user can be given zero or more of the following Permissions which apply sy
 * **Administration**. Allows (re)configuring a Site, including publishing, unpublishing and deleting it. It does **not** include Execute.
 * **View**. Allows viewing the Site Overview page of a Site.
 * **Execute**. Allows executing actions on a Site: scheduling and cancelling updates, taking backups, running scans, and managing its scheduled tasks. It does **not** include Administration.
-* **Add Own**. Allows adding new sites, owned by the User. Whoever created a site can always view it, with or without the View privilege. Editing it takes the Administration or Edit Own privilege, and executing actions on it the Execute or Edit Own privilege.
-* **Edit Own**. Only applies to the sites the user created, i.e. sites where the Created By matches this user. On those sites it allows editing the site, including its extension Download Keys and automatic update settings, and grants the Execute privilege. It does **not** grant Administration: the user cannot delete, publish or unpublish the site, nor change its Groups.
+* **Add Own**. Allows adding new sites, owned by the User. Whoever created a site can always view it, with or without the View privilege. Editing it takes the Administration or Self-Manage privilege, and executing actions on it the Execute or Self-Manage privilege.
+* **Self-Manage** (called "Edit Own" up to Panopticon 2.5.0; the command line and the API still call it `editown`). Only applies to the sites the user created, i.e. sites where the Created By matches this user. On those sites it allows editing the site, including its extension Download Keys and automatic update settings, and grants the View and Execute privileges. It does **not** grant Administration: the user cannot delete, publish or unpublish the site, nor change its Groups.
 
 Only Superuser grants other permissions system-wide. To install extensions remotely, either Administration or Execute is enough (see [[Remote Extension Installation]]). These rules apply to version 2.5.1 and later.
 
-To create self-service users, grant them the **Add Own** and **Edit Own** privileges.
+To create self-service users, grant them the **Add Own** and **Self-Manage** privileges.
 
 ℹ️ Bear in mind that adding a site means telling Akeeba Panopticon to make a request to a URL of the user's choosing, from your server, and show them the result. If the users you grant **Add Own** to are not people you trust — for example, if they are clients who pay you for monitoring — you should also review the **Forbidden IP Ranges** and **Connection Doctor access** options described in [[System Configuration]], so that they cannot point your server at your own internal network and read what comes back. That page also explains, under “A block list is always observable”, what such users can and cannot infer about your network whatever you configure, so that you can make an informed decision about whether this use case suits you at all.
 

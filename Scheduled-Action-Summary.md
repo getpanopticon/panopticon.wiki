@@ -20,7 +20,7 @@ The top part of the page determines what will be included in the email:
 
 Below that, you can select you will receive an email.
 
-If the **Email These Groups** option is left blank, emails will be sent to all users who have adequate permissions to make changes to the site in Akeeba Panopticon. When you select one or more groups the emails will be sent to all users who are assigned to the selected group, even if they can't even view the site in the Sites Overview page.
+If the **Email These Groups** option is left blank, emails will be sent to all users who have adequate permissions to make changes to the site in Akeeba Panopticon. You can only select groups the site belongs to. The emails will then be sent to all users assigned to the selected groups, even if those groups do not grant them any privilege on the site. A selection with none of the site's groups in it is the same as leaving the option blank.
 
 To add a group to the list, click on the blank space inside the Email These Groups field to show a drop-down list of groups. Select a group, or start typing a few characters to filter out the drop-down list. Then, click on the group to select it. Remove a group from the list by using the X icon to the right hand side of the group's name.
 
