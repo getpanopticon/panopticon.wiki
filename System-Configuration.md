@@ -305,6 +305,12 @@ Akeeba Panopticon is a site monitoring solution. Its main way to communicate wit
 
 **Inline Images in Email**. Normally, Akeeba Panopticon leaves links to images in emails as-is, i.e. as links to external images. Most email clients will not render them at all by default. If you want, you can tell Akeeba Panopticon to embed these images as inline attachments. The images will always be displayed in your emails BUT your emails will be bigger, and slower to send and receive. We do not recommend enabling this feature.
 
+**Emails with several recipients** (since version 2.6.0). How to send an email which goes to more than one person. Either way, recipients never see each other's email address. The available options are:
+* One email to undisclosed recipients (default). Everyone is a blind carbon copy (BCC) recipient, and the message is addressed to `undisclosed-recipients:;`.
+* One email per recipient. Use this if your mail server rejects the above. With SMTP, the emails of each language are sent over a single connection. Your mail server may still limit how many emails you can send.
+
+> ⚠️ With one email per recipient, sending to dozens of recipients might cause a PHP (or web server) timeout. The recipients not reached by then never get the email; it is not retried. This is more likely with Immediate Email Sending enabled, or when your CRON jobs run over the web. If you have that many recipients, use the default option, or disable Immediate Email Sending and run your CRON jobs from the command line.
+
 **Mail Handler**. How do you want emails to be sent? The avaialble options are:
 * PHP Mail. Uses the email configuration in PHP itself. _Strongly not recommended_. This will cause emails to end up in junk / spam with most commercial hosting server configurations. Only use it if you are managing your own server and know exactly what you're doing.
 * Sendmail. Uses the system's `sendmail` command to send email. Only use if your server explicitly told you to use this.
