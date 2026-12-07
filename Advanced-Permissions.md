@@ -1,0 +1,3 @@
+This page described the permissions of Akeeba Panopticon 2.5 and earlier: Superuser, Administration, View, Execute, Add Own and Edit Own. They no longer exist.
+
+From version 2.6.0 there are two levels of access to a site, **view** and **manage**, and they come from being a Superuser, from having the Self-serve permission, or from the role of the groups you belong to. See [[Users and Groups]] for how to set them up, and [[Permissions in Panopticon 2.6.0]] for the reasoning behind them, what happens to your users and groups when you upgrade, and how to change your custom code (`user_code`) and command line scripts.

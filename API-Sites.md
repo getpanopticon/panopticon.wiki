@@ -48,8 +48,8 @@ List sites visible to the authenticated user, with filtering and pagination.
 | 400    | `validation.bad_request` | `cmsType` is not a known enum value.                  |
 | 401    | `auth.invalid_token`     | Missing or invalid token.                             |
 
-ACL: super-users see all sites; non-super users see their own sites and those for which they hold
-`panopticon.view` (filtering is applied by the underlying `Model\Site` query).
+ACL: Superusers see all sites. Everyone else sees the sites they may view: those covered by a Viewer or Manager group
+they belong to, and the sites they own if they are Self-serve users. Filtering is applied by the underlying `Model\Site` query.
 
 ---
 
@@ -93,7 +93,7 @@ Return the full record for a single site, including its complete `config` Regist
 }
 ```
 
-> **Important.** With Administration on the site, the `config` object is returned **verbatim**: every
+> **Important.** If you may manage the site, the `config` object is returned **verbatim**: every
 > secret stored against the site (download keys, basic-auth credentials, custom headers, …) is in
 > the response. Without it, only a fixed list of non-secret settings is returned. See [overview.md § Secrets and the `config` field](./overview.md#secrets-and-the-config-field).
 
@@ -102,7 +102,7 @@ Return the full record for a single site, including its complete `config` Regist
 | Status | `code`               | When                                                                   |
 |--------|----------------------|------------------------------------------------------------------------|
 | 401    | `auth.invalid_token` | Missing or invalid token.                                              |
-| 403    | `auth.forbidden`     | The user lacks `panopticon.view` on this site and did not create it.   |
+| 403    | `auth.forbidden`     | The user may not view this site.                                        |
 | 404    | `site.not_found`     | No site exists with that id.                                           |
 
 ---
@@ -144,8 +144,7 @@ Create a new monitored site.
 ```
 
 `name` and `url` are required. `enabled` defaults to `true`; adding an unpublished site takes
-Administration. `groups` is an array of integer group ids that becomes `config.groups`; only users
-with the system-wide Administration or Superuser permission can set it.
+the Superuser permission. `groups` is an array of integer group ids that becomes `config.groups`; only Superusers can set it.
 
 #### Success — `201 Created`
 
@@ -172,11 +171,10 @@ with the system-wide Administration or Superuser permission can set it.
 | 400    | `validation.bad_request`     | Missing required fields (`name`/`url`) or malformed payload types.       |
 | 400    | `request.invalid_json`       | Body is not valid JSON.                                                  |
 | 401    | `auth.invalid_token`         | Missing or invalid token.                                                |
-| 403    | `auth.forbidden`             | Caller lacks `panopticon.super`, `panopticon.admin` and `panopticon.addown`, or may not set `groups` or `enabled`. |
+| 403    | `auth.forbidden`             | Caller is neither a Superuser nor a Self-serve user, or may not set `groups` or `enabled`. |
 | 422    | `validation.unprocessable`   | The model's `check()` rejected the payload (e.g. empty trimmed name).    |
 
-ACL: matches the legacy UI `onBeforeAdd`/`canAddEditOrSave` — super, global admin, or
-`panopticon.addown`.
+ACL: the same as the web interface: Superusers and Self-serve users.
 
 Audit: writes `site.create` to `#__audit_log` with `target_type = "site"` and
 `details = {name, url}`.
@@ -209,15 +207,14 @@ Same shape as `PUT /v1/site`.
 | 400    | `validation.bad_request`     | Empty body or invalid field types.                                  |
 | 400    | `request.invalid_json`       | Body is not valid JSON.                                             |
 | 401    | `auth.invalid_token`         | Missing or invalid token.                                           |
-| 403    | `auth.forbidden`             | Caller is neither super, nor `panopticon.admin`, nor owner with `editown`; or tries to change `groups` or `enabled` without the permission to. |
+| 403    | `auth.forbidden`             | Caller may not manage the site; or tries to change `groups` or `enabled` without the permission to. |
 | 404    | `site.not_found`             | No site exists with that id.                                        |
 | 422    | `validation.unprocessable`   | The model's `check()` rejected the payload.                         |
 
-ACL: super → always allowed; otherwise `panopticon.admin` on the site, or `panopticon.editown`
-when the caller is the owner (`created_by`).
+ACL: manage access to the site: Superuser, a member of a Manager group which covers the site, or its Self-serve owner.
 
-Changing the site's groups (`groups` or `config.groups`) takes the system-wide Administration or
-Superuser permission, and changing `enabled` takes Administration on the site. Sending either back
+Changing the site's groups (`groups` or `config.groups`) is for Superusers only, and changing `enabled` is for Superusers and
+the Managers of the site; a Self-serve owner cannot publish or unpublish their site. Sending either back
 unchanged is accepted.
 
 Audit: writes `site.update`.
@@ -244,7 +241,7 @@ Empty.
 | Status | `code`                | When                                                          |
 |--------|-----------------------|---------------------------------------------------------------|
 | 401    | `auth.invalid_token`  | Missing or invalid token.                                     |
-| 403    | `auth.forbidden`      | Caller lacks `panopticon.view` on the site and is not super.  |
+| 403    | `auth.forbidden`      | Caller may not view the site.                                  |
 | 404    | `site.not_found`      | No site exists with that id.                                  |
 | 500    | (none)                | The refresh callback raised an exception.                     |
 
@@ -273,7 +270,7 @@ Empty.
 | Status | `code`                | When                                                          |
 |--------|-----------------------|---------------------------------------------------------------|
 | 401    | `auth.invalid_token`  | Missing or invalid token.                                     |
-| 403    | `auth.forbidden`      | Caller lacks `panopticon.run` on the site and is not super.   |
+| 403    | `auth.forbidden`      | Caller may not manage the site.   |
 | 404    | `site.not_found`      | No site exists with that id.                                  |
 | 422    | `site.wrong_cms`      | The site is not a Joomla site.                                |
 | 500    | (none)                | The connector call raised an exception.                       |
@@ -319,11 +316,11 @@ Schedule the CMS update task for the site.
 | Status | `code`                | When                                                                      |
 |--------|-----------------------|---------------------------------------------------------------------------|
 | 401    | `auth.invalid_token`  | Missing or invalid token.                                                 |
-| 403    | `auth.forbidden`      | Caller lacks `panopticon.run` on the site and is not a super-user.        |
+| 403    | `auth.forbidden`      | Caller may not manage the site.        |
 | 404    | `site.not_found`      | No site exists with that id.                                              |
 | 422    | `site.wrong_cms`      | CMS type is not Joomla or WordPress.                                      |
 
-ACL: `panopticon.run`. Audit: `site.cmsupdate.schedule`.
+ACL: manage access to the site. Audit: `site.cmsupdate.schedule`.
 
 > The integration-test happy path is **not** executed because scheduling exercises the task
 > queue and indirectly the connector; only the 401/403/404/422 branches are asserted.
@@ -346,7 +343,7 @@ Cancel a scheduled CMS update that has not started running. Mirrors the legacy
 | Status | `code`                | When                                                                 |
 |--------|-----------------------|----------------------------------------------------------------------|
 | 401    | `auth.invalid_token`  | Missing or invalid token.                                            |
-| 403    | `auth.forbidden`      | Caller lacks `panopticon.run` on the site.                           |
+| 403    | `auth.forbidden`      | Caller may not manage the site.                           |
 | 404    | `site.not_found`      | No site exists with that id.                                         |
 | 404    | `task.not_scheduled`  | The site has no scheduled CMS update task.                           |
 | 422    | `task.running`        | The task is currently RUNNING/WILL_RESUME and cannot be cancelled.   |
@@ -371,7 +368,7 @@ Delete a CMS update task (typically used to clear a failed task so a new one can
 | Status | `code`                | When                                                  |
 |--------|-----------------------|-------------------------------------------------------|
 | 401    | `auth.invalid_token`  | Missing or invalid token.                             |
-| 403    | `auth.forbidden`      | Caller lacks `panopticon.run` on the site.            |
+| 403    | `auth.forbidden`      | Caller may not manage the site.            |
 | 404    | `site.not_found`      | No site exists with that id.                          |
 | 404    | `task.not_scheduled`  | No CMS update task exists for this site.              |
 | 422    | `site.wrong_cms`      | CMS type is not Joomla or WordPress.                  |
@@ -422,10 +419,10 @@ List all extensions (Joomla) or plugins (WordPress) reported by the site.
 | Status | `code`               | When                                                         |
 |--------|----------------------|--------------------------------------------------------------|
 | 401    | `auth.invalid_token` | Missing or invalid token.                                    |
-| 403    | `auth.forbidden`     | Caller lacks `panopticon.view` and did not create the site.  |
+| 403    | `auth.forbidden`     | Caller may not view the site.                                 |
 | 404    | `site.not_found`     | No site exists with that id.                                 |
 
-ACL: `panopticon.view`, or being the site's creator. No audit entry (read-only).
+ACL: view access to the site. No audit entry (read-only).
 
 The `version` object of each extension has a `security` property, the security level of the available update: `1` (Low) to `4` (Critical), or `null` when the update is not a security release or the level is unknown. Joomla! 5.4.9+ / 6.2+ with Connector 1.2.2+ only; data collected before this was added may lack the property.
 
@@ -448,11 +445,11 @@ extensions** action). May take several seconds.
 | Status | `code`               | When                                                |
 |--------|----------------------|-----------------------------------------------------|
 | 401    | `auth.invalid_token` | Missing or invalid token.                           |
-| 403    | `auth.forbidden`     | Caller lacks `panopticon.view` on the site.        |
+| 403    | `auth.forbidden`     | Caller may not view the site.                      |
 | 404    | `site.not_found`     | No site exists with that id.                        |
 | 500    | (none)               | The refresh callback raised an exception.           |
 
-ACL: `panopticon.view`. Audit: `site.extensions.refresh`.
+ACL: view access to the site (Viewers may reload a site's information). Audit: `site.extensions.refresh`.
 
 > Happy-path integration test is **skipped** — running the refresh callback hits the connector.
 
@@ -473,7 +470,7 @@ Clear (delete) a failed extensions-update task; reschedule it if items remain in
 | Status | `code`                | When                                                 |
 |--------|-----------------------|------------------------------------------------------|
 | 401    | `auth.invalid_token`  | Missing or invalid token.                            |
-| 403    | `auth.forbidden`      | Caller lacks `panopticon.run` on the site.           |
+| 403    | `auth.forbidden`      | Caller may not manage the site.           |
 | 404    | `site.not_found`      | No site exists with that id.                         |
 | 404    | `task.not_scheduled`  | No extensions update task exists for this site.      |
 | 422    | `site.wrong_cms`      | CMS type is not Joomla or WordPress.                 |
@@ -504,7 +501,7 @@ queue is also emptied first.
 | Status | `code`               | When                                                |
 |--------|----------------------|-----------------------------------------------------|
 | 401    | `auth.invalid_token` | Missing or invalid token.                           |
-| 403    | `auth.forbidden`     | Caller lacks `panopticon.run` on the site.          |
+| 403    | `auth.forbidden`     | Caller may not manage the site.          |
 | 404    | `site.not_found`     | No site exists with that id.                        |
 | 422    | `site.wrong_cms`     | CMS type is not Joomla or WordPress.                |
 
@@ -528,7 +525,7 @@ Enqueue a single extension/plugin for update and trigger the extensions task to 
 |--------|---------------------------|---------------------------------------------------------------|
 | 400    | `validation.bad_request`  | `extId` is not a positive integer.                            |
 | 401    | `auth.invalid_token`      | Missing or invalid token.                                     |
-| 403    | `auth.forbidden`          | Caller lacks `panopticon.run` on the site.                    |
+| 403    | `auth.forbidden`          | Caller may not manage the site.                    |
 | 404    | `site.not_found`          | No site exists with that id.                                  |
 | 404    | `extension.not_found`     | The extension is not present in `extensions.list`.            |
 | 409    | `task.already_scheduled`  | The extension is already queued.                              |
@@ -547,7 +544,7 @@ Remove a single extension from the update queue.
 | Status | `code`               | When                                            |
 |--------|----------------------|-------------------------------------------------|
 | 401    | `auth.invalid_token` | Missing or invalid token.                       |
-| 403    | `auth.forbidden`     | Caller lacks `panopticon.run` on the site.      |
+| 403    | `auth.forbidden`     | Caller may not manage the site.      |
 | 404    | `site.not_found`     | No site exists with that id.                    |
 | 404    | `task.not_scheduled` | The extension is not in the queue.              |
 | 422    | `site.wrong_cms`     | CMS type is not Joomla or WordPress.            |
@@ -590,7 +587,7 @@ Return the download-key info for a Joomla extension. Joomla sites only.
 | 404    | `extension.not_found` | The extension does not exist on this site.            |
 | 422    | `site.wrong_cms`      | The site is not a Joomla site.                        |
 
-ACL: whoever may edit the site (`panopticon.admin`, or its owner with `editown`).
+ACL: whoever may manage the site (a Superuser, a Manager of the site, or its Self-serve owner).
 Audit: `site.extension.downloadkey.get`.
 
 ---

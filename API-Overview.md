@@ -140,7 +140,7 @@ additive within a major API version.
 
 | Code                    | HTTP | Meaning                                                                       |
 |-------------------------|------|-------------------------------------------------------------------------------|
-| `auth.forbidden`        | 403  | Authenticated, but lacks the required privilege (per-site ACL or super-user). |
+| `auth.forbidden`        | 403  | Authenticated, but lacks the required access (view or manage access to the site, or Superuser). |
 | `auth.invalid_token`    | 401  | Token missing, malformed, expired, disabled, or unknown.                      |
 | `auth.required`         | 401  | Authentication required (helper alias).                                       |
 
@@ -216,7 +216,7 @@ compute next/previous pages.
 
 ## Secrets and the `config` field
 
-For users with Administration on a site, its responses include the **complete** site configuration
+For users who may manage a site (Superusers, members of a Manager group which covers it, and its Self-serve owner), its responses include the **complete** site configuration
 Registry — download keys, basic-auth credentials, custom HTTP headers and every other secret the UI
 lets you set against a site. Everyone else only gets a fixed list of non-secret settings. The chosen
 trust model is:

@@ -1,8 +1,8 @@
 ## Who receives email?
 
-Email messages which have a system-wide (Panopticon installation) scope are only sent to users with the `Super` privilege.
+Email messages which have a system-wide (Panopticon installation) scope are only sent to Superusers.
 
-Email messages concerning a site are sent to all users with the `Super` and `Manage` privileges. Moreover, they are sent to the users you have chosen to CC, as set up in the site's configuration.
+Email messages concerning a site are sent to the Superusers (unless you disabled **Superusers receive site emails** in [[System Configuration]]), the members of the Viewer and Manager groups which give access to the site, if their group is set to receive emails about its sites, and the site's Self-serve owner. See [[Permissions in Panopticon 2.6.0]]. Moreover, they are sent to the users you have chosen to CC, as set up in the site's configuration.
 
 ## Common CSS
 
@@ -282,7 +282,7 @@ Sent to the user when they register and the registration mode is set to Admin Ap
 
 Key: `registration_notify_admin`
 
-Sent to all users with Super User or Administrator privileges when a new user registers in Admin Approval mode. Notifies them that a registration is awaiting review.
+Sent to all Superusers when a new user registers in Admin Approval mode. Notifies them that a registration is awaiting review.
 
 Additional variables available:
 

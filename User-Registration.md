@@ -16,7 +16,7 @@ See the [[System Configuration]] page for full documentation of all registration
 1. The user fills out the registration form (name, username, email, password) on the login page.
 2. The new account is created in a **blocked** state.
 3. The user receives an email confirming their registration is pending approval.
-4. All users with **Super User** or **Administrator** privileges receive a notification email with the registrant's details and a link to the user management area.
+4. All **Super Users** receive a notification email with the registrant's details and a link to the user management area.
 5. An administrator reviews the account and unblocks it by editing the user profile.
 6. Once unblocked, the user receives an approval email and can log in.
 

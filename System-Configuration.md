@@ -150,7 +150,7 @@ This controls how Akeeba Panopticon connects to its database.
 
 Options which affect the security of your Akeeba Panopticon installation.
 
-ℹ️ Remember, security of Akeeba Panopticon logins is critical! Someone who can access Akeeba Panopticon can manage all sites that user account has access to. In other words, **access to Akeeba Panopticon should be treated as Super User / Administrator access to the sites you are monitoring with it**.
+ℹ️ Remember, security of Akeeba Panopticon logins is critical! Someone who can access Akeeba Panopticon can manage all sites that user account has access to. In other words, **access to Akeeba Panopticon should be treated as Super User / Manager access to the sites you are monitoring with it**.
 
 ### Password Security
 
@@ -160,13 +160,19 @@ Options which control which passwords can be used by the users of your site. We 
 
 **Forbid using leaked passwords**. Prevent users from using passwords which are found in online password leaks. Powered by the third party service [Have I Been Pwned](https://haveibeenpwned.com/). This is a very secure feature. Your password is NOT transmitted to the third party service. Its SHA-1 sum is calculated, and only the first 5 digits of it are sent to the service. The service responds with a list of SHA-1 sums corresponding to leaked passwords. We then check these returned SHA-1 sums with your password's SHA-1 sum to determine if it's a leaked password. Someone observing the network traffic cannot figure out what your password is; they are still left with billions of quintillions of possibilities.
 
+### Multi-factor authentication, passkeys and password reset
+
+Three groups of options let you force multi-factor authentication (MFA) or passkey login, and restrict who may reset their password on their own. Each has an option for Superusers, one for **Managers**, and a list of groups.
+
+**Force MFA for Managers**, **Force passkey login for Managers** and **Password reset allowed for Managers** apply to Managers: the members of any group whose role is Manager, including the groups which apply to all sites. Before version 2.6.0 they applied to “Administrators”, those with the Administration permission. The options keep their names in `config.php` and in the `.env` file, so nothing needs changing there. Users who had Administration on all sites became members of the “All sites – managers” group when you upgraded, so they are still covered. See [[Permissions in Panopticon 2.6.0]].
+
 ### User Registration
 
 These options control whether and how new users can register themselves on your Panopticon installation. For a full overview of the registration feature see the [[User Registration]] page.
 
 **User Registration**. Controls the self-registration mode:
 * Disabled. No self-registration is allowed (default).
-* Admin Approval. Users can register, but a Super User or Administrator must approve (unblock) each account before the user can log in.
+* Admin Approval. Users can register, but a Super User must approve (unblock) each account before the user can log in.
 * Self-Approval (Email Activation). Users register and receive an activation email. They must activate their account within the configured time window.
 
 The following options only appear when registration is set to Admin Approval or Self-Approval:
@@ -223,7 +229,7 @@ Example: If you set the two options above to 5 failures in 60 seconds, an IP add
 
 These options let you restrict where the sites added to your Akeeba Panopticon installation are allowed to live, and who is allowed to use the diagnostic tools which read those sites.
 
-They are meant for installations where people you do not fully trust can add their own sites — typically when you offer monitoring as a paid service, and your clients add and manage their own sites through the **Add Own** and **Self-Manage** privileges described in [[Users and Groups]]. If you are the only person adding sites to your installation you do not need any of this, and the default of “no limits at all” is the right choice for you.
+They are meant for installations where people you do not fully trust can add their own sites — typically when you offer monitoring as a paid service, and your clients add and manage their own sites through the **Self-serve** permission described in [[Users and Groups]]. If you are the only person adding sites to your installation you do not need any of this, and the default of “no limits at all” is the right choice for you.
 
 The reason these options exist is that adding a site tells Akeeba Panopticon to make a request to a URL of the user's choosing, from the server Akeeba Panopticon runs on, and shows them the result. That is exactly what the application is for. However, if the person entering the URL is not you, it also means they get to point your server at anything your server can reach, including machines on your internal network which are not reachable from the public Internet, and read back what comes out. The [[Connection Doctor]] is designed to show you the raw response, which is what makes it useful for diagnosing broken sites — and which is why you may not want a stranger aiming it at your infrastructure.
 
@@ -266,15 +272,17 @@ The list is enforced in two places. It is checked when a site is added or edited
 
 The Connection Doctor shows you the raw response received from the site. That is exactly what makes it useful: when a third party plugin breaks a site's API application, the only way to see what went wrong is to look at the response body and notice it contains a PHP error or HTML instead of the expected JSON. It also means that whoever runs it can read the response from any URL they are able to enter.
 
-* Create / Edit Own Site. Anyone who can add or edit a site can run the Connection Doctor on it. This is the default, and how Akeeba Panopticon has always worked.
-* Global Create / Edit Sites. Only users with the global Create / Edit Sites privilege, and Super Users.
-* Super Users only. Only Super Users.
+* Superusers only. Only Super Users.
+* Superusers and Managers. Super Users, and Managers of the site, i.e. members of a group whose role is Manager and which the site belongs to (or which applies to all sites). This is the default from version 2.6.0.
+* Superusers, Managers and Self-serve users. Also the Self-serve user who added the site. Up to version 2.5 this was the default, with everybody who could add or edit a site able to run the Connection Doctor.
 
-If you are the only person adding sites — the overwhelmingly common case — this option makes no difference to you whatsoever, and you can leave it alone. If you give people read-only access it also makes no difference; they could never run the Connection Doctor in the first place.
+If you had set this option before 2.6.0, the old values keep working even if they are stored in `config.php` or in the `.env` file (`PANOPTICON_CONNECTION_DOCTOR_ACCESS`). The value `admin` means “Superusers and Managers”, and the value `own` means “Superusers, Managers and Self-serve users”. Saving the System Configuration page stores the new values `super`, `manager` or `selfserve`.
+
+If you are the only person adding sites — the overwhelmingly common case — this option makes no difference to you whatsoever, and you can leave it alone. If you give people read-only access (the Viewer role) it also makes no difference; they could never run the Connection Doctor in the first place.
 
 It matters when you let people you do not fully trust add and edit their own sites. In that case the Forbidden IP Ranges list above is your first line of defence, but it can only ever be as good as your own list. Anything internal which you forgot to list stays readable through the Connection Doctor. Restricting who may run it is what limits the damage when your list turns out to be incomplete — and a hand-maintained list eventually will be.
 
-⚠️ The cost is real, so decide deliberately. If you set this to Global Create / Edit Sites or Super Users only, your self-service users can no longer diagnose their own connection problems, and supporting them becomes your job. That is the trade: either you trust them with a tool that reads raw responses, or you keep the tool and take on the support burden.
+⚠️ The cost is real, so decide deliberately. If you set this to Superusers only or to Superusers and Managers, your self-service users can no longer diagnose their own connection problems, and supporting them becomes your job. That is the trade: either you trust them with a tool that reads raw responses, or you keep the tool and take on the support burden.
 
 ### A block list is always observable
 
@@ -284,14 +292,14 @@ If you use the Forbidden IP Ranges option, the users you are restricting can wor
 
 This is not a flaw in Akeeba Panopticon, and it is not fixable in Akeeba Panopticon. It is a property of every block list ever made. Consider the equivalent at the operating system level: if you block access to your internal network with a firewall such as `iptables`, someone behind that firewall can still test individual addresses one at a time and infer from what succeeds and what fails which addresses you decided to block. You cannot enforce a boundary against somebody without that somebody being able to detect where the boundary is. The only way to hide the block list completely is to not have a block list, which does not help.
 
-The only complete “fix” is to not let untrusted users create or edit their own sites at all. That is already available to you — simply do not grant the **Add Own** and **Self-Manage** privileges described in [[Users and Groups]] — but it removes the entire multi-tenant, self-service use case. That use case is optional and switched off by default; Akeeba Panopticon does not grant those privileges to anybody unless you deliberately do so.
+The only complete “fix” is to not let untrusted users create or edit their own sites at all. That is already available to you — simply do not grant the **Self-serve** permission described in [[Users and Groups]] — but it removes the entire multi-tenant, self-service use case. That use case is optional and switched off by default; Akeeba Panopticon does not grant that permission to anybody unless you deliberately do so.
 
 So the question to ask yourself is not “can this be prevented”, because it cannot. The question is what the knowledge is actually worth to an adversary, and that is a judgement only you can make about your own installation:
 
 * What a user can learn is **which addresses you chose to put on your list**. That is a fact about your configuration. It correlates with your internal network layout, but it is not the same thing, and it reveals nothing about what is actually running at those addresses.
 * What matters far more is what they can **do** with that knowledge. On its own, knowing an address is blocked achieves nothing — it is blocked. The knowledge is only useful as reconnaissance for reading something you did not block. That is why the **Connection Doctor access** option above is the more consequential of the two settings: with the Connection Doctor restricted, finding an address you forgot to list buys an adversary very little, because they have no way to read what is there.
 
-⚠️ For completeness, two things remain visible regardless of how you configure any of this, because they are inherent to monitoring a URL somebody else chose. A user can cause your server to make a request to their URL through the normal background tasks, though they do not get to see the response. And [[Uptime Monitoring]] reports whether a site is up or down, which reveals whether something is listening at that address. If your risk assessment cannot tolerate that, then the multi-tenant use case is not for you, and you should not grant **Add Own** to people you do not trust.
+⚠️ For completeness, two things remain visible regardless of how you configure any of this, because they are inherent to monitoring a URL somebody else chose. A user can cause your server to make a request to their URL through the normal background tasks, though they do not get to see the response. And [[Uptime Monitoring]] reports whether a site is up or down, which reveals whether something is listening at that address. If your risk assessment cannot tolerate that, then the multi-tenant use case is not for you, and you should not grant **Self-serve** to people you do not trust.
 
 ## Email
 
@@ -310,6 +318,8 @@ Akeeba Panopticon is a site monitoring solution. Its main way to communicate wit
 * One email per recipient. Use this if your mail server rejects the above. With SMTP, the emails of each language are sent over a single connection. Your mail server may still limit how many emails you can send.
 
 > ⚠️ With one email per recipient, sending to dozens of recipients might cause a PHP (or web server) timeout. The recipients not reached by then never get the email; it is not retried. This is more likely with Immediate Email Sending enabled, or when your CRON jobs run over the web. If you have that many recipients, use the default option, or disable Immediate Email Sending and run your CRON jobs from the command line.
+
+**Superusers receive site emails** (since version 2.6.0). Enabled by default. Should Superusers receive every email about a site, in addition to the people who look after that site (the members of the site's Viewer and Manager groups whose group option says they receive site emails, and the site's Self-serve owner)? Leave it enabled on most installations: the Superuser is the person who looks after the sites. Disable it if you run a self-service monitoring service. There the Superuser runs the service, not the customers' sites, and would otherwise receive every email about every customer's site. Emails about Panopticon itself (a new version, a registration awaiting approval) always go to all Superusers. The environment variable is `PANOPTICON_SUPERUSER_SITE_EMAILS`.
 
 **Mail Handler**. How do you want emails to be sent? The avaialble options are:
 * PHP Mail. Uses the email configuration in PHP itself. _Strongly not recommended_. This will cause emails to end up in junk / spam with most commercial hosting server configurations. Only use it if you are managing your own server and know exactly what you're doing.

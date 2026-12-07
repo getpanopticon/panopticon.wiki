@@ -1,6 +1,6 @@
 You can reach this page from [[Site Overview]], Troubleshooting, Connection Doctor.
 
-ℹ️ If you cannot see the Connection Doctor option, the administrator of your Akeeba Panopticon installation has restricted who may use it, with the **Connection Doctor access** option described in [[System Configuration]]. Contact them for help connecting your site. By default there is no such restriction, and anyone who can add or edit a site can run the Connection Doctor on it.
+ℹ️ If you cannot see the Connection Doctor option, the administrator of your Akeeba Panopticon installation has restricted who may use it, with the **Connection Doctor access** option described in [[System Configuration]]. Contact them for help connecting your site. By default, from version 2.6.0, only Superusers and the Managers of a site can run it on that site; Self-serve users can only if the administrator chose so. Viewers never can.
 
 The Connection Doctor checks whether Panopticon can communicate with a site's API and reports any issues it finds. It is the first place to look if you are having trouble connecting a site, or if you notice that Panopticon is no longer able to retrieve information from a site that was previously working.
 

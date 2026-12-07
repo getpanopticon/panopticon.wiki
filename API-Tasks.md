@@ -9,22 +9,22 @@ Tasks are background jobs executed by Panopticon's task runner. Each task has a 
 ## Access control
 
 - **Super-user**: full access to every endpoint, every task.
-- **Non-super user with `panopticon.run` (Execute) on a site**: can list / read / create / modify
-  tasks **of that site only**. Owners of a site with the Self-Manage privilege have Execute on it.
-  System tasks (`site_id` null/0) always require super-user. Administration alone is not enough.
+- **Non-super user who may manage a site** (a member of a Manager group which covers the site, or its Self-serve
+  owner): can list / read / create / modify tasks **of that site only**. Viewers cannot read tasks.
+  System tasks (`site_id` null/0) always require super-user.
 
 Non-super users can only create and modify these task types, which act on the task's own site:
 `actionsummaryemail`, `akeebabackup`, `corechecksums`, `extensioninstall`, `extensionsupdate`,
 `filescanner`, `joomlaupdate`, `pluginsupdate`, `updatesummaryemail`, `wordpressupdate`.
 
-For `extensioninstall`, non-super users need Administration or Execute on every site listed in
+For `extensioninstall`, non-super users must be able to manage every site listed in
 `params.sites`. Only super-users can set `params.file`, and it must name a package uploaded
 through the web interface.
 
-The `storage` field of a task record is its internal state. Non-super users also need
-Administration on the site to see it; otherwise it is returned empty.
+The `storage` field of a task record is its internal state. Superusers and those
+who may manage the task's site see it; it is returned empty for everybody else.
 
-These rules apply to version 2.5.1 and later.
+These rules apply to version 2.6.0 and later. See [[Permissions in Panopticon 2.6.0]].
 
 Listing without an explicit `site_id` filter requires super-user.
 
@@ -85,7 +85,7 @@ Omit `site_id` (or pass `null` / `0`) to create a system task — requires super
 | 201 | — | Created; response contains the new task record. |
 | 400 | `validation.bad_request` | Missing `type` or `cron_expression`. |
 | 401 | `auth.invalid_token` | |
-| 403 | `auth.forbidden` | Insufficient privileges (system tasks; no Execute on `site_id`), or a type or `params` reserved to super-users. |
+| 403 | `auth.forbidden` | Insufficient privileges (system tasks; may not manage `site_id`), or a type or `params` reserved to super-users. |
 | 422 | `task.unknown_type` | The `type` is not registered with the task registry. |
 | 422 | `task.invalid_cron` | The cron expression failed validation. |
 

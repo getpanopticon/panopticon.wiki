@@ -14,7 +14,7 @@ aggregate SQL queries — no PHP loop over individual sites is executed.
 
 ### Authentication & ACL
 
-Requires the `sites:read` scope **and** `panopticon.super` — counters are global and cannot be
+Requires the `sites:read` scope **and** be a Superuser — counters are global and cannot be
 meaningfully scoped to a subset of sites.
 
 ### Success — `200 OK`
@@ -98,8 +98,7 @@ sub-object with raw values.
 
 ### Authentication & ACL
 
-Requires the `sites:read` scope and `panopticon.view` on the addressed site, or being its
-creator (same gate as `GET /api/v1/site/:id`).
+Requires the `sites:read` scope and view access to the addressed site (same gate as `GET /api/v1/site/:id`).
 
 ### Success — `200 OK`
 
@@ -426,7 +425,7 @@ automation:
 ### Tips
 
 - **Token scope:** Create a dedicated API token with the `sites:read` scope. The `GET /api/v1/stats`
-  endpoint additionally requires the token's user to have `panopticon.super` privilege.
+  endpoint additionally requires the token's user to be a Superuser.
 - **Polling interval:** `scan_interval: 300` (5 minutes) is a good starting point. Panopticon
   refreshes site data on its own schedule; polling more frequently than every 2 minutes is unlikely
   to reveal new information.

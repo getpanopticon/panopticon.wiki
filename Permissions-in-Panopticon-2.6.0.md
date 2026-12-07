@@ -1,13 +1,8 @@
-<!--
-DRAFT, written before 2.6.0 was implemented. Before publishing, check every name and behaviour against the code.
-Keep it in step with .claude/memory/permissions-2.6.0.md in the Panopticon repository.
--->
-
 Panopticon 2.6.0 replaces its permission system with a much simpler one. This page explains the new system, why each of its rules is the way it is, and what happens to your users and groups when you upgrade.
 
 ## Why it changed
 
-Up to version 2.5.0 a user could have six separate permissions: Superuser, Administration, View, Execute, Add Own and Edit Own. Three of them could also be given through groups, and whoever created a site had special rules of their own. Most combinations made little sense, Administration without View for example, and it was hard to predict what a given user could do. That was as true for us as it was for you.
+Up to version 2.5 a user could have six separate permissions: Superuser, Administration, View, Execute, Add Own and Edit Own. Three of them could also be given through groups, and whoever created a site had special rules of their own. Most combinations made little sense, Administration without View for example, and it was hard to predict what a given user could do. That was as true for us as it was for you.
 
 ## The new system
 
@@ -17,7 +12,7 @@ A user gets access to a site in one of these ways:
 
 * **Superuser**. Manages every site, and Panopticon itself: its configuration, users, groups, mail templates, log files, scheduled tasks and updates.
 * **Self-serve**. May add sites, and manages the sites they added, except that they cannot publish or unpublish them.
-* **Group role**. Every group has one role: **No access**, **Viewer** or **Manager**. The group's members have that access to the sites which belong to the group.
+* **Group role**. Every group has one role: **No access**, **Viewer** or **Manager**. The group's members have that access to the sites which belong to the group. A group with the role **No access** gives no access to any site; it still organises sites, chooses who receives emails or may reset their password, sets API token limits and MCP tool restrictions.
 * **Applies to all sites**. Any group can be set to apply to all sites. Its members then have its role on every site, now and in the future, without being Superusers.
 
 Access only adds up. If any of the above gives a user access to a site, they have it; nothing takes it away.
@@ -33,6 +28,8 @@ Access only adds up. If any of the above gives a user access to a site, they hav
 | Change a site's groups or its owner                                                                                           | ✔         |                  |                   |                   |
 
 ℹ️ Adding a site means telling Panopticon to make requests to a URL of the user's choosing, from your server. Read the note about this in [[Users and Groups]] before giving the Self-serve permission to people you do not fully trust.
+
+Only two permissions can be given to a user directly: **Superuser** and **Self-serve**. Everything else comes from groups.
 
 ## Why each rule is the way it is
 
@@ -56,7 +53,7 @@ We expect Self-serve users mostly on installations which sell a self-managed sit
 
 ### Adding a site does not give you access to it on its own
 
-Up to version 2.5.0 you could give someone the Add Own permission without Edit Own. They could then add sites which, depending on which version you used, they could or could not see. We cannot tell what you meant by that. From 2.6.0 the sites someone added are theirs only while they have the Self-serve permission.
+Up to version 2.5 you could give someone the Add Own permission without Edit Own. They could then add sites which, depending on which version you used, they could or could not see. We cannot tell what you meant by that. From 2.6.0 the sites someone added are theirs only while they have the Self-serve permission.
 
 ### Groups which apply to all sites
 
@@ -78,15 +75,21 @@ If you are a web agency, you can put your clients in a Viewer group for their si
 
 ### Who receives emails about a site
 
-By default, emails about a site go to the Superusers, the site's Managers and, for sites added by a Self-serve user, that user. This suits the most common installation: one person, or a small agency, monitoring their own sites.
+Emails about a site go to the Superusers, the members of the Viewer and Manager groups which give access to the site, and, for sites added by a Self-serve user, that user. A group with the role No access never sends its members emails about sites. By default, a new group's members receive these emails if the group's role is Manager, and do not if it is Viewer. This suits the most common installation: one person, or a small agency, monitoring their own sites.
 
-Other installations need something else. A self-service monitoring service only wants the site's owner to receive them. A web agency may want its clients, who are Viewers, to receive them too, to show it is on top of things. This is why each group has an option deciding whether its members receive emails about the group's sites.
+Other installations need something else. A self-service monitoring service only wants the site's owner to receive them. A web agency may want its clients, who are Viewers, to receive them too, to show it is on top of things. This is why each group has an option, **Members receive emails about the group's sites**, deciding whether its members receive emails about the group's sites. Groups you chose as recipients in a site's email settings (for example, in the Scheduled Update Summary) still receive those emails.
 
-Superusers do not belong to groups, so a separate option in the [[System Configuration]], **Superusers receive site emails**, decides for them. It is enabled by default: on most installations the Superuser is the person who looks after the sites, and needs to know what happens to them. If you run a self-service monitoring service, you are a Superuser, but you do not look after your customers' sites. Disable this option so that you do not receive every email about every customer's site.
+Superusers do not belong to groups, so a separate option in the [[System Configuration]], **Superusers receive site emails**, decides for them. It is enabled by default: on most installations the Superuser is the person who looks after the sites, and needs to know what happens to them. If you run a self-service monitoring service, you are a Superuser, but you do not look after your customers' sites. Disable this option so that you do not receive every email about every customer's site. Emails about Panopticon itself, such as a new Panopticon version or a registration waiting for approval, always go to all Superusers, whatever this option says.
 
 ### No role can act on a site without being able to configure it
 
-Version 2.5.0 let you give a group Execute without Administration, or the other way round. Under any reasonable reading of the old rules this made little sense: someone who can update a site and take its backups is looking after that site. Version 2.6.0 deliberately has no role which can act on a site but cannot change its configuration. A group which had only one of the two is now a Manager group.
+Version 2.5 let you give a group Execute without Administration, or the other way round. Under any reasonable reading of the old rules this made little sense: someone who can update a site and take its backups is looking after that site. Version 2.6.0 deliberately has no role which can act on a site but cannot change its configuration. A group which had only one of the two is now a Manager group.
+
+### Other settings which mention administrators
+
+In [[System Configuration]], the options to force MFA, to force passkey login and to allow password reset used to apply to "Administrators", those who had the Administration permission. They now apply to **Managers**: the members of any group whose role is Manager, including the groups which apply to all sites. The settings keep their names in `config.php` and in the `.env` file, so you do not need to change anything. Users who had Administration on all sites are members of "All sites – managers" after the upgrade, so they stay covered.
+
+The **Connection Doctor access** option has three values: *Superusers only*; *Superusers and Managers*, which is the new default; and *Superusers, Managers and Self-serve users*. The values used before 2.6.0 still work if you had set them in `config.php` or the `.env` file: `admin` now means Superusers and Managers, and `own` means Superusers, Managers and Self-serve users. Previously, the default let anyone who could add or edit a site run the Connection Doctor; now your Self-serve users cannot, unless you choose the last value.
 
 ## What happens when you upgrade
 
@@ -113,26 +116,51 @@ After upgrading, check the following:
 * **Groups which had only Execute, or only Administration.** Their members can now both act on and configure the group's sites. If that is not what you want, make the group a Viewer group instead.
 * **Viewers.** They can now see the Site Reports of their sites.
 
-After the upgrade, Superusers see a notice on their dashboard listing every user whose access changed, with what they had before and what they have now. It stays there until you dismiss it, and it is also written to the log.
+After the upgrade, Superusers see a notice on their dashboard, titled "Panopticon 2.6.0 changed how permissions work", listing every user whose access changed and every group whose meaning changed, with what they had before, what they have now and what to do about it. It links to this page and stays there until you click **Dismiss**. It is also written to the log. The upgrade runs once; running it again changes nothing.
 
-<!-- Check the notice's wording and location against the code before publishing. -->
+Superusers are never put in the "All sites" groups and never made Self-serve: they only lose their old, now meaningless, permissions.
 
 ### Custom code and command line scripts
 
-The old permission names (`panopticon.admin`, `panopticon.view`, `panopticon.run`, `panopticon.addown` and `panopticon.editown`) no longer work from 2.6.0. If you have custom code in `user_code` which checks a permission, or command line scripts which create groups with `group:add --privilege`, change them before upgrading:
+The old permission names (`panopticon.admin`, `panopticon.view`, `panopticon.run`, `panopticon.addown` and `panopticon.editown`) and the methods which took them no longer exist in 2.6.0. If you have custom code in `user_code`, or command line scripts, change them before upgrading.
 
-| Before 2.6.0                                     | From 2.6.0                                   |
-|--------------------------------------------------|----------------------------------------------|
-| `panopticon.view` on a site                      | view access to the site                      |
-| `panopticon.run` or `panopticon.admin` on a site | manage access to the site                    |
-| `panopticon.addown`                              | Self-serve                                   |
-| `panopticon.editown`                             | Self-serve, on a site the user added         |
-| `group:add --privilege view`                     | a group with the Viewer role                 |
-| `group:add --privilege run` or `admin`           | a group with the Manager role                |
+**Permission names**
 
-<!-- Fill in the actual PHP method names and CLI options once they exist. -->
+| Before 2.6.0                  | From 2.6.0                                                                                              |
+|-------------------------------|---------------------------------------------------------------------------------------------------------|
+| `panopticon.view`, global     | Membership of a group with the Viewer role which applies to all sites                                   |
+| `panopticon.run`, global      | Membership of a group with the Manager role which applies to all sites                                  |
+| `panopticon.admin`, global    | Membership of a group with the Manager role which applies to all sites                                  |
+| `panopticon.addown`           | `panopticon.selfserve`                                                                                  |
+| `panopticon.editown`          | `panopticon.selfserve`                                                                                  |
+| `panopticon.super`            | `panopticon.super` (unchanged)                                                                          |
 
-`panopticon.super` keeps its name and meaning.
+**PHP methods** of the user object, `$container->userManager->getUser()`:
+
+| Before 2.6.0                                                          | From 2.6.0                          |
+|-----------------------------------------------------------------------|-------------------------------------|
+| `authorise('panopticon.view', $site)`                                 | `canViewSite($site)`                |
+| `authorise('panopticon.run', $site)`                                  | `canManageSite($site)`              |
+| `authorise('panopticon.admin', $site)`                                | `canManageSite($site)`              |
+| `canReadSite($site)`                                                  | `canViewSite($site)`                |
+| `getPrivilege('panopticon.addown')`                                   | `canAddSites()`                     |
+| `getPrivilege('panopticon.editown')`                                  | `isSelfServe()`                     |
+| `getPrivilege('panopticon.super')`                                    | `isSuperUser()` (the old call still works) |
+
+`$site` is a site model or a site ID. There are also `canPublishSite($site)`, `canChangeSiteGroupsOrOwner()`, `canManageAnySite()` and `isInManagerGroup()`.
+
+Only `panopticon.super` and `panopticon.selfserve` exist as permissions. Asking `getPrivilege()` for any other `panopticon.*` name gives `false` (and, as before, `true` for a Superuser, except for the five removed names) and the name is never stored in the user's account. If you ask for one of the five removed names Panopticon logs a warning which names its replacement, and the answer is `false`, even for a Superuser. Old code therefore refuses access instead of granting it.
+
+**Command line**
+
+| Before 2.6.0                           | From 2.6.0                                                          |
+|----------------------------------------|---------------------------------------------------------------------|
+| `group:add --privilege view`           | `group:add --role viewer`                                           |
+| `group:add --privilege run` or `admin` | `group:add --role manager`                                          |
+| `group:add` for a group of all sites   | add `--all-sites`                                                   |
+| `user:add --permission panopticon.addown` / `editown` | `user:add --permission panopticon.selfserve`         |
+
+`user:add` and `group:add` refuse a removed name with an error which names its replacement. See [[CLI user and group]].
 
 ## Example: a web agency
 

@@ -56,7 +56,7 @@ To enable or disable remote installation on a site:
 
 ## Permissions
 
-Any logged-in user can access the Remote Extension Installation page. However, you can only install extensions on sites where you have the `panopticon.admin` or `panopticon.run` privilege. Sites you don't have permission to manage will not appear in the site selection list.
+Any logged-in user can access the Remote Extension Installation page. However, you can only install extensions on sites where you can manage the site: Superusers, members of a Manager group which covers the site, and the Self-serve owner of the site. Sites you don't have permission to manage will not appear in the site selection list.
 
 ## Troubleshooting
 

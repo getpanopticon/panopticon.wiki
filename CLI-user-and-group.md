@@ -40,37 +40,33 @@ php cli/panopticon.php user:create \
 
 ### user:add
 
-Creates a user with a specific, controlled set of permissions. Unlike `user:create`, this command does **not** automatically grant super admin — you choose exactly which permissions the account receives. Use it to create client users with read-only access, operators who can run updates but not change configuration, or any other restricted role.
+Creates a user with a specific, controlled set of permissions. Unlike `user:create`, this command does **not** automatically grant Superuser access. A user can have two permissions: `panopticon.super` and `panopticon.selfserve`. A user who has neither gets all their access from the groups they belong to, so create them without `--permission` and put them in a group (users are added to groups in the web interface; there is no CLI command for it yet).
 
 ```bash
-# Read-only monitoring account — can see sites but cannot change anything
+# A user with no permissions of their own. Their access comes from their groups.
 php cli/panopticon.php user:add \
     --username monitor \
     --password "V1ewOnly#Pass" \
-    --email monitor@agency.com \
-    --permission panopticon.view
+    --email monitor@agency.com
 
-# Operator — can view sites and trigger updates, but cannot edit configuration
+# A self-service user: can add sites, and manages the sites they added
 php cli/panopticon.php user:add \
-    --username operator \
-    --password "0p3rator#Pass" \
-    --email ops@agency.com \
-    --permission panopticon.view \
-    --permission panopticon.run
+    --username customer \
+    --password "Cust0mer#Pass" \
+    --email customer@example.com \
+    --permission panopticon.selfserve
 ```
 
 **Available permissions**
 
 | Permission | What it grants |
 |---|---|
-| `panopticon.super` | Full super admin access (equivalent to `user:create`) |
-| `panopticon.admin` | Can configure sites and Panopticon settings |
-| `panopticon.view` | Can view sites and their status |
-| `panopticon.run` | Can trigger updates, backups, and other tasks |
-| `panopticon.addown` | Can add and configure sites they own |
-| `panopticon.editown` | Can edit, and execute actions on, sites they own |
+| `panopticon.super` | Superuser: manages every site and Panopticon itself (equivalent to `user:create`) |
+| `panopticon.selfserve` | Self-serve: can add sites, and manages the sites they added, except publishing or unpublishing them |
 
 Pass `--permission` multiple times to combine permissions. If you omit `--permission` entirely, the account is created with no permissions at all.
+
+The permission names `panopticon.view`, `panopticon.run`, `panopticon.admin`, `panopticon.addown` and `panopticon.editown` were removed in version 2.6.0. The command refuses them with an error which tells you what to use instead. See [[Permissions in Panopticon 2.6.0]].
 
 ---
 
@@ -165,49 +161,56 @@ php cli/panopticon.php user:config:set 3 display.base_font_size 14
 
 ## group namespace
 
-Groups let you control which users can see and operate which sites. A user assigned to a group inherits the privileges that group has on the sites associated with it. Managing groups from the CLI is particularly useful when scripting multi-tenant deployments where each client organisation gets its own group.
+Groups let you control which users can see and operate which sites. Every group has a **role**: `none`, `viewer` or `manager`. A user who belongs to a group has the group's role on the sites associated with it, or on every site if the group applies to all sites. Managing groups from the CLI is particularly useful when scripting multi-tenant deployments where each client organisation gets its own group.
 
 ---
 
 ### group:add
 
-Creates a new group or updates an existing one. Run without options for an interactive prompt. When used with `--overwrite`, the existing group's privileges are replaced entirely with the ones specified in the current command.
+Creates a new group or updates an existing one. Run without options for an interactive prompt. In a non-interactive run `--title` and `--role` are required. When used with `--overwrite`, the existing group's settings are replaced entirely with the ones specified in the current command.
 
 ```bash
-# Create a client group with view-only access
+# Create a client group whose members can only see the group's sites
 php cli/panopticon.php group:add \
     --title "Acme Corp" \
-    --privilege panopticon.view
+    --role viewer
 
-# Create an operations group that can view and trigger updates
+# Create a group of the agency's staff, who manage every site
 php cli/panopticon.php group:add \
-    --title "DevOps Team" \
-    --privilege panopticon.view \
-    --privilege panopticon.run
+    --title "Agency staff" \
+    --role manager \
+    --all-sites
 
-# Update an existing group's privileges (replaces current privileges)
+# Update an existing group (replaces its current settings)
 php cli/panopticon.php group:add \
     --title "Acme Corp" \
-    --privilege panopticon.view \
-    --privilege panopticon.run \
+    --role manager \
     --overwrite
 ```
 
-**Available privileges**
-
-| Privilege | What it grants on assigned sites |
+| Option | Description |
 |---|---|
-| `panopticon.view` | Can view the site and its status |
-| `panopticon.run` | Can trigger updates, backups, and scheduled tasks |
-| `panopticon.admin` | Can edit site configuration |
+| `--title` (`-t`) | The group's title |
+| `--role` (`-r`) | `none`, `viewer` or `manager`. See below |
+| `--all-sites` | The group applies to all sites, current and future. Off by default; `--no-all-sites` turns it off |
+| `--site-emails` | The group's members receive the emails about its sites. When omitted it follows the role: on for `manager`, off for `viewer` and `none`. `--no-site-emails` turns it off. It has no effect for the role `none` |
+| `--overwrite` (`-o`) | Update the group if it already exists instead of erroring |
 
-Pass `--privilege` multiple times to assign more than one privilege to the group.
+**Roles**
+
+| Role | What it grants on the group's sites |
+|---|---|
+| `none` | Nothing. The group only organises sites, chooses email recipients, sets API token limits and MCP tool restrictions |
+| `viewer` | See the sites, their extensions and Site Reports; reload their information |
+| `manager` | Everything a viewer can do, and edit, update, back up, scan, schedule tasks, install extensions, delete, publish and unpublish the sites |
+
+The `--privilege` option was removed in version 2.6.0. Use `--role viewer` instead of `--privilege panopticon.view` alone, and `--role manager` instead of any group with `panopticon.run` or `panopticon.admin`. See [[Permissions in Panopticon 2.6.0]].
 
 ---
 
 ### group:list
 
-Lists all groups with their numeric IDs, titles, and assigned privileges. Use this to find the numeric ID you need when assigning a group to a site via `site:add --groups`, or when you need to reference a group in other commands.
+Lists all groups with their numeric IDs, titles, roles, whether they apply to all sites, and whether their members receive emails about the sites. Use this to find the numeric ID you need when assigning a group to a site via `site:add --groups`, or when you need to reference a group in other commands.
 
 ```bash
 php cli/panopticon.php group:list
@@ -244,16 +247,13 @@ php cli/panopticon.php user:create \
 # Create a client group
 php cli/panopticon.php group:add \
     --title "Acme Corp" \
-    --privilege panopticon.view \
-    --privilege panopticon.run
+    --role manager
 
-# Create a restricted user for that client
+# Create a user for that client; add them to the group in the web interface
 php cli/panopticon.php user:add \
     --username acme_ops \
     --password "${CLIENT_PASSWORD}" \
-    --email "ops@acmecorp.example" \
-    --permission panopticon.view \
-    --permission panopticon.run
+    --email "ops@acmecorp.example"
 ```
 
 ### Auditing access
