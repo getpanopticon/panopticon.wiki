@@ -1,3 +1,8 @@
+> [!IMPORTANT]
+> **Akeeba Panopticon has been discontinued.** Version 2.6.0 is the final release; there will be no further updates, security updates included. Its repositories are being archived. Emails about it will go unanswered, and tickets will be closed without a reply.
+>
+> 2.6.0 is a security release. If you still use Panopticon, update to it. The [release notes](https://github.com/getpanopticon/panopticon/releases/tag/2.6.0) explain why the project has ended.
+
 ## Akeeba Panopticon
 
 Self-hosted site monitoring.

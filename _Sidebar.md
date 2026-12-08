@@ -1,3 +1,5 @@
+**⚠️ Panopticon has been discontinued.** 2.6.0 is the final release. [Details](Home)
+
 ### [Home](Home)
 
 ### Getting Started
